@@ -185,7 +185,16 @@ as meeting expectations.)* The goal is **earned insight over clean code.**
 - **Does not yet meet expectations:** missing, incomplete, or minimal. The "not yet" is an invitation to revise
   where time allows.
 
+*Reflections 2 and 3 are the exception: because they ask you to make a case for a grade, they receive a
+letter-grade response to that case rather than a three-level mark.*
+
 **What "meets expectations" looks like.** Across the term, meeting expectations means:
+- attending class regularly and **prepared**, meaning up to speed with the skills and concepts taught to
+  date, so you can take part in discussion and group activities;
+- meeting firm deadlines, and arranging any extension on other work before it's due (see *Late Work*);
+- writing your reflections, discussion posts, and `#comments` yourself; when properly documented, AI may
+  give feedback, but the words are yours (see *AI Use Policy*);
+- documenting your process honestly, including what didn't work.
 
 ### Late Work
 Some deadlines are **firm** because classmates depend on them: **discussion posts and replies** (a
@@ -249,7 +258,8 @@ capstone.
 **Your self-evaluation.** In Reflection 3 you review that body of work and make an evidence-based case
 for the grade you believe you've earned, pointing to specific pieces. I weigh your case alongside the
 work itself when I assign the final grade. Reflection 2 is a practice run at midterm: a shorter case
-based on your work so far, which does not set your final grade.
+based on your work so far, which does not set your final grade. If your case isn't yet supported by
+specific evidence, I may ask to meet with you before responding with a grade.
 
 "Engaged" means real effort and honest documentation of your process — *not* polish. Something that
 doesn't fully work, paired with a clear account of what you tried and learned, **meets expectations.**
