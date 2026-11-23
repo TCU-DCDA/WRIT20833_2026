@@ -186,12 +186,6 @@ as meeting expectations.)* The goal is **earned insight over clean code.**
   where time allows.
 
 **What "meets expectations" looks like.** Across the term, meeting expectations means:
-- attending class regularly and **prepared**, meaning up to speed with the skills and concepts taught to
-  date, so you can take part in discussion and group activities;
-- meeting firm deadlines, and arranging any extension on other work before it's due (see *Late Work*);
-- writing your reflections, discussion posts, and `#comments` yourself; when properly documented, AI may
-  give feedback, but the words are yours (see *AI Use Policy*);
-- documenting your process honestly, including what didn't work.
 
 ### Late Work
 Some deadlines are **firm** because classmates depend on them: **discussion posts and replies** (a
@@ -241,7 +235,7 @@ work as a whole rather than a points total.
 | **Homework notebooks (HW1–HW4)** | 4 | Exceeds / Meets / Not yet — engagement + reflection | Evidence of your practice and growth |
 | **Weekly Experiments** (within each HW) | 2–3 per HW | Part of each homework's mark | Evidence of your curiosity and risk-taking |
 | **Threaded discussions (D1–D4)** | 4 | Exceeds / Meets / Not yet — initial post + two replies | Evidence of your thinking with others |
-| **Self-reflections (R1–R3)** | 3 | Exceeds / Meets / Not yet; **R3** is the final self-evaluation | R2 is a midterm check-in on your case; R3 is your case for your final grade |
+| **Self-reflections (R1–R3)** | 3 | **R1:** Exceeds / Meets / Not yet. **R2 & R3:** a letter-grade response to your case; **R3** is the final self-evaluation | R2 is a midterm check-in on your case; R3 is your case for your final grade |
 | **Capstone** (final evaluative exercise) | 1 | Exceeds / Meets / Not yet; presented Wed 12/16 or Fri 12/18 | The fullest evidence of what you can do |
 
 *(The capstone is the course's Final Evaluative Exercise — there is no separate final exam.)*
