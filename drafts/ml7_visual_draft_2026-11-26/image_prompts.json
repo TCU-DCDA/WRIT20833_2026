@@ -1,0 +1,17 @@
+{
+  "mode": "Built-in image_gen tool",
+  "references": [
+    "materials/lectures/images/ml7_title.jpg",
+    "materials/lectures/images/ml7_airplane_sq.jpg"
+  ],
+  "images": [
+    {
+      "asset": "assets/ml7_duck_ambiguity.png",
+      "prompt": "Use case: illustration-story. Asset type: square classroom slide illustration, no text. Create a NEW illustration matching the attached reference paintings' warm Reading Room oil painting style: aged parchment, old wooden interiors, muted forest and sage greens, amber lamplight, impasto brush texture, one clay-red accent. References are style references only. Subject: visual ambiguity of the sentence 'I saw her duck'. A single square painting with two equally sized side-by-side narrative scenes separated by a wooden door jamb. LEFT scene: a woman standing upright beside her pet mallard duck on the floor, looking at it; the bird must be completely visible and unmistakably a duck. RIGHT scene: the same woman bending her knees and lowering her head beneath a low wooden beam, clearly ducking to avoid hitting it, no bird. Simple uncluttered compositions, modest timeless dark-green clothing, subtle clay scarf, readable gestures. Both figures fully visible. Warm painterly realism, match references closely. No typography, letters, labels, arrows, logos, watermarks, modern gadgets. This is a NEW image; do not copy the reference subject."
+    },
+    {
+      "asset": "assets/ml7_tangled_topics.png",
+      "prompt": "Use case: illustration-story. Asset type: square classroom slide illustration, no text. Create a NEW illustration matching the attached reference paintings' warm Reading Room oil painting style: amber lamplight on dark wood, parchment highlights, muted forest greens, deep brown shadows, thick painterly oil brushwork. References are style references only. Scene: a close view of a scholar's hands attempting to sort one tangled ball of yarn into exactly three wicker baskets on a wooden reading-room table. Exactly three baskets, clearly separate, at left, middle, and right. Sage-green, ochre and a single clay-red yarn color are tangled in one central knot, and strands of ALL THREE colors visibly cross from the knot into EACH basket, so separation is visibly impossible. Hands lightly tease strands from the central knot, not cutting them. A few blank index cards on the table, dim bookshelves behind. Strong simple shapes readable in a projected lecture, square composition, each basket fully visible. No words, typography, labels, diagrams, arrows, logos, or watermarks. This is a NEW image, not an edit of the reference scene."
+    }
+  ]
+}
