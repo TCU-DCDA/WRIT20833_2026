@@ -16,6 +16,8 @@
 <p data-pagefind-weight="0.5">Your text-analysis journey, in three questions: - Term frequency asked what words appear most? - Sentiment asked how does it feel? - Topic modeling asks the biggest one yet: what is this whole pile of text even about? Given hundreds of documents, topic modeling discovers the recurring themes running through them — clusters of words that tend to show up together. It&#x27;s the deepest &quot;distant reading&quot; move in the course: the computer surfaces patterns no one could find by reading one comment at a time. But — as always — it hands you statistics, and you decide whether they&#x27;re meaningful.</p>
 <h4 id="what-lda-actually-does">What LDA actually does</h4>
 <p data-pagefind-weight="0.5">We&#x27;ll use LDA (Latent Dirichlet Allocation) from the Gensim library. Its two assumptions: 1. Each document is a mixture of topics. 2. Each topic is a cluster of words that co-occur. LDA works backward from the text to guess what those topics must be. It returns lists of words — never names. Naming &quot;money, dream, decay, green, light&quot; as the American Dream is the human&#x27;s job.</p>
+<h3 id="why-we-re-doing-this-monday">Why we&#x27;re doing this (Monday)</h3>
+<p data-pagefind-weight="0.5">- From the lecture. NLP &amp; Topic Modeling: the machine clusters the words, and you name the meaning. LDA groups words that tend to show up together. It cannot tell you what a group is about. - Where you&#x27;ll use it. HW4 Part A is this pipeline on your own data. HW4 Part B then joins its topics to the sentiment scores you made in HW3, and your capstone builds on that. - The question to keep asking. Is this topic a theme the people in my data share, or a pile of words the model happened to group?</p>
 <h2 id="setup">Setup</h2>
 <p data-pagefind-weight="0.5">One new library, gensim, plus the same word-splitter and stopwords you&#x27;ve used since HW2 — topic modeling reuses your own tools.</p>
 <pre data-pagefind-weight="0.5">!pip install -q gensim</pre>
@@ -110,19 +112,30 @@ show_top_words(lda, 3)</pre>
     dominant = max(topic_mix, key=lambda pair: pair[1])[0]
     print(f&quot;Topic {dominant}  |  {docs[doc_number][:55]}...&quot;)</pre>
 <p data-pagefind-weight="0.5">Each comment should land with its own corner of the internet. But that result is less sturdy than it looks. Change randomstate=42 to another number and rerun: sometimes a comment or two gets filed under a neighbor, even though no word here is shared between corners. LDA starts from a random guess and improves it, and fifteen comments of a few words each give it very little evidence to improve on. The fix is more, longer text per document, which is exactly the difference you&#x27;re about to see between this tidy example and real data.</p>
+<h3 id="why-we-re-doing-this-wednesday">Why we&#x27;re doing this (Wednesday)</h3>
+<p data-pagefind-weight="0.5">- From Monday. The toy corpus split cleanly because we built it to. Real comments don&#x27;t come sorted, and a tidy word list can sit on top of comments that are about something else. - Where you&#x27;ll use it. Part 2 is HW4 Part C (how many topics). Part 4 walks through HW4 Part B step by step on real comments, so you will have done each move once before you do it on your own file. - The question to keep asking. Before I say what a topic is about, have I read the comments filed under it, and do most of them fit the label?</p>
 <h2 id="part-2-how-many-topics-an-authored-choice">Part 2 — How Many Topics? (an authored choice)</h2>
 <p data-pagefind-weight="0.5">There is no correct number of topics. numtopics is a dial you set, and it changes what the model finds. Too few and unrelated themes get mashed together; too many and one real theme splinters. Watch what happens when we ask the same fifteen comments for 2 topics, then 4.</p>
-<pre data-pagefind-weight="0.5"># type along — loop: for topic_count in (2, 4):
-#              print a heading, train an LdaModel on the same corpus with num_topics=topic_count
-#              (random_state=42, passes=10), then show_top_words(model, topic_count)</pre>
+<pre data-pagefind-weight="0.5"># type along — one loop that trains a 2-topic model, then a 4-topic model:
+#   1. for topic_count in [2, 4]:
+#   2.     print(&quot;===&quot;, topic_count, &quot;topics ===&quot;)          &lt;- indented, inside the loop
+#   3.     model = LdaModel(...)   copy Part 1&#x27;s line, but with num_topics=topic_count
+#   4.     show_top_words(model, topic_count)
+# predict first: with only 2 topics, which two of the three corners will end up sharing one?
+# my guess:</pre>
 <p data-pagefind-weight="0.5">Neither is &quot;wrong.&quot; Choosing the number of topics is a research decision you justify by how interpretable the result is — not a truth the algorithm reveals.</p>
 <h2 id="part-3-the-limits-one-debate-not-three-subjects">Part 3 — The Limits: One Debate, Not Three Subjects</h2>
 <p data-pagefind-weight="0.5">That toy corpus was easy on purpose — three obviously different subjects. Now point the same machine at something shaped like our course debate: eleven short comments we wrote to sound like the Texas Ten Commandments discussion (they are constructed examples, not the real scraped corpus; you saw several of them in the pandas and VADER code-alongs). They&#x27;re all arguing about one issue, in overlapping vocabulary. Watch the topics get muddy.</p>
-<pre data-pagefind-weight="0.5"># type along — run the Part 1 pipeline on `comments`, the same long way as Part 1:
-#   1. comment_tokens: an empty list, then a for loop that appends preprocess_for_topics(comment) for each comment
+<pre data-pagefind-weight="0.5"># type along — run the Part 1 pipeline on `comments`, the same long way as Part 1.
+# Type your code BELOW the list (the list has to exist before your code can use it):
+#   1. comment_tokens = []
+#      for comment in comments:   append preprocess_for_topics(comment) to comment_tokens
 #   2. comment_dictionary = corpora.Dictionary(comment_tokens)
-#   3. comment_corpus: an empty list, then a for loop that appends comment_dictionary.doc2bow(...) for each word list
-#   4. comment_lda: a 3-topic LdaModel (random_state=42, passes=10), then show_top_words(comment_lda, 3)
+#   3. comment_corpus = []
+#      for comment_words in comment_tokens:   append comment_dictionary.doc2bow(comment_words) to comment_corpus
+#   4. comment_lda = LdaModel(corpus=comment_corpus, id2word=comment_dictionary, num_topics=3, random_state=42, passes=10)
+#      (careful: Part 1&#x27;s line says corpus=corpus, id2word=dictionary; copied as is, it trains on the toy corpus)
+#   5. show_top_words(comment_lda, 3)
 comments = [
     &quot;The Ten Commandments belong in every classroom, period.&quot;,
     &quot;This is a clear violation of church and state. Keep it out.&quot;,
@@ -136,7 +149,94 @@ comments = [
     &quot;Freedom of religion means freedom from it too.&quot;,
     &quot;My kids should learn this at home, not at school.&quot;,
 ]</pre>
-<p data-pagefind-weight="0.5">Compare these to the toy corpus. There, each topic was a different subject you could name in a word — sports, music, food. Here, every &quot;topic&quot; is just more of the same argument: LDA still hands back three tidy word-lists, but they&#x27;re slices of one debate about one law, not three distinct themes. The model grouped words by raw co-occurrence — that&#x27;s all it ever does — and with eleven short documents on a single issue there simply aren&#x27;t separate subjects to find. Two things are working against it at once: the feed is tiny, and it&#x27;s one argument. Which one matters more? You can&#x27;t tell from this demo alone. HW4 runs the same pipeline on your own data, and that is where you get to make claims about real comments. (Rerun it, or run it on a different machine, and the groupings shift — LDA is stochastic and version-sensitive, which is why randomstate only pins it here.) This isn&#x27;t a bug. Topic modeling shines on a large, thematically diverse collection; knowing when a method has little to say is as important as knowing how to run it — and it&#x27;s why HW4 wants a richer dataset of your own.</p>
+<p data-pagefind-weight="0.5">Compare these to the toy corpus. There, each topic was a different subject you could name in a word — sports, music, food. Here, every &quot;topic&quot; is just more of the same argument: LDA still hands back three tidy word-lists, but they&#x27;re slices of one debate about one law, not three distinct themes. The model grouped words by raw co-occurrence — that&#x27;s all it ever does — and with eleven short documents on a single issue there simply aren&#x27;t separate subjects to find. Two things are working against it at once: the feed is tiny, and it&#x27;s one argument. Which one matters more? You can&#x27;t tell from this demo alone. HW4 runs the same pipeline on your own data, and that is where you get to make claims about real comments. (Rerun it, or run it on a different machine, and the groupings shift — LDA is stochastic and version-sensitive, which is why randomstate only pins it here.) This isn&#x27;t a bug. Topic modeling shines on a large, thematically diverse collection; knowing when a method has little to say is as important as knowing how to run it. In HW4 you&#x27;ll use the same data you used in HW3, whatever shape it has. If its topics come out muddy, saying so, with the words that show it, is a real finding. Part 4 shows what a larger, real conversation does.</p>
+<h2 id="part-4-from-topics-to-a-table-real-comments">Part 4 — From Topics to a Table: Real Comments</h2>
+<p data-pagefind-weight="0.5">Now the real thing: 845 comments people posted under a KXAN video of a Texas House exchange over the Ten Commandments bill (you read the extremes of this set in Read First, Then Reveal). We keep only the top-level comments, not the replies. This time the topics go into a pandas table, beside each comment&#x27;s sentiment score, so we can ask: what are people talking about, how does each part of the conversation feel, and does the label we give a topic actually fit the comments filed under it? You&#x27;ll use this. Part 4 uses HW4&#x27;s names, df and textcolumn, and the same steps as HW4 Part B: a topic column, comments per topic, average sentiment per topic, then reading one topic&#x27;s comments. In HW4 you run them on your own file.</p>
+<pre data-pagefind-weight="0.5">!pip install -q vaderSentiment==3.3.2</pre>
+<pre data-pagefind-weight="0.5"># PLUMBING: load the KXAN comments, keep the top-level ones, and score their sentiment (as in HW3)
+import pandas as pd
+import textwrap
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+analyzer = SentimentIntensityAnalyzer()
+
+def get_sentiment(text):
+    return analyzer.polarity_scores(text)[&quot;compound&quot;]
+
+url = &quot;https://tcu-dcda.github.io/WRIT20833_2026/data/ten_commandments_kxan/tc_kxan_youtube_comments.csv&quot;
+kxan = pd.read_csv(url, keep_default_na=False)
+df = kxan[kxan[&quot;is_reply&quot;] == False].copy()   # top-level comments only
+text_column = &quot;comment_clean&quot;
+
+df[&quot;sentiment&quot;] = df[text_column].apply(get_sentiment)
+print(len(df), &quot;top-level comments, sentiment-scored.&quot;)</pre>
+<h4 id="step-1-words-dictionary-corpus">Step 1: words, dictionary, corpus</h4>
+<p data-pagefind-weight="0.5">The same three moves as Part 1, with one change: the word lists go into a column of the table, df[&quot;tokens&quot;], made with .apply() (from HW3). The new model gets new names (kxandictionary, kxancorpus, kxanlda), so nothing from Parts 1–3 is overwritten. The last lines look for empty bags: comments with no words left after the stopwords go. zip() walks two lists side by side, so each comment is paired with its own bag.</p>
+<pre data-pagefind-weight="0.5">df[&quot;tokens&quot;] = df[text_column].apply(preprocess_for_topics)
+
+kxan_dictionary = corpora.Dictionary(df[&quot;tokens&quot;])
+kxan_corpus = []
+for comment_words in df[&quot;tokens&quot;]:
+    kxan_corpus.append(kxan_dictionary.doc2bow(comment_words))
+print(&quot;Unique words:&quot;, len(kxan_dictionary))
+
+print(&quot;Comments with no words left (empty bags):&quot;)
+for comment, bag_of_words in zip(df[text_column], kxan_corpus):
+    if not bag_of_words:
+        print(&quot;  &quot;, repr(comment))</pre>
+<p data-pagefind-weight="0.5">Notice what the empty one is. A comment can say something real (surprise, a laugh, a shrug) and still leave the model nothing to work with.</p>
+<h4 id="step-2-train-and-read-the-topics">Step 2: train and read the topics</h4>
+<p data-pagefind-weight="0.5">Four topics, the same settings as before. Training on 845 comments takes a little longer than on 15.</p>
+<pre data-pagefind-weight="0.5">kxan_lda = LdaModel(corpus=kxan_corpus, id2word=kxan_dictionary, num_topics=4, random_state=42, passes=10)
+show_top_words(kxan_lda, 4)</pre>
+<pre data-pagefind-weight="0.5"># your turn — label each topic, or write &quot;muddy&quot; and the words that show it
+# Topic 0 =&gt;
+# Topic 1 =&gt;
+# Topic 2 =&gt;
+# Topic 3 =&gt;</pre>
+<p data-pagefind-weight="0.5">Some lists may share most of their words; that&#x27;s the single-debate overlap from Part 3. Look for a word that shows up near the top of more than one list. On our run, sabbath did (with sunday and saturday nearby): some commenters argue over which day the Sabbath is, a thread no one planned for when the video was posted. Read only these lists and you might decide this conversation is largely about the Sabbath. Your run may number the topics differently or rank the words differently. Hold any label loosely: Step 5 tests it.</p>
+<h4 id="step-3-give-every-comment-its-dominant-topic">Step 3: give every comment its dominant topic</h4>
+<p data-pagefind-weight="0.5">This is HW4&#x27;s B1, written out. dominanttopic returns -1 for an empty bag. Without that line, gensim would still hand back a topic mix for an empty bag (an almost even split), and max() would quietly file the comment under a real topic.</p>
+<pre data-pagefind-weight="0.5">def dominant_topic(bag_of_words):
+    if not bag_of_words:                 # empty bag -&gt; no real topic
+        return -1
+    topic_mix = kxan_lda.get_document_topics(bag_of_words)
+    return max(topic_mix, key=lambda pair: pair[1])[0]
+
+topics = []
+for bag_of_words in kxan_corpus:
+    topics.append(dominant_topic(bag_of_words))
+df[&quot;topic&quot;] = topics
+
+df[[text_column, &quot;sentiment&quot;, &quot;topic&quot;]].head()</pre>
+<h4 id="step-4-how-many-and-how-does-each-topic-feel">Step 4: how many, and how does each topic feel?</h4>
+<p data-pagefind-weight="0.5">Two lines you already know, now on the topic column. Topic -1 is the empty-bag row: report its size, but it is not a theme.</p>
+<pre data-pagefind-weight="0.5"># type along — comments per topic: df[&quot;topic&quot;], then .value_counts(), then .sort_index()</pre>
+<pre data-pagefind-weight="0.5"># type along — average sentiment per topic, as one chain (the shape VADER used for stance):
+#   df.groupby(&quot;topic&quot;)[&quot;sentiment&quot;].mean().round(3)
+#   (group by topic, take the sentiment column, average it, round to 3 decimal places)</pre>
+<p data-pagefind-weight="0.5">An average means little without its count. .agg([&quot;count&quot;, &quot;mean&quot;]) runs two summaries on each group at once, so each topic&#x27;s size sits beside its average. (HW4 Part B gives you this cell too.)</p>
+<pre data-pagefind-weight="0.5">df.groupby(&quot;topic&quot;)[&quot;sentiment&quot;].agg([&quot;count&quot;, &quot;mean&quot;]).round(3)</pre>
+<p data-pagefind-weight="0.5">How far apart are the averages, on VADER&#x27;s scale from -1 to +1? With more than a hundred comments in most topics, is a gap of a few hundredths a different feeling, or just a different mix of words? Hold that question for Step 5.</p>
+<h4 id="step-5-read-the-topic-then-test-the-label">Step 5: read the topic, then test the label</h4>
+<p data-pagefind-weight="0.5">Pick a topic whose list has your label&#x27;s word near the top (if you&#x27;re testing sabbath, pick the list where it ranks highest). Read five of its comments with their scores. Then count how many of its comments actually contain that word, and compare with the whole table.</p>
+<pre data-pagefind-weight="0.5"># EDIT THIS ONE: the topic number you want to read
+TOPIC_TO_READ = 0
+topic_rows = df[df[&quot;topic&quot;] == TOPIC_TO_READ]
+print(f&quot;Topic {TOPIC_TO_READ}: {len(topic_rows)} comments. The first five:&quot;)
+for comment, score in zip(topic_rows[text_column].head(5), topic_rows[&quot;sentiment&quot;].head(5)):
+    print()
+    print(f&quot;[{score:+.3f}]&quot;, textwrap.fill(comment, width=90))</pre>
+<pre data-pagefind-weight="0.5">LABEL_WORD = &quot;sabbath&quot;   # EDIT THIS ONE: the word your label rests on
+# type along — count the comments that contain LABEL_WORD, in this topic and in the whole table:
+#   1. mentions = topic_rows[text_column].str.lower().str.contains(LABEL_WORD, regex=False).sum()
+#      (.str.contains gives True or False for each comment; .sum() counts the Trues)
+#   2. overall = the same chain, on df[text_column] instead of topic_rows[text_column]
+#   3. print(mentions, &quot;of&quot;, len(topic_rows), &quot;in this topic;&quot;, overall, &quot;of&quot;, len(df), &quot;overall&quot;)</pre>
+<p data-pagefind-weight="0.5">Compare the two shares. If the topic&#x27;s share is close to the whole table&#x27;s, the topic isn&#x27;t really about your word: it just has its portion of a word that&#x27;s everywhere in small amounts. Why would a word top a list without filling the topic? A topic&#x27;s word list summarizes word weights, not comments. A long comment that uses a word many times adds weight every time it repeats it, so a few long comments can lift a word near the top of several lists. The list tells you which words the model leaned on; only the comments tell you what people said. If only a small share of a topic&#x27;s comments contain your word, your label describes some comments in the topic, not the topic. That&#x27;s the move from Checking the Machine: judge a sample yourself, then keep, narrow, or decline the claim.</p>
+<h4 id="step-6-one-claim-hedged">Step 6: one claim, hedged</h4>
+<p data-pagefind-weight="0.5">Write one sentence about this conversation that the evidence above can bear. A shape you can borrow: &gt; Topic &#x27;s top words () point to , but only of its comments mention ( of in &gt; the whole table), so the label fits part of the topic, not all of it. Its average sentiment () is &gt; the others&#x27;, and the comments I read . &quot;The topics are mixed, so they don&#x27;t support a claim about sub-conversations&quot; is also a claim, if the words and comments back it.</p>
+<pre data-pagefind-weight="0.5"># your turn — your one sentence, as a comment
+#</pre>
 <h2 id="putting-it-all-together">Putting It All Together</h2>
 <p data-pagefind-weight="0.5">The whole pipeline, start to finish: the moves you&#x27;ll run in HW4. This time it&#x27;s written the way you&#x27;ll often see it in other people&#x27;s code and in AI-written code: compressed.</p>
 <p data-pagefind-weight="0.5">&gt; Reading note: a one-line shortcut. The cell below uses a compact Python pattern called a list &gt; comprehension: a loop that builds a list, squeezed onto one line. You won&#x27;t have to write one in this &gt; class; you just need to be able to read it. Here is Part 1&#x27;s tokens loop both ways. They do exactly the &gt; same thing: &gt; &gt; python &gt; # the long way (Part 1) &gt; tokens = [] &gt; for doc in docs: &gt; tokens.append(preprocessfortopics(doc)) &gt; &gt; # the one-line way &gt; tokens = [preprocessfortopics(doc) for doc in docs] &gt; &gt; &gt; Read it left to right: &quot;make a list of preprocessfortopics(doc), for each doc in docs.&quot; When &gt; you see [ ... for ... in ... ] in this cell or in HW4, translate it back into the long loop.</p>
@@ -148,8 +248,11 @@ lda = LdaModel(corpus=corpus, id2word=dictionary, num_topics=3, random_state=42,
 
 print(&quot;Discovered topics (your job: name them):&quot;)
 show_top_words(lda, 3)</pre>
-<pre data-pagefind-weight="0.5"># your turn — change num_topics above to 2 or 5, rerun, and see how the story changes</pre>
+<p data-pagefind-weight="0.5">This cell reuses the names tokens, dictionary, corpus and lda, so it replaces Part 1&#x27;s model. That&#x27;s fine here. When you try another setting, give the new model its own name (as Part 4 did, and as HW4 Part C asks with lda2 and lda6), so the model a topic column came from stays put.</p>
+<pre data-pagefind-weight="0.5"># your turn — copy the lda = LdaModel(...) line above, change the name to lda_5 and set num_topics=5,
+# then show_top_words(lda_5, 5). How does the story change from 3 topics?</pre>
 <h2 id="sneak-preview-where-this-is-going">Sneak Preview: Where This Is Going</h2>
-<p data-pagefind-weight="0.5">HW4 is the capstone of the techniques. You&#x27;ll run topic modeling on a dataset you collected — and then integrate all three analyses: term frequency (what words), sentiment (what feeling), and topics (what themes), on the same texts. One line ties them together — average sentiment per topic — and suddenly you can say not just &quot;the crowd is split,&quot; but &quot;this theme has the lowest average VADER score and that one the highest.&quot; (Then the honest part: check how many comments sit behind each average, and read some of them. Negative words are not the same as anger, and an average can hide a split.) That integrated, evidence-backed reading of a real cultural conversation is exactly what your final capstone asks for. You now have every tool it needs.</p>
+<p data-pagefind-weight="0.5">HW4 is the capstone of the techniques. You&#x27;ll run topic modeling on a dataset you collected — and then integrate all three analyses: term frequency (what words), sentiment (what feeling), and topics (what themes), on the same texts. You did each step of that in Part 4 on the KXAN comments. One line ties them together — average sentiment per topic — and then the honest part: check how many comments sit behind each average, read some of them, and test your label against them. Negative words are not the same as anger, and an average can hide a split. That integrated, evidence-backed reading of a real cultural conversation is exactly what your final capstone asks for. Friday&#x27;s lab starts it on your own data. You now have every tool it needs.</p>
 <h2 id="playground">Playground</h2>
+<p data-pagefind-weight="0.5">Three places to start: 1. Same data, different seed. Train kxanlda7 with randomstate=7 and showtopwords(kxanlda7, 4). Does sabbath still sit near the top of more than one list? What stayed, and what moved? 2. More or fewer topics. Train kxanlda6 with numtopics=6. Does any thread split, or a new one appear? 3. Add the replies. Rebuild the pipeline on the whole kxan table (replies included) under new names. Replies argue with other commenters. Do the topics change?</p>
 <pre data-pagefind-weight="0.5"># use this space to experiment!</pre></div></div><footer class="site-footer"><div class="bar"><span>WRIT 20833 · notebook text</span><span class="spacer"></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/TCU-DCDA/WRIT20833_2026">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/">Colab ↗</a></div></footer><script>(function(){var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");if(!t||!n)return;t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");});n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");t.setAttribute("aria-expanded","false");});});})();</script><script>(function(){if(/[?&]all(=|&|$)/.test(location.search))return;var d=new Date(),p=function(n){return(n<10?"0":"")+n},t=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());document.querySelectorAll("a[data-opens],div.card[data-opens]").forEach(function(a){var o=a.getAttribute("data-opens"),l=a.getAttribute("data-opens-label")||o;if(o<=t)return;if(a.tagName==="DIV"){a.querySelectorAll("a.alt").forEach(function(x){x.remove();});a.querySelectorAll("a").forEach(function(x){var y=document.createElement("span");y.innerHTML=x.innerHTML;x.replaceWith(y);});a.classList.remove("linked");a.classList.add("locked");a.title="Opens "+l;var v=a.querySelector(".when");if(v)v.insertAdjacentHTML("beforeend",' <span class="opens">· opens '+l+"</span>");return;}var c=a.classList.contains("card"),s=document.createElement(c?"div":"span");s.className=a.className+(c?" locked":" nb-locked");s.innerHTML=a.innerHTML;s.title="Opens "+l;var w=c?s.querySelector(".when"):null,tag='<span class="opens">'+(c?"· opens ":"(opens ")+l+(c?"":")")+"</span>";if(w){w.insertAdjacentHTML("beforeend"," "+tag);}else{s.insertAdjacentHTML("beforeend"," "+tag);}a.replaceWith(s);});})();</script></body></html>
