@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration: Close → Distant → Close — notebook text — WRIT 20833</title>
+<link rel="stylesheet" href="../styles.css"><style>
+.reading [id]{scroll-margin-top:84px;}
+.reading pre{overflow-x:auto;}
+.reading h2:target,.reading h3:target,.reading h4:target{background:var(--clay-bg);color:var(--clay-ink);
+  padding:2px 6px;margin-left:-6px;border-radius:3px;}
+.nb-note{font-size:14px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;
+  margin:6px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+</style><meta name="robots" content="noindex"></head>
+<body><header class="site-header" data-pagefind-ignore="all"><div class="bar"><a href="../index.html" class="brand"><span class="k">WRIT 20833 · Fall 2026</span><span class="name">When Coding Meets Culture</span></a><button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="../schedule.html" class="nav-pill">Schedule</a><a href="../index.html#lectures" class="nav-pill">Lectures</a><a href="../index.html#codealongs" class="nav-pill">Code-alongs</a><a href="../index.html#assignments" class="nav-pill">Assignments</a><a href="../index.html#resources" class="nav-pill">Resources</a></nav><div class="site-search"><form class="site-search-form" role="search" action="../search.html" method="get"><label class="visually-hidden" for="site-search-q">Search the course site</label><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" name="q" id="site-search-q" placeholder="Search" autocomplete="off"></form><a class="site-search-link" href="../search.html" aria-label="Search the course site"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div></div></header><div class="wrap"><div class="reading"><span hidden data-pagefind-meta="kind:Code-along · Day 18"></span><span hidden data-pagefind-meta="colab:https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb"></span><span hidden data-pagefind-meta="opens:2026-12-04"></span><p class="nb-note" data-pagefind-ignore="all">Code-along · Day 18 · the notebook's text, to read and review. To run the code, <a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb">open it in Colab ↗</a></p><h1>Integration: Close → Distant → Close</h1>
+<p data-pagefind-weight="0.5">When Coding Meets Culture: Developing Data-Driven Opinions Make an editable copy of this worksheet by going to File &gt; Save a copy in Drive New to Colab, or submitting? See Working in Colab.</p>
+<p data-pagefind-weight="0.5">How this notebook works. Most cells are complete: run them and read. A few are blank on purpose: - type along — a comment says what to write; type it with me, then run it. - your turn — write your own reading, label, or sentence. If a cell gives you an error, read the message — errors are part of the work here, not something to hide.</p>
+<h3 id="why-we-re-doing-this">Why we&#x27;re doing this</h3>
+<p data-pagefind-weight="0.5">- From the lecture. Integration: hear one voice closely, hear the many at a distance, then return to one voice to check that the many are still people. Every tool you&#x27;ve learned so far is the &quot;distant&quot; part. Today is about the two &quot;close&quot; ends. - Where you&#x27;ll use it. HW4 Part B (due Monday) is this lab on your own data: B1–B3 are Steps 2–3 here, and B4 is Steps 4–5. Your capstone notebook&#x27;s steps 3–5 are this whole notebook. - The question to keep asking. Does my claim still hold when I read the comments it&#x27;s about?</p>
+<h2 id="step-0-wednesday-s-table-rebuilt">Step 0: Wednesday&#x27;s Table, Rebuilt</h2>
+<p data-pagefind-weight="0.5">The same 845 KXAN comments as Wednesday&#x27;s Part 4, the same 4-topic model. One plumbing cell rebuilds the whole table: sentiment score, positive/negative/neutral label (HW3&#x27;s cutoffs), word list, and topic for every comment. You&#x27;ve typed every line of it before; run it and check the topics look like Wednesday&#x27;s.</p>
+<pre data-pagefind-weight="0.5">!pip install -q gensim vaderSentiment==3.3.2</pre>
+<pre data-pagefind-weight="0.5"># PLUMBING: rebuild Wednesday&#x27;s table (Topic Modeling Part 4) in one cell. Every line is one you&#x27;ve run before.
+import re, textwrap
+from collections import Counter
+import pandas as pd
+from gensim import corpora
+from gensim.models import LdaModel
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+analyzer = SentimentIntensityAnalyzer()
+
+def split_into_words(any_chunk_of_text):
+    return re.split(r&quot;\W+&quot;, str(any_chunk_of_text).lower())
+
+stopwords = [&quot;i&quot;, &quot;me&quot;, &quot;my&quot;, &quot;myself&quot;, &quot;we&quot;, &quot;our&quot;, &quot;ours&quot;, &quot;ourselves&quot;, &quot;you&quot;, &quot;your&quot;, &quot;yours&quot;, &quot;yourself&quot;, &quot;yourselves&quot;, &quot;he&quot;, &quot;him&quot;, &quot;his&quot;, &quot;himself&quot;, &quot;she&quot;, &quot;her&quot;, &quot;hers&quot;, &quot;herself&quot;, &quot;it&quot;, &quot;its&quot;, &quot;itself&quot;, &quot;they&quot;, &quot;them&quot;, &quot;their&quot;, &quot;theirs&quot;, &quot;themselves&quot;, &quot;what&quot;, &quot;which&quot;, &quot;who&quot;, &quot;whom&quot;, &quot;this&quot;, &quot;that&quot;, &quot;these&quot;, &quot;those&quot;, &quot;am&quot;, &quot;is&quot;, &quot;are&quot;, &quot;was&quot;, &quot;were&quot;, &quot;be&quot;, &quot;been&quot;, &quot;being&quot;, &quot;have&quot;, &quot;has&quot;, &quot;had&quot;, &quot;having&quot;, &quot;do&quot;, &quot;does&quot;, &quot;did&quot;, &quot;doing&quot;, &quot;a&quot;, &quot;an&quot;, &quot;the&quot;, &quot;and&quot;, &quot;but&quot;, &quot;if&quot;, &quot;or&quot;, &quot;because&quot;, &quot;as&quot;, &quot;until&quot;, &quot;while&quot;, &quot;of&quot;, &quot;at&quot;, &quot;by&quot;, &quot;for&quot;, &quot;with&quot;, &quot;about&quot;, &quot;against&quot;, &quot;between&quot;, &quot;into&quot;, &quot;through&quot;, &quot;during&quot;, &quot;before&quot;, &quot;after&quot;, &quot;above&quot;, &quot;below&quot;, &quot;to&quot;, &quot;from&quot;, &quot;up&quot;, &quot;down&quot;, &quot;in&quot;, &quot;out&quot;, &quot;on&quot;, &quot;off&quot;, &quot;over&quot;, &quot;under&quot;, &quot;again&quot;, &quot;further&quot;, &quot;then&quot;, &quot;once&quot;, &quot;here&quot;, &quot;there&quot;, &quot;when&quot;, &quot;where&quot;, &quot;why&quot;, &quot;how&quot;, &quot;all&quot;, &quot;any&quot;, &quot;both&quot;, &quot;each&quot;, &quot;few&quot;, &quot;more&quot;, &quot;most&quot;, &quot;other&quot;, &quot;some&quot;, &quot;such&quot;, &quot;no&quot;, &quot;nor&quot;, &quot;not&quot;, &quot;only&quot;, &quot;own&quot;, &quot;same&quot;, &quot;so&quot;, &quot;than&quot;, &quot;too&quot;, &quot;very&quot;, &quot;s&quot;, &quot;t&quot;, &quot;can&quot;, &quot;will&quot;, &quot;just&quot;, &quot;don&quot;, &quot;should&quot;, &quot;now&quot;, &quot;ve&quot;, &quot;ll&quot;, &quot;amp&quot;]
+
+def meaningful_words(comment):                      # HW4 A1
+    kept_words = []
+    for word in split_into_words(comment):
+        if word and word not in stopwords:
+            kept_words.append(word)
+    return kept_words
+
+def get_sentiment(text):                            # HW3
+    return analyzer.polarity_scores(text)[&quot;compound&quot;]
+
+def label_sentiment(score):                         # HW3 B1&#x27;s cutoffs
+    if score &gt;= 0.05:
+        return &quot;positive&quot;
+    if score &lt;= -0.05:
+        return &quot;negative&quot;
+    return &quot;neutral&quot;
+
+# the KXAN top-level comments
+url = &quot;https://tcu-dcda.github.io/WRIT20833_2026/data/ten_commandments_kxan/tc_kxan_youtube_comments.csv&quot;
+kxan = pd.read_csv(url, keep_default_na=False)
+df = kxan[kxan[&quot;is_reply&quot;] == False].copy()
+text_column = &quot;comment_clean&quot;
+
+df[&quot;sentiment&quot;] = df[text_column].apply(get_sentiment)
+df[&quot;label&quot;] = df[&quot;sentiment&quot;].apply(label_sentiment)
+df[&quot;tokens&quot;] = df[text_column].apply(meaningful_words)
+
+# Wednesday&#x27;s model: same data, same settings
+kxan_dictionary = corpora.Dictionary(df[&quot;tokens&quot;])
+kxan_corpus = []
+for comment_words in df[&quot;tokens&quot;]:
+    kxan_corpus.append(kxan_dictionary.doc2bow(comment_words))
+kxan_lda = LdaModel(corpus=kxan_corpus, id2word=kxan_dictionary, num_topics=4, random_state=42, passes=10)
+
+def dominant_topic(bag_of_words):
+    if not bag_of_words:                 # empty bag -&gt; no real topic
+        return -1
+    topic_mix = kxan_lda.get_document_topics(bag_of_words)
+    return max(topic_mix, key=lambda pair: pair[1])[0]
+
+topics = []
+for bag_of_words in kxan_corpus:
+    topics.append(dominant_topic(bag_of_words))
+df[&quot;topic&quot;] = topics
+
+print(len(df), &quot;comments, each with a sentiment score, a label, its words, and a topic.&quot;)
+print()
+for topic_number in range(4):
+    top_words = []
+    for word, weight in kxan_lda.show_topic(topic_number, 6):
+        top_words.append(word)
+    print(f&quot;  Topic {topic_number}: {&#x27;, &#x27;.join(top_words)}&quot;)</pre>
+<h2 id="step-1-close-first">Step 1: Close, First</h2>
+<p data-pagefind-weight="0.5">Before any numbers: read three comments picked at random, and write down what you think this conversation is about and how it feels. That first impression is a prediction. The numbers will test it, and you&#x27;ll come back to it at the end.</p>
+<pre data-pagefind-weight="0.5">for row_number, row in df.sample(3, random_state=18).iterrows():
+    print(f&quot;[{row_number}]&quot;)
+    print(textwrap.fill(row[text_column], width=90, initial_indent=&quot;    &quot;, subsequent_indent=&quot;    &quot;))
+    print()</pre>
+<pre data-pagefind-weight="0.5"># your turn — from these three alone:
+# This conversation seems to be about:
+# It feels:</pre>
+<h2 id="step-2-distant-which-words-and-how-many-people">Step 2: Distant — Which Words, and How Many People?</h2>
+<p data-pagefind-weight="0.5">The frequency lens from HW2 and Count Your Data: every word list joined into one, then Counter.</p>
+<pre data-pagefind-weight="0.5">all_words = []
+for comment_words in df[&quot;tokens&quot;]:
+    for word in comment_words:
+        all_words.append(word)
+
+top_words = Counter(all_words).most_common(10)
+top_words</pre>
+<p data-pagefind-weight="0.5">A count of words is not a count of people. One commenter who repeats a word ten times adds ten to its count. So for each top word, count how many comments use it at least once.</p>
+<pre data-pagefind-weight="0.5"># type along — words vs. comments, for the top 5 words:
+#   for word, count in top_words[:5]:
+#       comments_with_word = 0
+#       for comment_words in df[&quot;tokens&quot;]:          &lt;- a loop inside the loop
+#           if word in comment_words:
+#               comments_with_word += 1
+#       print(word, &quot;-&quot;, count, &quot;uses, in&quot;, comments_with_word, &quot;of&quot;, len(df), &quot;comments&quot;)</pre>
+<p data-pagefind-weight="0.5">Rank the words by comments instead of uses. Does the order change? On our run it did: sabbath was second by uses but third by comments, behind god and commandments, and in fewer than one comment in six. A smaller group of commenters wrote about it at length. &quot;The conversation is about the Sabbath&quot; and &quot;some commenters write a lot about the Sabbath&quot; are different claims. Which one do these numbers support?</p>
+<h2 id="step-3-distant-how-does-each-topic-feel-and-what-does-the-average-hide">Step 3: Distant — How Does Each Topic Feel, and What Does the Average Hide?</h2>
+<p data-pagefind-weight="0.5">First the table from Wednesday: each topic&#x27;s count beside its average score.</p>
+<pre data-pagefind-weight="0.5">df.groupby(&quot;topic&quot;)[&quot;sentiment&quot;].agg([&quot;count&quot;, &quot;mean&quot;]).round(3)</pre>
+<p data-pagefind-weight="0.5">Now look underneath each average. pd.crosstab(df[&quot;topic&quot;], df[&quot;label&quot;]) counts every topic/label pair: one row per topic, one column per label. normalize=&quot;index&quot; turns each row into shares that add up to 1, so topics of different sizes can be compared. The structure: python pd.crosstab(rowcolumn, columncolumn) # counts pd.crosstab(rowcolumn, columncolumn, normalize=&quot;index&quot;) # each row as shares</p>
+<pre data-pagefind-weight="0.5">print(&quot;Comments per topic and label:&quot;)
+print(pd.crosstab(df[&quot;topic&quot;], df[&quot;label&quot;]))
+print()
+print(&quot;The same, as shares of each topic:&quot;)
+print(pd.crosstab(df[&quot;topic&quot;], df[&quot;label&quot;], normalize=&quot;index&quot;).round(2))</pre>
+<p data-pagefind-weight="0.5">Read one topic&#x27;s row across. If its average is mildly positive, does that mean most of its comments are mildly positive? Or is it a large positive group and a sizable negative one, averaging out to &quot;mild&quot;? Checking the Machine, step 4: spread, not just the middle. On our run, every topic had a sizable share of negative comments under a mildly positive average. And one more gap: a positive label is VADER&#x27;s reading of tone. It says nothing about which side a writer is on. That&#x27;s Step 4.</p>
+<h2 id="step-4-close-again-check-one-topic-by-hand">Step 4: Close, Again — Check One Topic by Hand</h2>
+<p data-pagefind-weight="0.5">This is Checking the Machine (the course&#x27;s validation routine), on one topic. 4a. Write the claim first. One sentence about one topic, naming the number it rests on. Then say what &quot;support&quot; and &quot;oppose&quot; mean here.</p>
+<pre data-pagefind-weight="0.5"># your turn — before you read anything below:
+# My claim about topic __ (and the number it rests on):
+# &quot;support&quot; means:
+# &quot;oppose&quot; means:</pre>
+<p data-pagefind-weight="0.5">4b. Pick a sample: not just the exciting cases. Pick the topic your claim is about.</p>
+<p data-pagefind-weight="0.5">What the sample cell does. It follows Checking the Machine&#x27;s step 2, inside one topic: - topicrows.nlargest(3, &quot;sentiment&quot;) and .nsmallest(3, ...): the 3 highest- and 3 lowest-scoring comments, where VADER is most confident. .drop(...) sets rows aside first so no comment is picked twice (the same move as HW3 B3). - .sample(2, randomstate=1): 2 ordinary comments picked at random. randomstate makes it the same 2 every time you run it. - pd.concat([...]) stacks the three groups; .sortindex() mixes them into row order, so you can&#x27;t tell which group a comment came from. Only the text prints.</p>
+<pre data-pagefind-weight="0.5"># EDIT THIS ONE: the topic you want to check (from the table above)
+TOPIC_TO_CHECK = 1
+
+topic_rows = df[df[&quot;topic&quot;] == TOPIC_TO_CHECK]
+highest = topic_rows.nlargest(3, &quot;sentiment&quot;)
+lowest = topic_rows.drop(highest.index).nsmallest(3, &quot;sentiment&quot;)
+ordinary = topic_rows.drop(highest.index).drop(lowest.index).sample(2, random_state=1)
+check_sample = pd.concat([highest.assign(group=&quot;highest&quot;),
+                          lowest.assign(group=&quot;lowest&quot;),
+                          ordinary.assign(group=&quot;random&quot;)])
+
+print(f&quot;Topic {TOPIC_TO_CHECK}: {len(check_sample)} comments, in row order, scores hidden:&quot;)
+print()
+for row_number, row in check_sample.sort_index().iterrows():
+    print(f&quot;[{row_number}]&quot;)
+    print(textwrap.fill(row[text_column], width=90, initial_indent=&quot;    &quot;, subsequent_indent=&quot;    &quot;))
+    print()</pre>
+<p data-pagefind-weight="0.5">4c. Judge first, then look. Label each comment&#x27;s stance from its words alone. Use &quot;unclear&quot; when you can&#x27;t tell and &quot;n/a&quot; when it isn&#x27;t about the law. Then run the cell: it reveals VADER&#x27;s scores and labels beside yours. (The mystance dictionary and .map() work exactly as in HW3 B3.)</p>
+<pre data-pagefind-weight="0.5"># your turn — for each [row number] above, write &quot;support&quot;, &quot;oppose&quot;, &quot;unclear&quot;, or &quot;n/a&quot;
+# (&quot;support&quot; = for posting the Ten Commandments in Texas classrooms; &quot;oppose&quot; = against it).
+# The two entries below only show the pattern: replace them with your row numbers.
+# Label every comment BEFORE you run this cell: running it reveals VADER&#x27;s labels.
+my_stance = {
+    0: &quot;support&quot;,
+    1: &quot;oppose&quot;,
+}
+
+check_sample[&quot;stance&quot;] = check_sample.index.map(my_stance)
+check_sample.sort_index()[[&quot;group&quot;, &quot;sentiment&quot;, &quot;label&quot;, &quot;stance&quot;]]</pre>
+<p data-pagefind-weight="0.5">4d. Compare. The table below crosses VADER&#x27;s tone label with your stance label. If positive tone meant support, every &quot;positive&quot; row would be &quot;support.&quot;</p>
+<pre data-pagefind-weight="0.5">pd.crosstab(check_sample[&quot;label&quot;], check_sample[&quot;stance&quot;])</pre>
+<p data-pagefind-weight="0.5">Look at the disagreements, not the agreements. Common reasons: sarcasm, quoting the other side, praise for one speaker in the video (&quot;he cooked her&quot;), a religious word VADER scores as warm in an angry comment. Each reason is a sentence you can write about your method.</p>
+<h2 id="step-5-decide-what-your-claim-can-bear">Step 5: Decide What Your Claim Can Bear</h2>
+<p data-pagefind-weight="0.5">Checking the Machine, steps 5 and 6. Choose one, and say why in a sentence: - Keep it. The sample mostly agreed, and the counts are big enough to matter. - Narrow it. True for part of the topic, or only with a qualifier (&quot;by VADER&#x27;s lexicon...&quot;). - Decline it. Too many disagreements, or a category you couldn&#x27;t define. &quot;This method can&#x27;t answer that here&quot; is a real result. Then write the limit sentence: what did this method flatten, who chose it, and how far can you trust it here? Last, go back to your Step 1 prediction. What did the numbers confirm, and what did only reading show you?</p>
+<pre data-pagefind-weight="0.5"># your turn —
+# Keep, narrow, or decline (and why):
+# My claim, rewritten if I narrowed it:
+# Limit sentence:
+# My Step 1 prediction, looking back:</pre>
+<h2 id="step-6-now-your-data">Step 6: Now Your Data</h2>
+<p data-pagefind-weight="0.5">Open your HW4 notebook (your own CSV, the same one as HW3). This lab maps onto it directly: | This lab | HW4 | Your capstone notebook | |---|---|---| | Step 0 (the table) | Part A, B1 | 1–2: load, clean | | Step 2 (frequency) | your Count Your Data / HW3 top word | 3: the lenses | | Step 3 (count, mean, the split) | B2, B3 and its two given cells | 3: bring the lenses together | | Steps 4–5 (claim, sample, judge, decide) | B4 | 4–5: close → distant → close, one honest limit | For your own data, the sample code from Checking the Machine works with your column names. Use the rest of class to work through HW4 Part B, and bring the questions you hit to the Code Guide or to me.</p>
+<h2 id="sneak-preview-where-this-is-going">Sneak Preview: Where This Is Going</h2>
+<p data-pagefind-weight="0.5">Monday&#x27;s lecture, Going Public, takes the claim you just narrowed and asks how to say it to someone who wasn&#x27;t in this room: what number to give them, which comment to quote, and how to be honest about the limit without burying the finding. That&#x27;s your capstone essay. The notebook you build for it is today&#x27;s lab, on the data you care about.</p>
+<h2 id="playground">Playground</h2>
+<p data-pagefind-weight="0.5">Three places to start: 1. Another topic. Change TOPICTOCHECK and run Steps 4b–4d again. Does the same kind of disagreement show up? 2. Which kind of zero? Print five comments with df[df[&quot;sentiment&quot;] == 0]. Is each one calm, or did VADER find no words it knows? (Checking the Machine, step 4.) 3. Replies. Wednesday&#x27;s data left out the replies. Filter kxan to isreply == True, score them, and compare their positive/negative shares with the top-level comments.</p>
+<pre data-pagefind-weight="0.5"># use this space to experiment!</pre></div></div><footer class="site-footer"><div class="bar"><span>WRIT 20833 · notebook text</span><span class="spacer"></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/TCU-DCDA/WRIT20833_2026">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/">Colab ↗</a></div></footer><script>(function(){var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");if(!t||!n)return;t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");});n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");t.setAttribute("aria-expanded","false");});});})();</script><script>(function(){if(/[?&]all(=|&|$)/.test(location.search))return;var d=new Date(),p=function(n){return(n<10?"0":"")+n},t=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());document.querySelectorAll("a[data-opens],div.card[data-opens]").forEach(function(a){var o=a.getAttribute("data-opens"),l=a.getAttribute("data-opens-label")||o;if(o<=t)return;if(a.tagName==="DIV"){a.querySelectorAll("a.alt").forEach(function(x){x.remove();});a.querySelectorAll("a").forEach(function(x){var y=document.createElement("span");y.innerHTML=x.innerHTML;x.replaceWith(y);});a.classList.remove("linked");a.classList.add("locked");a.title="Opens "+l;var v=a.querySelector(".when");if(v)v.insertAdjacentHTML("beforeend",' <span class="opens">· opens '+l+"</span>");return;}var c=a.classList.contains("card"),s=document.createElement(c?"div":"span");s.className=a.className+(c?" locked":" nb-locked");s.innerHTML=a.innerHTML;s.title="Opens "+l;var w=c?s.querySelector(".when"):null,tag='<span class="opens">'+(c?"· opens ":"(opens ")+l+(c?"":")")+"</span>";if(w){w.insertAdjacentHTML("beforeend"," "+tag);}else{s.insertAdjacentHTML("beforeend"," "+tag);}a.replaceWith(s);});})();</script></body></html>
