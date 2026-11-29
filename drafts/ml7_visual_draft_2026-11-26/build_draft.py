@@ -153,6 +153,13 @@ CSS = '''
 .slide.split:not(.title)>.split-grid{align-items:start;}
 .slide .col-img figure:not(.evidence) img{max-height:62vh;width:100%;object-fit:contain;}
 .draft-nav-label{color:var(--clay-ink);opacity:1;}
+/* chat-bubble reveal pair (slides 7-8): one large centered image, identical box on both slides */
+.slide.reveal>figure{max-width:none;align-self:center;margin-top:4px;}
+.slide.reveal figure img{max-height:66vh;max-width:100%;width:auto;}
+.slide.reveal.fitted figure img{max-height:66vh;}
+/* Borges diptych (last slide): standard columns (a wider image column shrank the text at 1280x720);
+   the wide painting is centered vertically beside the text instead of hanging at the top */
+.slide.split.wide-img:not(.title)>.split-grid{align-items:center;}
 @media(max-width:1000px) and (min-width:761px){
  .slide.split>.split-grid{grid-template-columns:1fr 1fr;gap:4%;}
  .slide .evidence th,.slide .evidence td{padding:10px 5px;font-size:17px;}
@@ -231,6 +238,36 @@ if __name__ == '__main__':
                         'No lemmatizing: school/schools and classroom/classrooms count as different words. '
                         + run_note)
     source_notes[8] = 'Blei, Ng & Jordan (2003), section 3 and equation 6: word-topic assignment depends on the topic-word probabilities and the document topic mixture. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The examples are constructed to illustrate shared vocabulary; they are not model predictions. A shared word does not by itself establish multiple subjects in a document. Short, otherwise uninformative documents may leave the model uncertain even if it returns a confident-looking mixture. Topic priors and the learned corpus patterns also affect that estimate.'
+    # Two reveal slides (chat bubbles) now follow the co-occurrence slide (6): shift later notes by two.
+    source_notes = {(number + 2 if number >= 7 else number): note for number, note in source_notes.items()}
+    bubbles = ('Constructed teaching example, not collected comments. Image master: '
+               'materials/lectures/images/ml7_chat_bubbles_{name}.png; embedded as '
+               'assets/ml7_chat_bubbles_{name}.jpg (compressed, 1671x941 for both slides). '
+               'Generated with the built-in image_gen tool; prompts in image_prompts.json. ')
+    source_notes[7] = (bubbles.format(name='plain') +
+                       'Ask: what subject do these three comments share? Let students answer before advancing; '
+                       'no one has to be told it is about a sports team. Then ask whether the three agree: one '
+                       'celebrates a win, one defends the coach after a loss, one only describes practice. '
+                       'A shared topic does not require a shared opinion.')
+    source_notes[8] = (bubbles.format(name='color_coded') +
+                       'Green: coach, team, and game occur together in all three comments. That repeated '
+                       'co-occurrence across documents is the kind of evidence a topic model works from. '
+                       '"Coach" is a noun in the first two comments and a verb in the third ("They coach the team"); '
+                       'our word-count preprocessing turns both into the same token, coach. '
+                       'Gray: stopwords (the, our, but, they, before; all on the course stopword list), removed before modeling. '
+                       'Orange: the content words that remain, each appearing in only one of these comments; '
+                       'that is what the legend\'s "Low co-occurrence" means here. '
+                       'The colors illustrate co-occurrence. They are not LDA topic probabilities, and no model was run. '
+                       'And the three still disagree: a shared topic does not require a shared opinion.')
+    source_notes[22] += (' Illustration: a diptych after Borges, a one-to-one map lying over the valley it represents '
+                         '(left) beside a small traveler\'s map of the same valley that keeps only river, bridge, town, and route (right). '
+                         'Generated with the built-in image_gen tool. Master: materials/lectures/images/ml7_borges_map_diptych.png; '
+                         'embedded as assets/ml7_borges_map_diptych.jpg. Prompt: image_prompts.json.')
+    # Tag the two chat-bubble slides so the reveal CSS can enlarge and center their image.
+    text = re.sub(r'<section class="slide">(?=(?:(?!</section>).)*?alt="(?:Three|The same three) chat bubbles)',
+                  '<section class="slide reveal">', text, flags=re.S)
+    text = re.sub(r'<section class="slide split">(?=(?:(?!</section>).)*?alt="A painted diptych of one river valley)',
+                  '<section class="slide split wide-img">', text, flags=re.S)
     slide_no = 0
     def add_notes(match):
         global slide_no

@@ -95,6 +95,24 @@ Repeated patterns across documents help the model estimate topics.
 ::: visual cooccurrence
 -->
 
+## What do these three comments share?
+
+<!-- slide:
+Name the subject before the colors appear.
+
+![Three chat bubbles under the heading “Three comments. One topic.” Bubble 1: “The coach helped our team win the game.” Bubble 2: “Our team lost the game, but the coach made good decisions.” Bubble 3: “They coach the team before every game.” Footer: Constructed teaching example.](drafts/ml7_visual_draft_2026-11-26/assets/ml7_chat_bubbles_plain.jpg)
+-->
+
+<!-- slide:
+Green recurs together · gray is dropped · orange stays.
+
+![The same three chat bubbles with each word colored. Coach, team, and game are green in all three bubbles. The stopwords the, our, but, they, and before are light gray. The remaining words, helped, win, lost, made, good, decisions, and every, are orange. Legend: gray Stopwords, green High co-occurrence, orange Low co-occurrence. Footer: Constructed teaching example.](drafts/ml7_visual_draft_2026-11-26/assets/ml7_chat_bubbles_color_coded.jpg)
+-->
+
+## Organizing a library without reading the books
+
+<!-- layout: split -->
+
 <!-- slide:
 **LDA (Latent Dirichlet Allocation)** is an **unsupervised machine learning**
 method: it learns patterns from texts without examples already labeled by a person.
@@ -279,6 +297,8 @@ Changing the seed or software can change the result.
 
 ## What the model can't hear
 
+<!-- layout: split -->
+
 <!-- slide:
 Topic modeling lets us compare patterns across hundreds of documents.
 But its reach depends on what we collected and how we interpret it.
@@ -302,4 +322,6 @@ where to look more closely.
 A useful map leaves details out; a useful model does too.*
 
 ### Find a pattern. Read the texts. Decide what the evidence supports.
+
+![A painted diptych of one river valley. Left: an enormous parchment map, drawn at full size, lies over the whole valley, its inked river, bridge, trees, and towered town on top of the real ones; a torn edge lifts to show real grass, road, and river underneath, where small travelers walk. Right: over a traveler's shoulder, a small parchment map held in two hands shows only a river line, a bridge symbol, a few town marks, and one red route, with the same valley, bridge, and town beyond.](drafts/ml7_visual_draft_2026-11-26/assets/ml7_borges_map_diptych.jpg)
 -->
