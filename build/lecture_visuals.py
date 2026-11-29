@@ -1,19 +1,14 @@
-"""Build only this isolated ML7 draft; never write the published deck or stylesheet.
+"""Native HTML visuals for lecture slides and reading pages, and the CSS they need.
 
-Run from any directory: python3 <path-to-this-file>
-The source retains the course's slide-block format, with native visual markers.
+A slide block (or a reading-page section) names one with a line `::: visual NAME`; build_lectures.py
+renders it as a figure in place. Tables and charts stay real HTML: editable, searchable, readable by
+screen readers, and exact (no baked-in text). Ported from the ML7 visual & clarity draft (2026-11-26),
+published as ML7 on 2026-11-29. Every example here is labeled on the figure as constructed, illustrative,
+or actual notebook output.
+
+DECK_CSS is added only to decks that use a visual or a section class; READING_CSS only to reading pages
+that use a visual, so lectures without them build exactly as before.
 """
-from pathlib import Path
-import base64
-import html
-import re
-import sys
-
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
-sys.path.insert(0, str(ROOT / 'build'))
-import build_lectures as deck
-
 
 VISUALS = {
     'cooccurrence': '''<figure class="evidence cooccurrence">
@@ -116,8 +111,8 @@ VISUALS = {
     </figure>''',
 }
 
-CSS = '''
-/* Draft additions use the existing Reading Room tokens and type. */
+DECK_CSS = '''
+/* Native lecture visuals (::: visual NAME) and per-section slide classes (<!-- class: NAME -->). */
 .slide .evidence{width:100%;text-align:left;margin:0;}
 .slide .evidence h3{font-size:clamp(24px,2.3vw,31px);margin:0 0 24px;}
 .slide .evidence table{width:100%;border-collapse:collapse;}
@@ -143,6 +138,7 @@ CSS = '''
 .slide .topic-count .evidence-note{margin-top:14px;}
 .word-group{display:block;white-space:normal;margin:2px 0;}
 .slide .topic-count td{padding:8px 12px;}
+.slide .topic-count .word-group{margin:0;}  /* the 6-topic row stacks 6 groups; their margins pushed the note into the nav at 1280x720 */
 .slide .model-output tbody th{width:72px;text-align:center;font:600 30px/1 var(--serif);}
 .slide .model-output td{font-size:clamp(17px,1.45vw,21px);}
 .slide .debate-comments h3{margin-bottom:14px;}
@@ -152,7 +148,6 @@ CSS = '''
 .slide .debate-comments tr.group th{width:auto;text-align:left;font:600 17px/1.3 var(--sans);color:var(--clay-ink);padding:12px 10px 4px;}
 .slide.split:not(.title)>.split-grid{align-items:start;}
 .slide .col-img figure:not(.evidence) img{max-height:62vh;width:100%;object-fit:contain;}
-.draft-nav-label{color:var(--clay-ink);opacity:1;}
 /* chat-bubble reveal pair (slides 7-8): one large centered image, identical box on both slides */
 .slide.reveal>figure{max-width:none;align-self:center;margin-top:4px;}
 .slide.reveal figure img{max-height:66vh;max-width:100%;width:auto;}
@@ -170,113 +165,25 @@ CSS = '''
 }
 '''
 
-
-_base_render = deck.render_blocks
-
-
-def render_with_visuals(lines, lead=False):
-    out, pending = [], []
-    for line in lines:
-        match = re.fullmatch(r'::: visual (\w+)', line.strip())
-        if match:
-            out.extend(_base_render(pending, lead=lead))
-            pending = []
-            out.append(('figure', VISUALS[match[1]]))
-        else:
-            pending.append(line)
-    return out + _base_render(pending, lead=lead)
-
-
-def embed_image(src):
-    path = ROOT / src
-    mime = 'image/png' if path.suffix.lower() == '.png' else 'image/jpeg'
-    return 'data:' + mime + ';base64,' + base64.b64encode(path.read_bytes()).decode()
-
-
-if __name__ == '__main__':
-    deck.render_blocks = render_with_visuals
-    deck._img_src = embed_image
-    deck.OUT_DIR = str(HERE)
-    deck.DECK_CSS += CSS
-    source = HERE / 'ML7_Visual_Draft_2026-11-26.md'
-    title, subtitle, meta, body = deck.parse_head(source.read_text().splitlines())
-    output = Path(deck.build_deck('ML7_Visual_Draft_2026-11-26', title, subtitle, meta, body))
-    text = output.read_text()
-    text = text.replace('(slides) — WRIT 20833', '(Visual &amp; Clarity Draft · 2026-11-26) — WRIT 20833')
-    nav = '<div class="deck-home"><span class="draft-nav-label">ML7 · Visual &amp; clarity draft</span><span class="sep">·</span><a href="../../docs/lectures/ml7.html">Course reading</a></div>'
-    text = re.sub(r'<div class="deck-home">.*?</div>', lambda _: nav, text, count=1)
-    source_notes = {
-        1: 'Original course lecture: materials/lectures/ml7.md. The opening connects close and distant reading to the counting and sentiment work already taught.',
-        4: 'Bag-of-words assumptions: Blei, Ng & Jordan, Latent Dirichlet Allocation (2003), pp. 994–996. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The limit described here belongs to this LDA pipeline, not to every NLP method.',
-        5: 'Illustration generated with the built-in image_gen tool, using the original ML7 paintings as style references. Asset: assets/ml7_duck_ambiguity.jpg (compressed from the generated PNG). Full prompt: image_prompts.json.',
-        6: 'Document and corpus definitions: Blei, Ng & Jordan (2003), section 2. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The four-document word-presence table is a constructed teaching example with shared win/lose vocabulary, not fitted model output.',
-        7: 'Topic mixtures: Blei, Ng & Jordan (2003), section 3. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . Gensim LdaModel: https://radimrehurek.com/gensim/models/ldamodel.html . The 70/30 mixture illustrates proportions already used in the course lecture, not a fitted result.',
-        8: 'Latent topics, Dirichlet-distributed mixtures, and word-topic assignments: Blei, Ng & Jordan (2003), section 3. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The vocabulary is a constructed illustration from the original course lecture, not a fitted topic or an extract from The Great Gatsby.',
-        9: 'The two labels are possible human interpretations of a constructed word list. They are not algorithm-generated labels or claims about a fitted corpus.',
-        10: 'num_topics is the requested number of latent topics: Gensim LdaModel parameter documentation. https://radimrehurek.com/gensim/models/ldamodel.html . The 2/3/6 comparison shows schematic top-word lists using the same eight-word vocabulary, with win/lose permitted in multiple topics. It is not fitted LDA output or an exclusive partition of the vocabulary.',
-        12: 'Original course illustration: materials/lectures/images/ml7_airplane_sq.jpg.',
-        13: 'Constructed 15-comment and 11-comment examples: notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb, Parts 1 and 3. Neither demonstration uses collected comments.',
-        14: 'Both sample size and overlapping vocabulary affect the demonstration; it does not isolate their contributions. Illustration generated with the built-in image_gen tool. Asset: assets/ml7_tangled_topics.jpg (compressed from the generated PNG). Full prompt: image_prompts.json.',
-        15: 'Gensim documents random_state as a seed or RandomState object used for reproducibility. https://radimrehurek.com/gensim/models/ldamodel.html . The accompanying course notebook explains random starting guesses and version-sensitive results.',
-        17: 'Shared topic-word distributions: Blei, Ng & Jordan (2003), section 3. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . Map analogy: Jorge Luis Borges, On Exactitude in Science (also referenced in the original course lecture).',
-    }
-    # Keys above use the original 17-slide numbering. A crossover slide now follows slide 7,
-    # and the debate demo (original 14) became three slides; map each note to its final slide.
-    renumber = {8: 9, 9: 10, 10: 11, 12: 13, 13: 14, 14: 17, 15: 18, 17: 20}
-    source_notes = {renumber.get(number, number): note for number, note in source_notes.items()}
-    run_note = ('Actual output from notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb, '
-                'reproduced by drafts/ml7_visual_draft_2026-11-26/verify_topic_output.py '
-                '(gensim 4.4.0, numpy 2.5.5, Python 3.12; num_topics=3, random_state=42, passes=10). '
-                'Other gensim or numpy versions may return different topics; rerun before class in the course environment.')
-    source_notes[14] = source_notes[14] + ' Toy corpus topics: ' + run_note
-    source_notes[15] = ('Debate topics: ' + run_note + ' Ask students to name each topic before advancing. '
-                        'Most will produce plausible labels; that plausibility is the point of the next slide.')
-    source_notes[16] = ('Dominant-topic shares from get_document_topics on the same run. Topic 0 also holds '
-                        '"Finally some common sense values in our schools" and "My kids should learn this at home, not at school." '
-                        'Topic 2 also holds "God and country, that\'s what built this nation." Topic 1 holds "Whose religion gets to decide?" '
-                        'and "Put the Constitution in classrooms, not commandments." Stance readings are ours, not the model\'s. '
-                        'No lemmatizing: school/schools and classroom/classrooms count as different words. '
-                        + run_note)
-    source_notes[8] = 'Blei, Ng & Jordan (2003), section 3 and equation 6: word-topic assignment depends on the topic-word probabilities and the document topic mixture. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The examples are constructed to illustrate shared vocabulary; they are not model predictions. A shared word does not by itself establish multiple subjects in a document. Short, otherwise uninformative documents may leave the model uncertain even if it returns a confident-looking mixture. Topic priors and the learned corpus patterns also affect that estimate.'
-    # Two reveal slides (chat bubbles) now follow the co-occurrence slide (6): shift later notes by two.
-    source_notes = {(number + 2 if number >= 7 else number): note for number, note in source_notes.items()}
-    bubbles = ('Constructed teaching example, not collected comments. Image master: '
-               'materials/lectures/images/ml7_chat_bubbles_{name}.png; embedded as '
-               'assets/ml7_chat_bubbles_{name}.jpg (compressed, 1671x941 for both slides). '
-               'Generated with the built-in image_gen tool; prompts in image_prompts.json. ')
-    source_notes[7] = (bubbles.format(name='plain') +
-                       'Ask: what subject do these three comments share? Let students answer before advancing; '
-                       'no one has to be told it is about a sports team. Then ask whether the three agree: one '
-                       'celebrates a win, one defends the coach after a loss, one only describes practice. '
-                       'A shared topic does not require a shared opinion.')
-    source_notes[8] = (bubbles.format(name='color_coded') +
-                       'Green: coach, team, and game occur together in all three comments. That repeated '
-                       'co-occurrence across documents is the kind of evidence a topic model works from. '
-                       '"Coach" is a noun in the first two comments and a verb in the third ("They coach the team"); '
-                       'our word-count preprocessing turns both into the same token, coach. '
-                       'Gray: stopwords (the, our, but, they, before; all on the course stopword list), removed before modeling. '
-                       'Orange: the content words that remain, each appearing in only one of these comments; '
-                       'that is what the legend\'s "Low co-occurrence" means here. '
-                       'The colors illustrate co-occurrence. They are not LDA topic probabilities, and no model was run. '
-                       'And the three still disagree: a shared topic does not require a shared opinion.')
-    source_notes[22] += (' Illustration: a diptych after Borges, a one-to-one map lying over the valley it represents '
-                         '(left) beside a small traveler\'s map of the same valley that keeps only river, bridge, town, and route (right). '
-                         'Generated with the built-in image_gen tool. Master: materials/lectures/images/ml7_borges_map_diptych.png; '
-                         'embedded as assets/ml7_borges_map_diptych.jpg. Prompt: image_prompts.json.')
-    # Tag the two chat-bubble slides so the reveal CSS can enlarge and center their image.
-    text = re.sub(r'<section class="slide">(?=(?:(?!</section>).)*?alt="(?:Three|The same three) chat bubbles)',
-                  '<section class="slide reveal">', text, flags=re.S)
-    text = re.sub(r'<section class="slide split">(?=(?:(?!</section>).)*?alt="A painted diptych of one river valley)',
-                  '<section class="slide split wide-img">', text, flags=re.S)
-    slide_no = 0
-    def add_notes(match):
-        global slide_no
-        slide_no += 1
-        note = source_notes.get(slide_no)
-        if slide_no == 1:
-            note += ' Original title illustration: materials/lectures/images/ml7_title.jpg.'
-        aside = f'<aside hidden class="speaker-notes">{html.escape(note)}</aside>' if note else ''
-        return match[0].replace('</section>', aside + '</section>')
-    text = re.sub(r'<section class="slide\b.*?</section>', add_notes, text, flags=re.S)
-    output.write_text(text)
-    print(output)
+READING_CSS = '''
+/* Lecture visuals on the reading page: same figures as the slides, sized for the text column. */
+.reading .evidence{margin:28px 0;text-align:left;}
+.reading .evidence h3{margin:0 0 14px;}
+.reading .evidence table{width:100%;border-collapse:collapse;}
+.reading .evidence th,.reading .evidence td{padding:10px 8px;border-top:1px solid var(--rule);line-height:1.45;}
+.reading .evidence th{color:var(--green);font-weight:600;}
+.reading .evidence thead th{border-top:0;}
+.reading .evidence .evidence-note{font-size:14px;color:var(--muted);margin:12px 0 0;}
+.reading .cooccurrence th,.reading .cooccurrence td{text-align:center;}
+.reading .cooccurrence .present{background:var(--clay-bg);color:var(--green);}
+.reading .crossover strong{color:var(--clay-ink);}
+.reading .mixture-bar{display:flex;width:100%;height:64px;margin:10px 0 16px;}
+.reading .mixture-bar .portion{display:flex;align-items:center;justify-content:center;font:600 24px/1 var(--serif);}
+.reading .mixture-bar .topic-a{background:var(--green);color:var(--paper);}
+.reading .mixture-bar .topic-b{background:var(--clay-bg);color:var(--clay-ink);}
+.reading .interpretation .word-cluster{font:italic 22px/1.6 var(--serif);color:var(--green);margin:0 0 14px;}
+.reading .word-group{display:block;margin:2px 0;}
+.reading .topic-count tbody th,.reading .model-output tbody th{width:56px;text-align:center;}
+.reading .debate-comments td:last-child{width:56px;text-align:right;font-family:var(--mono);color:var(--muted);}
+.reading .debate-comments tr.group th{text-align:left;color:var(--clay-ink);padding-top:14px;}
+'''

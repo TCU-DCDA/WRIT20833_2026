@@ -12,6 +12,12 @@ the two views can never drift. Rendered subset: headings, paragraphs, lists, blo
 Pages sit one level below docs/, so repo-relative image paths (materials/…) are rewritten to absolute
 raw.githubusercontent URLs the published site can reach (resolves once the repo is public).
 
+Slide-source extras (added 2026-11-29 for ML7; lectures without them build exactly as before):
+  * '::: visual NAME' on its own line -> a native HTML table/chart from build/lecture_visuals.py
+  * '::: notes' inside a slide block   -> the rest of the block is that slide's hidden speaker notes
+  * '<!-- class: NAME -->' in a section -> NAME is added to each of that section's slides (CSS hooks)
+  * a section written only as slide blocks shows the blocks' text on the reading page
+
 Run from repo root:  python3 build_lectures.py
 """
 import os as _os
@@ -21,6 +27,7 @@ from PIL import Image
 from site_theme import PAGE, site_header, site_footer, write_stylesheet, assert_accessible
 from build_chatbot import CHAT_API_URL  # the Code Guide pill appears only once its Worker is deployed
 from release_dates import day_table  # a lecture's opening date, stamped for the site search
+import lecture_visuals  # native tables/charts for '::: visual NAME' lines, and their CSS
 
 REPO = "TCU-DCDA/WRIT20833_2026"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
@@ -102,6 +109,10 @@ def render_blocks(lines, lead=False):
         s = lines[i].strip()
         if not s or s.startswith("<!--"):                      # blank / comment / directive
             i += 1; continue
+        mv = re.fullmatch(r"::: visual (\w+)", s)               # native HTML table/chart (lecture_visuals.py)
+        if mv:
+            out.append(("figure", lecture_visuals.VISUALS[mv.group(1)]))
+            i += 1; continue
         m = (re.match(r'\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)$', s)    # linked image -> figure
              or re.match(r'!\[([^\]]*)\]\(([^)]+)\)', s))                # standalone image -> figure
         if m:
@@ -180,7 +191,8 @@ def render_body(lines, lead=False):
 # ---------- reading page ----------
 
 def build_reading(slug, title, subtitle, kicker, body, day=None):
-    body = strip_slide_blocks(body)
+    extra_css = lecture_visuals.READING_CSS if _uses_visuals(body) else ""
+    body = reading_lines(body)
     masthead = (
         '<div class="backlink" data-pagefind-ignore="all"><a href="../index.html#lectures">← All lectures</a>'
         f'<span class="sep">·</span><a href="{slug}.deck.html">Slides ▸</a></div>'
@@ -194,7 +206,7 @@ def build_reading(slug, title, subtitle, kicker, body, day=None):
     # date from this meta and hides the page from results until then (see build_search.py).
     opens = f' data-pagefind-meta="opens:{day_table()[int(day.split()[-1])][0].isoformat()}"' if day else ""
     inner = f'<div class="reading"{opens}>{masthead}{render_body(body, lead=True)}</div>'
-    page = PAGE(html.escape(f"{title} — WRIT 20833"), inner, wrap=True, css_href="../styles.css",
+    page = PAGE(html.escape(f"{title} — WRIT 20833"), inner, extra_css=extra_css, wrap=True, css_href="../styles.css",
                 header=site_header(active="Lectures", prefix="../", chat=bool(CHAT_API_URL)),
                 footer=site_footer("WRIT 20833 · When Coding Meets Culture · mini-lecture"))
     out = os.path.join(OUT_DIR, f"{slug}.html")
@@ -398,6 +410,66 @@ def strip_slide_blocks(lines):
     return pop_slide_blocks(lines)[1]
 
 
+# Speaker notes: inside a slide block, a '::: notes' line starts the presenter's notes for that slide.
+# They go into the deck as a hidden <aside class="speaker-notes"> and never reach the reading page.
+def split_notes(block):
+    """A slide block -> (content_lines, notes_text or '')."""
+    cut = next((n for n, ln in enumerate(block) if ln.strip() == "::: notes"), None)
+    if cut is None:
+        return block, ""
+    return block[:cut], " ".join(ln.strip() for ln in block[cut + 1:] if ln.strip())
+
+
+def _section_classes(lines):
+    """'<!-- class: reveal -->' in a section adds 'reveal' to the class of each of its slides."""
+    return " ".join(m.group(1) for ln in lines
+                    for m in [re.search(r"<!--\s*class:\s*([\w -]+?)\s*-->", ln)] if m)
+
+
+def _decorate(section_html, classes="", notes=""):
+    """Add section classes and a speaker-notes aside to one rendered <section>."""
+    if classes:
+        section_html = section_html.replace('<section class="slide', f'<section class="slide {classes}', 1)
+    if notes:
+        section_html = section_html.replace(
+            "</section>", f'<aside hidden class="speaker-notes">{html.escape(notes)}</aside></section>', 1)
+    return section_html
+
+
+def reading_lines(body):
+    """Reading-page path. A section with prose shows its prose (slide blocks dropped, as before). A section
+    written only as slide blocks (no prose besides images and directives) shows the blocks' text instead,
+    notes removed, so a slides-first lecture still gets a full reading page."""
+    segs, cur = [], []
+    for ln in body:
+        if ln.strip().startswith("## ") and cur:
+            segs.append(cur); cur = []
+        cur.append(ln)
+    segs.append(cur)
+    out = []
+    for seg in segs:
+        blocks, rest = pop_slide_blocks(seg)
+        prose = [ln for ln in rest if ln.strip() and not ln.strip().startswith(("<!--", "## ", "![", "[!["))]
+        if blocks and not prose:
+            head = [ln for ln in rest[:1] if ln.strip().startswith("## ")]
+            tail = rest[len(head):]
+            seg_out = list(head)
+            for b in blocks:
+                seg_out += [""] + split_notes(b)[0] + [""]
+            out += seg_out + tail
+        else:
+            out += rest
+    return out
+
+
+def _uses_visuals(body):
+    return any(re.fullmatch(r"::: visual \w+", ln.strip()) for ln in body)
+
+
+def _uses_slide_extras(body):
+    return _uses_visuals(body) or any(re.search(r"<!--\s*class:", ln) for ln in body)
+
+
 def split_slides(body_lines):
     """Split body into (heading_or_None, content_lines) segments at each '## ' boundary.
 
@@ -478,7 +550,12 @@ def _content_slide(head, lines):
     """
     split = any("<!-- layout: split -->" in ln for ln in lines)
     gallery = any("<!-- layout: gallery -->" in ln for ln in lines)
+    classes = _section_classes(lines)
     slide_blocks, prose_lines = pop_slide_blocks(lines)
+    notes = []
+    if slide_blocks:
+        pairs = [split_notes(b) for b in slide_blocks]
+        slide_blocks, notes = [c for c, _ in pairs], [t for _, t in pairs]
     if slide_blocks:
         # deck-only condensation supplies the text; figures still come from the section.
         # Several blocks -> several slides; the figures ride on the LAST one.
@@ -493,8 +570,8 @@ def _content_slide(head, lines):
             if not any(owns_fig) and n_ == host:
                 bl = bl + [("figure", h) for h in figs_only]
             has_fig = any(k == "figure" for k, _ in bl)
-            out.append(_render_one_slide(head, bl, split and has_fig, gallery and has_fig,
-                                         cont=(n_ > 0)))
+            out.append(_decorate(_render_one_slide(head, bl, split and has_fig, gallery and has_fig,
+                                                   cont=(n_ > 0)), classes, notes[n_]))
         return "".join(out)
     blocks = render_blocks(lines)
     figs = [h for k, h in blocks if k == "figure"]
@@ -515,6 +592,9 @@ def _content_slide(head, lines):
 def build_deck(slug, title, subtitle, kicker, body):
     segs = split_slides(body)
     block, lead_rest = pop_slide_block(segs[0][1])
+    lead_notes = ""
+    if block:
+        block, lead_notes = split_notes(block)
     lead_split = any("<!-- layout: split -->" in ln for ln in segs[0][1])
     lead_blocks = render_blocks(block or segs[0][1], lead=True)
     if block and not any(k == "figure" for k, _ in lead_blocks):
@@ -543,14 +623,16 @@ def build_deck(slug, title, subtitle, kicker, body):
             + "\n".join(h for _, h in lead_blocks)
             + "</section>"
         )
+    title_slide = _decorate(title_slide, notes=lead_notes)
     content = "".join(_content_slide(head, lines) for head, lines in segs[1:] if head)
     nav = (f'<div class="deck-home"><a href="../index.html#lectures">↤ Lectures</a>'
            f'<span class="sep">·</span><a href="{slug}.html">Full text</a></div>'
            '<div class="deck-progress"></div>'
            '<div class="deck-hint">← → navigate · click to advance</div>')
     body_html = f'<div class="deck">{title_slide}{content}</div>{nav}{DECK_SCRIPT}'
+    extra_css = DECK_CSS + (lecture_visuals.DECK_CSS if _uses_slide_extras(body) else "")
     page = PAGE(html.escape(f"{title} (slides) — WRIT 20833"), body_html,
-                extra_css=DECK_CSS, wrap=False, css_href=None,
+                extra_css=extra_css, wrap=False, css_href=None,
                 searchable=False)  # same text as the reading page, which search finds instead
     out = os.path.join(OUT_DIR, f"{slug}.deck.html")
     open(out, "w", encoding="utf-8").write(page)
@@ -560,6 +642,8 @@ def build_deck(slug, title, subtitle, kicker, body):
 if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
     assert_accessible(DECK_CSS)  # guard the deck's inlined CSS too (font floor + contrast)
+    assert_accessible(lecture_visuals.DECK_CSS)
+    assert_accessible(lecture_visuals.READING_CSS)
     write_stylesheet("docs")  # ensure the shared stylesheet exists for standalone runs
     for slug, src, ml, day in LECTURES:
         title, subtitle, meta, body = parse_head(open(src, encoding="utf-8").read().splitlines())

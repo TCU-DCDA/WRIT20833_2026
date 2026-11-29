@@ -322,44 +322,207 @@ figure a{border-bottom:none;}   /* a linked image needs no underline */
   .slide{display:flex !important;position:relative;inset:auto;min-height:88vh;page-break-after:always;
     border-bottom:1px solid var(--rule);}
   .deck-progress,.deck-hint,.deck-home{display:none;}}
+
+/* Native lecture visuals (::: visual NAME) and per-section slide classes (<!-- class: NAME -->). */
+.slide .evidence{width:100%;text-align:left;margin:0;}
+.slide .evidence h3{font-size:clamp(24px,2.3vw,31px);margin:0 0 24px;}
+.slide .evidence table{width:100%;border-collapse:collapse;}
+.slide .evidence th,.slide .evidence td{font-size:clamp(18px,1.55vw,22px);line-height:1.4;padding:16px 12px;border-top:1px solid var(--rule);}
+.slide .evidence th{color:var(--green);font-weight:600;}
+.slide .evidence thead th{font-family:var(--sans);text-transform:none;letter-spacing:0;border-top:0;}
+.slide .evidence tbody tr:nth-child(even){background:transparent;}
+.slide .evidence .evidence-note{font:17px/1.5 var(--sans);color:var(--muted);margin:20px 0 0;}
+.slide .cooccurrence th,.slide .cooccurrence td{padding:18px 5px;text-align:center;font-size:18px;}
+.slide .cooccurrence .present{background:var(--clay-bg);color:var(--green);}
+.slide .crossover td:first-child{width:60%;}
+.slide .crossover strong{color:var(--clay-ink);}
+.slide .mixture .chart-lead{font-size:22px;margin-bottom:30px;}
+.mixture-bar{display:flex;width:100%;height:90px;margin-bottom:22px;}
+.mixture-bar .portion{display:flex;align-items:center;justify-content:center;font:600 32px/1 var(--serif);}
+.mixture-bar .topic-a{background:var(--green);color:var(--paper);}
+.mixture-bar .topic-b{background:var(--clay-bg);color:var(--clay-ink);}
+.slide .evidence .mixture-key th{white-space:nowrap;}
+.slide .interpretation .word-cluster{font:italic 30px/1.6 var(--serif);color:var(--green);margin:0 0 28px;}
+.slide .topic-count th:first-child{width:72px;text-align:center;}
+.slide .topic-count tbody th{font:600 34px/1 var(--serif);}
+.slide .topic-count td{font-size:19px;line-height:1.45;padding:12px;}
+.slide .topic-count .evidence-note{margin-top:14px;}
+.word-group{display:block;white-space:normal;margin:2px 0;}
+.slide .topic-count td{padding:8px 12px;}
+.slide .topic-count .word-group{margin:0;}  /* the 6-topic row stacks 6 groups; their margins pushed the note into the nav at 1280x720 */
+.slide .model-output tbody th{width:72px;text-align:center;font:600 30px/1 var(--serif);}
+.slide .model-output td{font-size:clamp(17px,1.45vw,21px);}
+.slide .debate-comments h3{margin-bottom:14px;}
+.slide .debate-comments td{padding:6px 10px;font-size:clamp(15px,1.2vw,18px);line-height:1.35;}
+.slide .debate-comments .evidence-note{margin-top:10px;}
+.slide .debate-comments td:last-child{width:56px;text-align:right;font:15px/1.4 var(--mono);color:var(--muted);}
+.slide .debate-comments tr.group th{width:auto;text-align:left;font:600 17px/1.3 var(--sans);color:var(--clay-ink);padding:12px 10px 4px;}
+.slide.split:not(.title)>.split-grid{align-items:start;}
+.slide .col-img figure:not(.evidence) img{max-height:62vh;width:100%;object-fit:contain;}
+/* chat-bubble reveal pair (slides 7-8): one large centered image, identical box on both slides */
+.slide.reveal>figure{max-width:none;align-self:center;margin-top:4px;}
+.slide.reveal figure img{max-height:66vh;max-width:100%;width:auto;}
+.slide.reveal.fitted figure img{max-height:66vh;}
+/* Borges diptych (last slide): standard columns (a wider image column shrank the text at 1280x720);
+   the wide painting is centered vertically beside the text instead of hanging at the top */
+.slide.split.wide-img:not(.title)>.split-grid{align-items:center;}
+@media(max-width:1000px) and (min-width:761px){
+ .slide.split>.split-grid{grid-template-columns:1fr 1fr;gap:4%;}
+ .slide .evidence th,.slide .evidence td{padding:10px 5px;font-size:17px;}
+ .slide .cooccurrence th,.slide .cooccurrence td{font-size:17px;padding:14px 2px;}
+ .slide .evidence h3{margin-bottom:16px;}
+ .slide .evidence .evidence-note{font-size:17px;}
+ .slide .interpretation .word-cluster{font-size:25px;}
+}
 </style></head>
-<body data-pagefind-ignore="all"><div class="deck"><section class="slide title split"><div class="split-grid"><div class="col-text"><div class="kicker">Day 16 · the through-line</div><h1>NLP &amp; Topic Modeling</h1><p class="sub">The machine clusters the words — you name the meaning</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><p class="lead">Your text-analysis journey has been a ladder of bigger questions.</p>
-<p>Counting words asked <em>what appears most?</em> Sentiment asked <em>how does it feel?</em> Today you climb to the biggest one yet: <em><strong>what is this whole pile of text even about?</strong></em></p>
-<p><em>The deepest distant-reading move in the course — and it works by a move you should be suspicious of.</em></p></div><div class="col-img"><figure class="upright"><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_title.jpg" alt="A scholar sorting a scattered heap of letters into a few ribbon-bound stacks by theme"></figure></div></div></section><section class="slide"><h2>You already do this — instantly</h2><p>Drop into a conversation halfway through and you figure out what it's about in seconds.</p>
-<p>Somebody keeps saying <em>budget</em> and <em>deadline</em> — it's a work project. <em>Election</em>, <em>campaign</em>, <em>vote</em> — politics.</p>
+<body data-pagefind-ignore="all"><div class="deck"><section class="slide title split"><div class="split-grid"><div class="col-text"><div class="kicker">Day 16 · the through-line</div><h1>NLP &amp; Topic Modeling</h1><p class="sub">The machine clusters the words — you name the meaning</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><p class="lead">Counting words asked <em>what appears most?</em> Sentiment asked <em>what emotional tone appears?</em></p>
+<p>Topic modeling asks: <strong>what might these texts be about?</strong></p>
+<p><strong>Distant reading</strong> finds patterns across many texts. <strong>Close reading</strong> examines particular texts in detail.</p>
+<p><em>Find a pattern, then read to test it.</em></p></div><div class="col-img"><figure class="upright"><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_title.jpg" alt="A scholar sorting letters into ribbon-bound stacks by theme"></figure></div></div><aside hidden class="speaker-notes">Rewritten 2026-11-26/29 from the original ML7 (in this file&#x27;s git history). The opening connects close and distant reading to the counting and sentiment work already taught. Original title illustration: materials/lectures/images/ml7_title.jpg.</aside></section><section class="slide"><h2>You already do this — instantly</h2><p>Drop into a conversation halfway through and you figure out what it's about in seconds.</p>
+<p>Somebody says <em>win</em> and <em>lose</em>. Sports—or politics? <em>Goal</em>, <em>team</em>, <em>coach</em> suggest sports. <em>Vote</em>, <em>candidate</em>, <em>election</em> suggest politics.</p>
 <p>You read the <strong>repeated words</strong>, the <strong>keywords</strong>, the <strong>tone</strong>, and you infer the subject without anyone announcing it.</p></section><section class="slide"><h2 class="cont">You already do this — instantly</h2><p>And when you can't tell, you do the one thing that matters most:</p>
 <h3>You ask.</h3>
-<p><em>"Wait — the group project or the internship?"</em></p>
-<p>That instant, unconscious sorting is exactly the skill we're about to hand to a machine. Watching it try is the fastest way to see what's easy about reading, and what's quietly hard.</p></section><section class="slide"><h2>The computer gets only the words</h2><p>Here's the gap. You bring tone of voice, facial expression, cultural memory, and the prior conversation to every sentence — and you can always ask <em>"what do you mean?"</em></p>
-<p>A computer gets <strong>just the words on the screen.</strong> No tone, no context, no cultural knowledge unless someone programmed it in, and no way to ask a clarifying question.</p>
-<p class="callout">Closing that gap is the whole field of NLP.</p></section><section class="slide"><h2 class="cont">The computer gets only the words</h2><p>Language fights back, because it was built for humans, not machines.</p>
-<ul><li><em>"I saw her duck"</em> — the pet, or the motion?</li><li><em>"That's sick"</em> — disgust, or delight?</li><li><em>"Oh, great, another meeting"</em> — the words say positive, the meaning is the opposite</li></ul>
-<p class="callout">Ambiguity, idiom, and sarcasm are easy for you and brutal for a machine, because they live in the context it can't see.</p></section><section class="slide"><h2>Organizing a library without reading the books</h2><p>How does a machine find themes in text it can't understand?</p>
-<p>Imagine sorting a library with no time to read a single book. You'd look at which words appear together on each cover and back, and infer shelves: <em>history, romance, science fiction.</em></p>
-<p><strong>You never read for meaning — you just noticed what co-occurs.</strong></p></section><section class="slide"><h2 class="cont">Organizing a library without reading the books</h2><p>That's topic modeling. We'll use <strong>LDA</strong> from the <strong>Gensim</strong> library, and it rests on two assumptions:</p>
-<ul><li>Each <strong>topic</strong> is a <em>cluster of words that tend to show up together</em></li><li>Each <strong>document</strong> is a <em>mixture</em> of those topics — not filed under one, but "70% this, 30% that"</li></ul>
-<p class="callout">LDA works backward from the finished text to guess what clusters produced it — reverse-engineering a recipe from the plated dish. That is all it ever does.</p></section><section class="slide"><h2>The machine clusters; you name</h2><p>Here is the move to be suspicious of, and the most important sentence in this lecture. LDA hands you back <strong>lists of words.</strong> It never hands you a name.</p>
+<p><em>"Wait — the game or the election?"</em></p>
+<p>We'll ask a machine to look for word patterns that suggest a subject. But our topic model cannot ask the speaker what they mean.</p>
+<p class="callout">Keep that difference in mind when its output looks convincing.</p></section><section class="slide"><h2>NLP and the limits of word counts</h2><p><strong>NLP—natural language processing—uses computers to work with human language.</strong> Spam filtering, translation, and topic modeling are examples.</p>
+<p>You bring tone of voice, facial expression, cultural memory, and the prior conversation to a sentence. You can also ask <em>"what do you mean?"</em></p>
+<p>Our topic model receives <strong>word counts for each document</strong>. This <strong>bag-of-words</strong> representation keeps the words and their counts, but discards their order.</p>
+<p class="callout">That is a limit of the method we're using. Other NLP methods can use word order and broader context.</p><aside hidden class="speaker-notes">Bag-of-words assumptions: Blei, Ng &amp; Jordan, Latent Dirichlet Allocation (2003), pp. 994–996. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The limit described here belongs to this LDA pipeline, not to every NLP method.</aside></section><section class="slide split"><h2 class="cont">NLP and the limits of word counts</h2><div class="split-grid"><div class="col-text"><p>The same words can carry different meanings:</p>
+<ul><li><strong>Ambiguity:</strong> <em>"I saw her duck"</em> — the bird, or the motion?</li><li><strong>Slang:</strong> <em>"That's sick"</em> — disgust, or delight?</li><li><strong>Sarcasm:</strong> <em>"Oh, great, another meeting"</em> — praise used to express frustration</li></ul>
+<p class="callout">Word counts alone cannot tell us which meaning the speaker intended.</p></div><div class="col-img"><figure class="upright"><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_duck_ambiguity.jpg" alt="Two meanings of “I saw her duck”: a woman beside a duck, and the same woman ducking beneath a beam"></figure></div></div><aside hidden class="speaker-notes">Illustration generated with the built-in image_gen tool, using the original ML7 paintings as style references. Image: materials/lectures/images/ml7_duck_ambiguity.jpg (PNG master and full prompt in the instructor repo, materials/lectures/ml7_images/).</aside></section><section class="slide split"><h2>Organizing a library without reading the books</h2><div class="split-grid"><div class="col-text"><p>Imagine sorting a library by the words on book covers without reading the books. Which words tend to appear together?</p>
+<p>A <strong>document</strong> is one unit of text we analyze—here, one comment. A <strong>corpus</strong> is the collection of documents.</p>
+<p><strong>Co-occurrence</strong> means words appearing in the same document. Repeated patterns across documents help the model estimate topics.</p></div><div class="col-img"><figure class="evidence cooccurrence">
+      <h3>Which words travel together?</h3>
+      <table aria-label="Constructed word-presence table. A contains goal, team, win; B contains goal, team, lose; C contains vote, candidate, win; D contains vote, candidate, lose. Win and lose appear in both sets of documents.">
+        <thead><tr><th scope="col">Text</th><th scope="col">goal</th><th scope="col">team</th><th scope="col">vote</th><th scope="col">candidate</th><th scope="col">win</th><th scope="col">lose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td class="present">●</td><td class="present">●</td><td>—</td><td>—</td><td class="present">●</td><td>—</td></tr>
+          <tr><th scope="row">B</th><td class="present">●</td><td class="present">●</td><td>—</td><td>—</td><td>—</td><td class="present">●</td></tr>
+          <tr><th scope="row">C</th><td>—</td><td>—</td><td class="present">●</td><td class="present">●</td><td class="present">●</td><td>—</td></tr>
+          <tr><th scope="row">D</th><td>—</td><td>—</td><td class="present">●</td><td class="present">●</td><td>—</td><td class="present">●</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">● = word present · — = absent<br>Constructed example, not model output</p>
+    </figure></div></div><aside hidden class="speaker-notes">Document and corpus definitions: Blei, Ng &amp; Jordan (2003), section 2. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The four-document word-presence table is a constructed teaching example with shared win/lose vocabulary, not fitted model output.</aside></section><section class="slide reveal"><h2>What do these three comments share?</h2><p>Name the subject before the colors appear.</p>
+<figure><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_chat_bubbles_plain.jpg" alt="Three chat bubbles under the heading “Three comments. One topic.” Bubble 1: “The coach helped our team win the game.” Bubble 2: “Our team lost the game, but the coach made good decisions.” Bubble 3: “They coach the team before every game.” Footer: Constructed teaching example."></figure><aside hidden class="speaker-notes">Constructed teaching example, not collected comments. Image: materials/lectures/images/ml7_chat_bubbles_plain.jpg (1671x941, the same box on both slides). Generated with the built-in image_gen tool; PNG master and prompt in the instructor repo, materials/lectures/ml7_images/. Ask: what subject do these three comments share? Let students answer before advancing; no one has to be told it is about a sports team. Then ask whether the three agree: one celebrates a win, one defends the coach after a loss, one only describes practice. A shared topic does not require a shared opinion.</aside></section><section class="slide reveal"><h2 class="cont">What do these three comments share?</h2><p>Green recurs together · gray is dropped · orange stays.</p>
+<figure><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_chat_bubbles_color_coded.jpg" alt="The same three chat bubbles with each word colored. Coach, team, and game are green in all three bubbles. The stopwords the, our, but, they, and before are light gray. The remaining words, helped, win, lost, made, good, decisions, and every, are orange. Legend: gray Stopwords, green High co-occurrence, orange Low co-occurrence. Footer: Constructed teaching example."></figure><aside hidden class="speaker-notes">Constructed teaching example, not collected comments. Image: materials/lectures/images/ml7_chat_bubbles_color_coded.jpg (1671x941, the same box on both slides). Generated with the built-in image_gen tool; PNG master and prompt in the instructor repo, materials/lectures/ml7_images/. Green: coach, team, and game occur together in all three comments. That repeated co-occurrence across documents is the kind of evidence a topic model works from. &quot;Coach&quot; is a noun in the first two comments and a verb in the third (&quot;They coach the team&quot;); our word-count preprocessing turns both into the same token, coach. Gray: stopwords (the, our, but, they, before; all on the course stopword list), removed before modeling. Orange: the content words that remain, each appearing in only one of these comments; that is what the legend&#x27;s &quot;Low co-occurrence&quot; means here. The colors illustrate co-occurrence. They are not LDA topic probabilities, and no model was run. And the three still disagree: a shared topic does not require a shared opinion.</aside></section><section class="slide split"><h2>Organizing a library without reading the books</h2><div class="split-grid"><div class="col-text"><p><strong>LDA (Latent Dirichlet Allocation)</strong> is an <strong>unsupervised machine learning</strong> method: it learns patterns from texts without examples already labeled by a person.</p>
+<p><strong>Gensim</strong> is the Python library—a collection of reusable code—we use to run LDA.</p>
+<ul><li>A <strong>topic</strong> gives words probabilities—how likely they are to appear. We inspect the most likely words.</li><li>A <strong>document</strong> mixes topics in different proportions, such as 70% one and 30% another.</li></ul></div><div class="col-img"><figure class="evidence mixture">
+      <h3>One document, two topics</h3>
+      <p class="chart-lead">A document can draw on both word clusters.</p>
+      <div class="mixture-bar" role="img" aria-label="Illustrative document mixture: 70 percent Topic A and 30 percent Topic B">
+        <span class="portion topic-a" style="width:70%">70%</span><span class="portion topic-b" style="width:30%">30%</span>
+      </div>
+      <table class="mixture-key"><tbody>
+        <tr><th scope="row">Topic A</th><td>goal · team · <strong>win · lose</strong></td></tr>
+        <tr><th scope="row">Topic B</th><td>vote · candidate · <strong>win · lose</strong></td></tr>
+      </tbody></table>
+      <p class="evidence-note">Illustrative proportions and word lists<br>The mix is estimated from all the words in the document.</p>
+    </figure></div></div><aside hidden class="speaker-notes">Topic mixtures: Blei, Ng &amp; Jordan (2003), section 3. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . Gensim LdaModel: https://radimrehurek.com/gensim/models/ldamodel.html . The 70/30 mixture illustrates proportions already used in the course lecture, not a fitted result.</aside></section><section class="slide split"><h2>Shared words can belong to several topics</h2><div class="split-grid"><div class="col-text"><p><strong>A word can be likely in several topics.</strong> <em>Win</em> and <em>lose</em> need not belong exclusively to sports or politics.</p>
+<p>For each word occurrence, LDA combines the word's probability in each topic with the document's estimated topic mixture.</p>
+<p>Other words in the document help shape that mixture. It still ignores word order; it is not recognizing what <em>win</em> means.</p>
+<p class="callout">“Win, lose” alone gives little evidence for choosing between these topics.</p></div><div class="col-img"><figure class="evidence crossover">
+      <h3>Same word, different company</h3>
+      <table aria-label="Constructed documents illustrating how other words provide evidence about topics. Goal, team, win provides sports-related evidence; vote, candidate, win provides politics-related evidence; win, lose alone provides little evidence to distinguish them.">
+        <thead><tr><th scope="col">Words in a document</th><th scope="col">Evidence favors</th></tr></thead>
+        <tbody>
+          <tr><td>goal · team · <strong>win</strong></td><td>Sports</td></tr>
+          <tr><td>vote · candidate · <strong>win</strong></td><td>Politics</td></tr>
+          <tr><td><strong>win · lose</strong></td><td>Little distinction</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Constructed examples, not fitted predictions<br>Sports and politics are our interpretive labels.</p>
+    </figure></div></div><aside hidden class="speaker-notes">Blei, Ng &amp; Jordan (2003), section 3 and equation 6: word-topic assignment depends on the topic-word probabilities and the document topic mixture. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The examples are constructed to illustrate shared vocabulary; they are not model predictions. A shared word does not by itself establish multiple subjects in a document. Short, otherwise uninformative documents may leave the model uncertain even if it returns a confident-looking mixture. Topic priors and the learned corpus patterns also affect that estimate.</aside></section><section class="slide"><h2>The machine clusters; you name</h2><p>The name <strong>Latent Dirichlet Allocation</strong> describes the model's approach:</p>
+<ul><li><strong>Latent:</strong> hidden. Topics are estimated from the words, not supplied.</li><li><strong>Dirichlet:</strong> a way of describing mixtures whose shares add to 100%.</li><li><strong>Allocation:</strong> assigning words to topics.</li></ul>
+<p>We inspect a topic through its most likely words. Here is a constructed example:</p>
 <blockquote class="panel"><p>Topic 3: <em>money, dream, green, light, decay, gold.</em></p></blockquote>
-<p>The algorithm does not know this is "the American Dream." <strong>You</strong> know that. Naming it is your move, not the machine's.</p></section><section class="slide"><h2 class="cont">The machine clusters; you name</h2><p>The computer discovered that those words travel together. It has no idea what they <em>mean</em>, that they're about ambition or disappointment or Gatsby.</p>
-<p><strong>Interpretation is the humanist's job</strong> — and it isn't neutral. What you name a cluster depends on what you already know, what you're looking for, and where you stand. Two readers can label the same word-list differently and both be defensible.</p>
-<h3>The statistics are the machine's. The meaning is yours.</h3></section><section class="slide"><h2>There is no correct number of topics</h2><p>Before LDA runs, you tell it how many topics to look for — <code>num_topics</code>. People assume the algorithm will <em>reveal</em> the right number. It won't.</p>
-<p>Ask the same comments for two topics and unrelated themes get mashed together; ask for ten and one real theme splinters into fragments.</p></section><section class="slide"><h2 class="cont">There is no correct number of topics</h2><p>Neither answer is "wrong."</p>
-<p><strong>Choosing the number of topics is a research decision you justify</strong> — by how interpretable and useful the result is, not by a truth the model uncovered.</p>
-<p class="callout">It's the course's recurring lesson in new clothes: a knob you turned is doing work that's easy to mistake for a fact the data handed you. Make the choice visible, and say why you made it.</p></section><section class="slide split"><h2 class="cont">There is no correct number of topics</h2><div class="split-grid"><div class="col-text"><p>Think of a <strong>model airplane.</strong> It's shrunk on purpose, so you can hold the whole thing in your hand and in your mind — and the rivets, the wiring, and the seats are gone.</p>
-<p>Which details survive depends on what the model is <strong>for</strong>: a wind-tunnel model keeps the exact curve of the wing and skips the paint; a display model keeps the paint and skips the aerodynamics.</p>
-<p><code>num_topics</code> is you choosing the scale.</p>
-<h3>Every model leaves things out. The question is what it's for.</h3></div><div class="col-img"><figure class="upright"><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_airplane_sq.jpg" alt="Two model airplanes of the same aircraft on a workbench: a bare wind-tunnel model with yarn tufts on its wing, and a glossy display model with a red stripe; a full-size plane stands small in the window behind"></figure></div></div></section><section class="slide"><h2>When one debate fights back</h2><p>A toy corpus — fifteen constructed comments in the style of sports, music, and food forums — topic-models beautifully: three obvious subjects, three clean word-lists you can name in a second.</p>
+<p><strong>The model supplies word probabilities. It does not supply a topic name.</strong> “The American Dream” would be a reader's interpretation.</p><aside hidden class="speaker-notes">Latent topics, Dirichlet-distributed mixtures, and word-topic assignments: Blei, Ng &amp; Jordan (2003), section 3. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . The vocabulary is a constructed illustration from the original course lecture, not a fitted topic or an extract from The Great Gatsby.</aside></section><section class="slide split"><h2 class="cont">The machine clusters; you name</h2><div class="split-grid"><div class="col-text"><p>If you've read <em>The Great Gatsby</em>, the words may suggest the American Dream. Another reader may see wealth and decay instead.</p>
+<p><strong>Interpretation is the humanist's job.</strong> Your background and research question shape the label you choose.</p>
+<p>For your own model, check each label against comments, including ones that do not fit. Two readings can be defensible when each is supported by the text.</p>
+<h3>A label is an interpretation you must support.</h3></div><div class="col-img"><figure class="evidence interpretation">
+      <h3>One cluster, two readings</h3>
+      <p class="word-cluster">money · dream · green<br>light · decay · gold</p>
+      <table><tbody>
+        <tr><th scope="row">Reader A</th><td>“The American Dream”</td></tr>
+        <tr><th scope="row">Reader B</th><td>“Wealth and decay”</td></tr>
+      </tbody></table>
+      <p class="evidence-note">Constructed word list; possible human readings<br>The word list does not choose its label.</p>
+    </figure></div></div><aside hidden class="speaker-notes">The two labels are possible human interpretations of a constructed word list. They are not algorithm-generated labels or claims about a fitted corpus.</aside></section><section class="slide split"><h2>There is no correct number of topics</h2><div class="split-grid"><div class="col-text"><p>Before training—fitting the model to the texts—you set <strong><code>num_topics</code></strong>: the number of topics you want LDA to estimate.</p>
+<p>Here we add a third subject, food. Too few topics can merge distinct subjects. Too many can split a useful theme into fragments.</p>
+<p>The model does not discover a single correct topic count for you.</p></div><div class="col-img"><figure class="evidence topic-count">
+      <h3>Same vocabulary, different scale</h3>
+      <table aria-label="Schematic top-word lists for two, three, and six topics using the same eight-word vocabulary. Win and lose can appear in more than one topic. These are illustrations, not fitted model results.">
+        <thead><tr><th scope="col">Topics</th><th scope="col">Possible word lists</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2</th><td><span class="word-group">goal · team · vote · candidate · win · lose</span><span class="word-group">recipe · flavor</span></td></tr>
+          <tr><th scope="row">3</th><td><span class="word-group">goal · team · win · lose</span><span class="word-group">vote · candidate · win · lose</span><span class="word-group">recipe · flavor</span></td></tr>
+          <tr><th scope="row">6</th><td><span class="word-group">goal · win</span><span class="word-group">team · lose</span><span class="word-group">vote · win</span><span class="word-group">candidate · lose</span><span class="word-group">recipe</span><span class="word-group">flavor</span></td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Schematic lists, not fitted results<br>One line per topic; shared words can recur.</p>
+    </figure></div></div><aside hidden class="speaker-notes">num_topics is the requested number of latent topics: Gensim LdaModel parameter documentation. https://radimrehurek.com/gensim/models/ldamodel.html . The 2/3/6 comparison shows schematic top-word lists using the same eight-word vocabulary, with win/lose permitted in multiple topics. It is not fitted LDA output or an exclusive partition of the vocabulary.</aside></section><section class="slide"><h2 class="cont">There is no correct number of topics</h2><p>There is no single guaranteed count, but some choices serve your question better than others.</p>
+<p>Compare a few nearby topic counts. Read the top words <strong>and</strong> example comments. Can you explain each topic clearly? Do the comments support your labels?</p>
+<p><strong>Choosing the number of topics is a research decision you justify.</strong></p>
+<p class="callout">A setting you chose helps shape the result. Report the choice and why you made it.</p></section><section class="slide split"><h2 class="cont">There is no correct number of topics</h2><div class="split-grid"><div class="col-text"><p>A <strong>model</strong> is a deliberate simplification built for a purpose. Think of a model airplane: small enough to examine, with many details left out.</p>
+<p>A wind-tunnel model preserves wing shape to test airflow. A display model preserves appearance. Different questions require different details.</p>
+<p>In topic modeling, <code>num_topics</code> sets how many patterns the model can represent. It changes the level of detail you ask for.</p>
+<h3>Every model leaves things out. Ask what it is for.</h3></div><div class="col-img"><figure class="upright"><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_airplane_sq.jpg" alt="Two model airplanes on a workbench: a bare wind-tunnel model and a painted display model, with a full-size plane outside the window"></figure></div></div><aside hidden class="speaker-notes">Original course illustration: materials/lectures/images/ml7_airplane_sq.jpg.</aside></section><section class="slide split"><h2>When one debate fights back</h2><div class="split-grid"><div class="col-text"><p>A <strong>toy corpus</strong> is a small, simplified collection made for demonstration. Our first example has fifteen invented comments about sports, music, and food, with deliberately distinct vocabulary. LDA separates them cleanly.</p>
 <p><strong>That clarity is a setup.</strong></p>
-<p>Now point the same machine at eleven short comments written to sound like our Texas Ten Commandments debate, where every voice argues about <em>one law</em>, in overlapping vocabulary. <em>(Also constructed; the real corpus comes in HW4.)</em></p></section><section class="slide"><h2 class="cont">When one debate fights back</h2><p>The topics come back <strong>muddy.</strong> LDA still hands you three tidy word-lists — it always will — but here each one is just <em>more of the same argument</em>, not three distinct themes.</p>
-<p>There weren't separate subjects to find, so the model imposed structure anyway.</p>
-<h3>The algorithm produces clusters whether or not real themes exist.</h3>
-<p class="callout">Part of your job is judging whether the output means anything at all.</p></section><section class="slide"><h2 class="cont">When one debate fights back</h2><p>And because LDA is <strong>stochastic</strong>, rerun it or run it on another machine and the groupings shift.</p>
-<p class="callout">Which is why we pin <code>random_state</code> — just to be able to talk about the same result twice.</p></section><section class="slide"><h2>What the model can't hear</h2><p>The bird's-eye view is real power — you can see across hundreds of documents at once, a scale no close reading reaches.</p>
-<p>But hold it to the same questions you've asked all term:</p>
-<ul><li><strong>Whose text got counted?</strong> Topic models only see what was digitized and collected. The empty seats aren't in the file.</li><li><strong>Who decides what it means?</strong> The algorithm produces clusters; <em>humans</em> name them. Whose categories, whose authority?</li><li><strong>What does it miss?</strong> Irony, sarcasm, coded language, the context that flips a meaning.</li></ul></section><section class="slide"><h2 class="cont">What the model can't hear</h2><p>LDA assumes topics are stable categories. <strong>Culture is fluid and contextual.</strong></p>
-<p>So use the model for what it's genuinely good at — a map of a pile too big to read — and never confuse the map for the territory.</p>
-<p><em>Borges imagined an empire whose mapmakers drew a map the size of the empire: perfectly accurate, and useless. A map earns its keep by being smaller.</em></p>
-<h3>The machine finds the pattern. You decide whether the pattern is a finding, or just order imposed on noise.</h3></section></div><div class="deck-home"><a href="../index.html#lectures">↤ Lectures</a><span class="sep">·</span><a href="ml7.html">Full text</a></div><div class="deck-progress"></div><div class="deck-hint">← → navigate · click to advance</div>
+<p>The next example has eleven invented comments modeled on the Texas Ten Commandments debate. They share words because they discuss the same issue.</p>
+<h3>We still ask for three topics. What can LDA distinguish within one debate?</h3></div><div class="col-img"><figure class="evidence model-output">
+      <h3>Example 1: three distinct subjects</h3>
+      <table aria-label="Actual LDA output for the fifteen-comment toy corpus. Topic 0: garlic, dinner, cheese, sauce, pasta, tomato. Topic 1: band, album, song, guitar, singer, played. Topic 2: game, team, fans, coach, players, stadium.">
+        <thead><tr><th scope="col">Topic</th><th scope="col">Top six words</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>garlic · dinner · cheese · sauce · pasta · tomato</td></tr>
+          <tr><th scope="row">1</th><td>band · album · song · guitar · singer · played</td></tr>
+          <tr><th scope="row">2</th><td>game · team · fans · coach · players · stadium</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Actual notebook output, Part 1 · num_topics=3, random_state=42<br>gensim 4.4.0 · your run may differ</p>
+    </figure></div></div><aside hidden class="speaker-notes">Constructed 15-comment and 11-comment examples: notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb, Parts 1 and 3. Neither demonstration uses collected comments. Toy corpus topics: Actual output from notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb, reproduced by the instructor repo&#x27;s materials/lectures/ml7_images/verify_topic_output.py (gensim 4.4.0, numpy 2.5.5, Python 3.12; num_topics=3, random_state=42, passes=10). Other gensim or numpy versions may return different topics; rerun before class in the course environment.</aside></section><section class="slide split"><h2 class="cont">When one debate fights back</h2><div class="split-grid"><div class="col-text"><p>Here are the three topics LDA returned for the debate comments.</p>
+<p><strong>Try naming each one.</strong></p>
+<p>The lists look tidy. Each seems to suggest a theme.</p>
+<p>Before accepting a label, we need to check which comments the model grouped under it.</p></div><div class="col-img"><figure class="evidence model-output">
+      <h3>Example 2: one shared debate</h3>
+      <table aria-label="Actual LDA output for the eleven debate comments. Topic 0: schools, freedom, public, faith, everyone, one. Topic 1: religion, commandments, government, whose, decide, gets. Topic 2: kids, morals, matter, ever, today, need.">
+        <thead><tr><th scope="col">Topic</th><th scope="col">Top six words</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>schools · freedom · public · faith · everyone · one</td></tr>
+          <tr><th scope="row">1</th><td>religion · commandments · government · whose · decide · gets</td></tr>
+          <tr><th scope="row">2</th><td>kids · morals · matter · ever · today · need</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Actual notebook output, Part 3 · num_topics=3, random_state=42<br>gensim 4.4.0 · your run may differ</p>
+    </figure></div></div><aside hidden class="speaker-notes">Debate topics: Actual output from notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb, reproduced by the instructor repo&#x27;s materials/lectures/ml7_images/verify_topic_output.py (gensim 4.4.0, numpy 2.5.5, Python 3.12; num_topics=3, random_state=42, passes=10). Other gensim or numpy versions may return different topics; rerun before class in the course environment. Ask students to name each topic before advancing. Most will produce plausible labels; that plausibility is the point of the next slide.</aside></section><section class="slide split"><h2 class="cont">When one debate fights back</h2><div class="split-grid"><div class="col-text"><p>Each comment was assigned mostly to one topic (86–90%). The model looks confident.</p>
+<p>But the comments in a topic take <strong>opposing sides</strong>.</p>
+<p>And each word list mostly repeats a <strong>single comment</strong>. All six words in Topic 2 come from <em>"Morals matter…"</em> Of the 50 words left after removing stopwords, 45 appear only once, leaving little shared vocabulary to group.</p>
+<h3>The top words suggested labels the comments do not support.</h3></div><div class="col-img"><figure class="evidence model-output debate-comments">
+      <h3>Which comments landed together?</h3>
+      <table aria-label="Comments assigned mostly to Topic 0: The Ten Commandments belong in every classroom, period. Public schools serve everyone, not just one faith. Freedom of religion means freedom from it too. Comments assigned mostly to Topic 2: Morals matter and kids today need them more than ever. This is a clear violation of church and state. Keep it out. Honestly I have no strong opinion either way.">
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="2">Topic 0 · schools · freedom · public …</th></tr>
+          <tr><td>“The Ten Commandments belong in every classroom, period.”</td><td>0.90</td></tr>
+          <tr><td>“Public schools serve everyone, not just one faith.”</td><td>0.90</td></tr>
+          <tr><td>“Freedom of religion means freedom from it too.”</td><td>0.86</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="2">Topic 2 · kids · morals · matter …</th></tr>
+          <tr><td>“Morals matter and kids today need them more than ever.”</td><td>0.90</td></tr>
+          <tr><td>“This is a clear violation of church and state. Keep it out.”</td><td>0.89</td></tr>
+          <tr><td>“Honestly I have no strong opinion either way.”</td><td>0.89</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Selected comments with their share for that topic<br>Same run as the previous slide · constructed comments</p>
+    </figure></div></div><aside hidden class="speaker-notes">Dominant-topic shares from get_document_topics on the same run. Topic 0 also holds &quot;Finally some common sense values in our schools&quot; and &quot;My kids should learn this at home, not at school.&quot; Topic 2 also holds &quot;God and country, that&#x27;s what built this nation.&quot; Topic 1 holds &quot;Whose religion gets to decide?&quot; and &quot;Put the Constitution in classrooms, not commandments.&quot; Stance readings are ours, not the model&#x27;s. No lemmatizing: school/schools and classroom/classrooms count as different words. Actual output from notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb, reproduced by the instructor repo&#x27;s materials/lectures/ml7_images/verify_topic_output.py (gensim 4.4.0, numpy 2.5.5, Python 3.12; num_topics=3, random_state=42, passes=10). Other gensim or numpy versions may return different topics; rerun before class in the course environment.</aside></section><section class="slide split"><h2 class="cont">When one debate fights back</h2><div class="split-grid"><div class="col-text"><p>That is what we mean by <strong>muddy</strong> output: LDA returns the number of topics we asked for, but the topics do not hold together as themes when we read the texts.</p>
+<p>Some overlap is normal in a single debate. Eleven short comments also limit the evidence; this demo cannot separate those effects or prove that the debate has no themes.</p>
+<h3>Three requested topics do not guarantee three meaningful themes.</h3>
+<p class="callout">Read the comments before deciding whether the model's patterns are useful. HW4 applies the method to comments you collected.</p></div><div class="col-img"><figure class="upright"><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_tangled_topics.jpg" alt="A scholar trying to sort tangled sage, ochre, and clay yarn into three baskets, with every color crossing into every basket"></figure></div></div><aside hidden class="speaker-notes">Both sample size and overlapping vocabulary affect the demonstration; it does not isolate their contributions. Illustration generated with the built-in image_gen tool. Image: materials/lectures/images/ml7_tangled_topics.jpg (PNG master and full prompt in the instructor repo, materials/lectures/ml7_images/).</aside></section><section class="slide"><h2 class="cont">When one debate fights back</h2><p><strong>Stochastic means the method uses randomness.</strong> Our LDA implementation starts with random guesses and refines them. Different starting guesses can produce different topic groupings from the same texts.</p>
+<p>A <strong>random seed</strong> is a number used to repeat those random choices. Setting <strong><code>random_state=42</code></strong> supplies that seed; 42 is not a topic count or a score.</p>
+<p>Keep the data, settings, and software the same to make a run repeatable. Changing the seed or software can change the result.</p>
+<p class="callout">Repeatable does not mean correct. It lets us examine the same result together.</p><aside hidden class="speaker-notes">Gensim documents random_state as a seed or RandomState object used for reproducibility. https://radimrehurek.com/gensim/models/ldamodel.html . The accompanying course notebook explains random starting guesses and version-sensitive results.</aside></section><section class="slide wide-img"><h2>What the model can't hear</h2><p>Topic modeling lets us compare patterns across hundreds of documents. But its reach depends on what we collected and how we interpret it.</p>
+<ul><li><strong>Whose text got counted?</strong> Private, deleted, or uncollected comments cannot influence a model that never receives them.</li><li><strong>Who decides what it means?</strong> Humans name the topics. Ask whose experience and categories shape those names.</li><li><strong>What does it miss?</strong> Word counts omit order, tone, and surrounding context, which can change how we read a sentence.</li></ul></section><section class="slide wide-img split"><h2 class="cont">What the model can't hear</h2><div class="split-grid"><div class="col-text"><p>LDA uses one set of topic-word patterns across the collection. It does not know when a word's meaning changes with speaker, situation, or time.</p>
+<p>Treat the model as a <strong>map</strong>: a simplified guide to the texts, useful for deciding where to look more closely.</p>
+<p><em>Writer Jorge Luis Borges imagined a map as large as the empire it represented. A useful map leaves details out; a useful model does too.</em></p>
+<h3>Find a pattern. Read the texts. Decide what the evidence supports.</h3></div><div class="col-img"><figure><img src="https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/materials/lectures/images/ml7_borges_map_diptych.jpg" alt="A painted diptych of one river valley. Left: an enormous parchment map, drawn at full size, lies over the whole valley, its inked river, bridge, trees, and towered town on top of the real ones; a torn edge lifts to show real grass, road, and river underneath, where small travelers walk. Right: over a traveler&#x27;s shoulder, a small parchment map held in two hands shows only a river line, a bridge symbol, a few town marks, and one red route, with the same valley, bridge, and town beyond."></figure></div></div><aside hidden class="speaker-notes">Shared topic-word distributions: Blei, Ng &amp; Jordan (2003), section 3. https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf . Map analogy: Jorge Luis Borges, On Exactitude in Science (also referenced in the original course lecture). Illustration: a diptych after Borges, a one-to-one map lying over the valley it represents (left) beside a small traveler&#x27;s map of the same valley that keeps only river, bridge, town, and route (right). Generated with the built-in image_gen tool. Image: materials/lectures/images/ml7_borges_map_diptych.jpg (PNG master and prompt in the instructor repo, materials/lectures/ml7_images/).</aside></section></div><div class="deck-home"><a href="../index.html#lectures">↤ Lectures</a><span class="sep">·</span><a href="ml7.html">Full text</a></div><div class="deck-progress"></div><div class="deck-hint">← → navigate · click to advance</div>
 <script>
 (function(){
   var s=[].slice.call(document.querySelectorAll('.slide'));
