@@ -20,7 +20,8 @@
 <p data-pagefind-weight="0.5">- From the lecture. NLP &amp; Topic Modeling: the machine clusters the words, and you name the meaning. LDA groups words that tend to show up together. It cannot tell you what a group is about. - Where you&#x27;ll use it. HW4 Part A is this pipeline on your own data. HW4 Part B then joins its topics to the sentiment scores you made in HW3, and your capstone builds on that. - The question to keep asking. Is this topic a theme the people in my data share, or a pile of words the model happened to group?</p>
 <h2 id="setup">Setup</h2>
 <p data-pagefind-weight="0.5">One new library, gensim, plus the same word-splitter and stopwords you&#x27;ve used since HW2 — topic modeling reuses your own tools.</p>
-<pre data-pagefind-weight="0.5">!pip install -q gensim</pre>
+<pre data-pagefind-weight="0.5"># pinned so everyone&#x27;s topics match the lecture&#x27;s (LDA output shifts between gensim versions)
+!pip install -q gensim==4.4.0</pre>
 <pre data-pagefind-weight="0.5">import re
 from gensim import corpora
 from gensim.models import LdaModel

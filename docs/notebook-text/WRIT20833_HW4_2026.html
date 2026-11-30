@@ -44,7 +44,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Two borrowed tools: VADER (sentiment, from HW3) and Gensim (topic modeling, new this week).
-!pip install -q gensim vaderSentiment
+!pip install -q gensim==4.4.0 vaderSentiment
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 from gensim import corpora
 from gensim.models import LdaModel

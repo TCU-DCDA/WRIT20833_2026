@@ -17,7 +17,7 @@
 <p data-pagefind-weight="0.5">- From the lecture. Integration: hear one voice closely, hear the many at a distance, then return to one voice to check that the many are still people. Every tool you&#x27;ve learned so far is the &quot;distant&quot; part. Today is about the two &quot;close&quot; ends. - Where you&#x27;ll use it. HW4 Part B (due Monday) is this lab on your own data: B1–B3 are Steps 2–3 here, and B4 is Steps 4–5. Your capstone notebook&#x27;s steps 3–5 are this whole notebook. - The question to keep asking. Does my claim still hold when I read the comments it&#x27;s about?</p>
 <h2 id="step-0-wednesday-s-table-rebuilt">Step 0: Wednesday&#x27;s Table, Rebuilt</h2>
 <p data-pagefind-weight="0.5">The same 845 KXAN comments as Wednesday&#x27;s Part 4, the same 4-topic model. One plumbing cell rebuilds the whole table: sentiment score, positive/negative/neutral label (HW3&#x27;s cutoffs), word list, and topic for every comment. You&#x27;ve typed every line of it before; run it and check the topics look like Wednesday&#x27;s.</p>
-<pre data-pagefind-weight="0.5">!pip install -q gensim vaderSentiment==3.3.2</pre>
+<pre data-pagefind-weight="0.5">!pip install -q gensim==4.4.0 vaderSentiment==3.3.2</pre>
 <pre data-pagefind-weight="0.5"># PLUMBING: rebuild Wednesday&#x27;s table (Topic Modeling Part 4) in one cell. Every line is one you&#x27;ve run before.
 import re, textwrap
 from collections import Counter
