@@ -9,8 +9,8 @@
 
 <!-- slide:
 You have counted the words, scored the feeling, and modeled the themes
-of 93 comments about a contested law. You can say, with evidence,
-what that crowd was arguing about and how it felt.
+of your own data. You can say, with evidence,
+what those people were arguing about and how they felt.
 
 Here is the question this whole course has been walking toward:
 
@@ -19,8 +19,8 @@ Here is the question this whole course has been walking toward:
 *An analysis that never leaves your laptop changes exactly nothing.*
 -->
 
-You have counted the words, scored the feeling, and modeled the themes of 93 comments about a contested
-law. You can say, with evidence, what that crowd was arguing about and how it felt. Here is the question
+You have counted the words, scored the feeling, and modeled the themes of your own data: real people
+talking about something that matters to them. You can say, with evidence, what that crowd was arguing about and how it felt. Here is the question
 this whole course has been walking toward: **so what — and who is it for?** An analysis that never leaves
 your laptop changes exactly nothing. Today is about the last move, the one that turns a finding into an
 argument a human can act on.
@@ -37,7 +37,7 @@ that the people your analysis is *about* cannot read.
 -->
 
 <!-- slide:
-The commenters whose words you counted will never see what you found.
+The people whose words you counted will never see what you found.
 
 The point of hearing the human at scale was never
 to file the hearing away.
@@ -48,7 +48,7 @@ to file the hearing away.
 It is easy to mistake the analysis for the finish line. You ran the cells, the chart rendered, the topics
 came back — done. But a result sitting in a private notebook is knowledge **locked away**: trapped on your
 machine, written in a dialect (pandas, VADER, LDA) that the people your analysis is *about* cannot read.
-The commenters whose words you counted will never see what you found. The point of hearing the human at
+The people whose words you counted will never see what you found. The point of hearing the human at
 scale was never to file the hearing away. It was to **say something back.**
 
 ## What a public argument is
@@ -114,7 +114,7 @@ and put a clear public face on it. The technical work is ordinary — scraping, 
 makes it **matter** is that it made an invisible pattern visible to journalists, families, and
 policymakers, and got cited in debates that move real lives.
 
-That is the whole equation: *the same analysis skills you practiced this month + a public face = a cultural
+That is the whole equation: *the same analysis skills you practiced this term + a public face = a cultural
 intervention.* You are closer to that than you think.
 
 ## You are joining an old tradition
@@ -161,7 +161,7 @@ Structure is rhetoric. Code is rhetoric.*
 -->
 
 <!-- slide:
-So the standard from day one holds in public too — **show your seams.**
+So the standard from day one holds in public too — **make your choices visible.**
 
 An honest public argument says what it counted *and what it left out*,
 names the cutoff it chose and why, and admits where it might be wrong.
@@ -185,13 +185,13 @@ make in presenting an analysis are not neutral packaging — they **argue.** Wha
 bury in an appendix; which number you make the headline; the chart you reach for and the one you don't:
 every one is a claim about what matters, aimed at a reader. Structure is rhetoric. Code is rhetoric.
 
-So the standard from day one holds in public, too — **show your seams.** An honest public argument says
+So the standard from day one holds in public, too — **make your choices visible.** An honest public argument says
 what it counted *and what it left out,* names the cutoff it chose and why, and admits where it might be
 wrong. A polished take that hides its choices isn't more persuasive; it's just less honest. Being willing
 to be wrong out loud is not a weakness in a public argument. It's the thing that makes it trustworthy —
 and it's the opposite of the condition the AI Agency lecture warned you about: *amathia*, the writer
 nothing can teach. An argument that runs on what *feels* true is just truthiness with a megaphone; an
-argument that shows its seams stays teachable in public.
+argument that shows its choices stays teachable in public.
 
 ## What you do with what you found
 
@@ -230,16 +230,17 @@ the crowd appears to speak; the speaker chose the words.*
 <!-- slide:
 So here is the drafting test for your capstone:
 
-### Never write a sentence about your 93 that you'd roll your eyes at from a politician.
+### Never write a sentence about the people in your data that you'd roll your eyes at from a politician.
 
 *"The commenters feel…" is the same move in miniature —
 and your own numbers know better.*
 -->
 
 <!-- slide:
-> The reflection that becomes your capstone: what did your analysis find
-> that someone outside this room needs to see — who are they,
-> and what should they do once they have seen it?
+> The reflection that becomes your capstone: what did your analysis find that someone outside this room needs to see — who are they, and what should they do once they have seen it?
+
+**Your capstone essay names that reader near the start,
+and is written so they could act on it.**
 
 *You already have the insight. The last skill is the courage
 and the craft to hand it to the people it's for.*
@@ -259,10 +260,12 @@ people feel…"* Six words that flatten a split crowd into one voice, dress a po
 and often there's no poll at all, just the speaker's own position wearing the crowd as a costume. That's
 the ventriloquism the AI Agency lecture warned about, run in reverse and at national scale: the crowd
 appears to speak; the speaker chose the words. So here is the drafting test for your capstone: **never
-write a sentence about your 93 that you'd roll your eyes at from a politician.** "The commenters feel…"
+write a sentence about the people in your data that you'd roll your eyes at from a politician.** "The commenters feel…"
 is the same move in miniature — and your own numbers know better.
 
 > The reflection that becomes your capstone: *what did your analysis find that someone outside this room needs to see — who are they, and what should they do once they have seen it?*
+
+Your capstone essay names that reader near the start, and is written so they could act on it.
 
 You already have the insight. The last skill is the courage and the craft to hand it to the people it's for.
 
