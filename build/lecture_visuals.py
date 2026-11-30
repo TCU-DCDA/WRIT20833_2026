@@ -69,6 +69,18 @@ VISUALS = {
       </table>
       <p class="evidence-note">Schematic lists, not fitted results<br>One line per topic; shared words can recur.</p>
     </figure>''',
+    'threads': '''<figure class="evidence crossover threads">
+      <h3>One film, several threads</h3>
+      <table aria-label="Invented word clusters from a hypothetical collection of reviews of Up, each with a possible reader's label. Ellie, wife, opening, montage, cried: loss and grief. Russell, kid, father, scout, badge: family, chosen and missing. Pixar, Disney, studio, Toy Story, sequels: the studio before and after Disney.">
+        <thead><tr><th scope="col">Words that travel together</th><th scope="col">A reader's label</th></tr></thead>
+        <tbody>
+          <tr><td>ellie · wife · opening · montage · cried</td><td>Loss and grief</td></tr>
+          <tr><td>russell · kid · father · scout · badge</td><td>Family, chosen and missing</td></tr>
+          <tr><td>pixar · disney · studio · toy story · sequels</td><td>The studio before and after Disney</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Invented word lists, not fitted results<br>The model groups the words; the history is what you bring.</p>
+    </figure>''',
     'toy_output': '''<figure class="evidence model-output">
       <h3>Example 1: three distinct subjects</h3>
       <table aria-label="Actual LDA output for the fifteen-comment toy corpus. Topic 0: garlic, dinner, cheese, sauce, pasta, tomato. Topic 1: band, album, song, guitar, singer, played. Topic 2: game, team, fans, coach, players, stadium.">

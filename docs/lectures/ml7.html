@@ -208,6 +208,27 @@
 <p>A <strong>random seed</strong> is a number used to repeat those random choices. Setting <strong><code>random_state=42</code></strong> supplies that seed; 42 is not a topic count or a score.</p>
 <p>Keep the data, settings, and software the same to make a run repeatable. Changing the seed or software can change the result.</p>
 <p><em>Repeatable does not mean correct. It lets us examine the same result together.</em></p>
+<h2>One subject, many threads</h2>
+<p>Most collections you build share one subject: every comment is about the same film, the same law, the same event.</p>
+<p>That shared subject is the background, not the finding. Topic modeling earns its keep by surfacing the <strong>threads inside it</strong>.</p>
+<p>Everyone reviewing <em>Up</em> discusses the same film. Some write about loss, some about family, some about where the film sits in Pixar's history.</p>
+<p><strong>First remove the words nearly every document shares</strong> (<em>up, movie, film, carl</em>), or they crowd the top of every topic.</p>
+<figure class="evidence crossover threads">
+      <h3>One film, several threads</h3>
+      <table aria-label="Invented word clusters from a hypothetical collection of reviews of Up, each with a possible reader's label. Ellie, wife, opening, montage, cried: loss and grief. Russell, kid, father, scout, badge: family, chosen and missing. Pixar, Disney, studio, Toy Story, sequels: the studio before and after Disney.">
+        <thead><tr><th scope="col">Words that travel together</th><th scope="col">A reader's label</th></tr></thead>
+        <tbody>
+          <tr><td>ellie · wife · opening · montage · cried</td><td>Loss and grief</td></tr>
+          <tr><td>russell · kid · father · scout · badge</td><td>Family, chosen and missing</td></tr>
+          <tr><td>pixar · disney · studio · toy story · sequels</td><td>The studio before and after Disney</td></tr>
+        </tbody>
+      </table>
+      <p class="evidence-note">Invented word lists, not fitted results<br>The model groups the words; the history is what you bring.</p>
+    </figure>
+<p>Is <em>Up</em> a good movie? That is a question of <strong>stance</strong>, not topic. Praise and complaint words (<em>great, boring, masterpiece</em>) turn up in reviews about every part of the film, so LDA rarely sorts reviews by them.</p>
+<p><strong>Sentiment measures how people feel. Topic modeling shows what they are talking about when they feel it.</strong></p>
+<p>Use both: score each review with VADER, then compare sentiment across topics. Are reviews in the grief thread more positive than the rest?</p>
+<p><em>A thread appears only when many documents use its words together. Short or few texts may not show one.</em></p>
 <h2>What the model can't hear</h2>
 <p>Topic modeling lets us compare patterns across hundreds of documents. But its reach depends on what we collected and how we interpret it.</p>
 <ul><li><strong>Whose text got counted?</strong> Private, deleted, or uncollected comments cannot influence a model that never receives them.</li><li><strong>Who decides what it means?</strong> Humans name the topics. Ask whose experience and categories shape those names.</li><li><strong>What does it miss?</strong> Word counts omit order, tone, and surrounding context, which can change how we read a sentence.</li></ul>

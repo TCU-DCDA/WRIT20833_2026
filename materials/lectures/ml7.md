@@ -348,6 +348,46 @@ Changing the seed or software can change the result.
 Gensim documents random_state as a seed or RandomState object used for reproducibility. https://radimrehurek.com/gensim/models/ldamodel.html . The accompanying course notebook explains random starting guesses and version-sensitive results.
 -->
 
+## One subject, many threads
+
+<!-- layout: split -->
+
+<!-- slide:
+Most collections you build share one subject: every comment is about
+the same film, the same law, the same event.
+
+That shared subject is the background, not the finding.
+Topic modeling earns its keep by surfacing the **threads inside it**.
+
+Everyone reviewing *Up* discusses the same film. Some write about loss,
+some about family, some about where the film sits in Pixar's history.
+
+**First remove the words nearly every document shares** (*up, movie, film, carl*),
+or they crowd the top of every topic.
+
+::: visual threads
+
+::: notes
+Added 2026-11-30 as the positive half of the debate lesson: the Ten Commandments demo shows a single-subject collection going muddy; this shows what a single-subject collection can yield with enough text. The word clusters are invented for teaching, not output from any real review corpus. Pixar history: Disney's acquisition of Pixar closed in 2006; Up was released in 2009, so the third thread is reviewers placing Up in the studio's history, and appears only if reviewers write about it. Which words to treat as shared depends on the corpus: if "pixar" appears in nearly every review, it carries no signal and belongs on the stopword list too.
+-->
+
+<!-- slide:
+Is *Up* a good movie? That is a question of **stance**, not topic.
+Praise and complaint words (*great, boring, masterpiece*) turn up in reviews
+about every part of the film, so LDA rarely sorts reviews by them.
+
+**Sentiment measures how people feel.
+Topic modeling shows what they are talking about when they feel it.**
+
+Use both: score each review with VADER, then compare sentiment across topics.
+Are reviews in the grief thread more positive than the rest?
+
+*A thread appears only when many documents use its words together. Short or few texts may not show one.*
+
+::: notes
+Connects ML7 back to the sentiment work already taught. The comparison is a capstone-ready move: dominant topic per document from get_document_topics, VADER compound score per document, then a groupby. Do not promise that a given corpus will separate this way; the debate demo above is the counterexample.
+-->
+
 ## What the model can't hear
 
 <!-- layout: split -->
