@@ -1,7 +1,10 @@
 # Reading for the Seams — Stylometry of Human, AI, and Hybrid Writing
 
 > Built from the `ai_voice_claude_analysis.pdf` artifact. Extends the Day 9 *AI Agency* lab from
-> analyzing AI *code* to analyzing AI *prose*. If you choose capstone Track B, start here, on your own.
+> analyzing AI *code* to analyzing AI *prose*.
+>
+> **Fall 2026:** stylometry is a preview on Fri 12/4 (Day 18), not a capstone option this term. The
+> capstone-track notes below describe a future offering; this handout is optional reading.
 
 **Course:** WRIT 20833 · **Theme tie-in:** Mini-Lecture 4 (AI Agency) · **Method tie-in:** close
 vs. distant reading (Day 14, the VADER unit)

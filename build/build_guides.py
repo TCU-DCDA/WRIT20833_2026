@@ -22,13 +22,26 @@ GUIDES = [
     ("working-in-colab", "materials/guides/working_in_colab.md", "Course guide", "Resources"),
     ("youtube-api-key", "materials/guides/youtube_api_key.md", "Course guide · Day 10", "Resources"),
     ("reflections", "materials/guides/reflections.md", "Self-reflections", "Assignments"),
+    ("capstone", "CAPSTONE_2026.md", "Final evaluative exercise", "Assignments"),
 ]
+
+# Pages whose source is also read on GitHub (CAPSTONE_2026.md), where a ``{#id}`` would show as text:
+# every heading without one gets GitHub's own anchor instead, so #submit-checklist works on both.
+AUTO_ANCHORS = {"capstone"}
 
 _ANCHOR = re.compile(r"^(#{2,3} .*?)\s*\{#([\w-]+)\}\s*$")
 
 
-def with_anchors(lines):
-    """Strip ``{#id}`` from headings; return (lines, [ids in heading order, None where absent])."""
+def github_slug(heading):
+    """GitHub's heading anchor: lowercase, drop punctuation but keep hyphens, spaces -> hyphens."""
+    text = re.sub(r"[*_`]", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading))
+    return re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
+
+
+def with_anchors(lines, auto=False):
+    """Strip ``{#id}`` from headings; return (lines, [ids in heading order, None where absent]).
+
+    With auto, a heading without ``{#id}`` gets its GitHub slug instead of None."""
     out, ids = [], []
     for ln in lines:
         m = _ANCHOR.match(ln.strip())
@@ -37,14 +50,14 @@ def with_anchors(lines):
         else:
             out.append(ln)
             if re.match(r"^#{2,3} ", ln.strip()):
-                ids.append(None)
+                ids.append(github_slug(ln.strip().lstrip("#")) if auto else None)
     return out, ids
 
 
 def build_guide(slug, src, kicker, section):
     lines = open(src, encoding="utf-8").read().splitlines()
     title, subtitle, _, body = parse_head(lines)
-    body, ids = with_anchors(body)
+    body, ids = with_anchors(body, auto=slug in AUTO_ANCHORS)
     masthead = (
         f'<div class="backlink" data-pagefind-ignore="all"><a href="../index.html#{section.lower()}">← {section}</a></div>'
         '<header class="masthead">'

@@ -60,14 +60,14 @@ final exam.*
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
 | **Mon 11/30** (16) | NLP & Topic Modeling | **Code-along** → [Topic modeling intro (Gensim LDA)](notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb) | **HW3 due** |
-| **Wed 12/2** (17) | — | **Code-along** → [Topic modeling deep · `num_topics` · limits](notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb) (same notebook, Part 2–3) | **HW4 assigned** |
-| **Fri 12/4** (18) | Integration (close → distant → close) | **Lab** → [Integration: close → distant → close](notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb) (frequency + sentiment + topics, then checking one topic by hand), then your own data in the [HW4 notebook](notebooks/homework/WRIT20833_HW4_2026.ipynb) + short [stylometry demo](materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb) | **[Capstone](CAPSTONE_2026.md) proposal due** |
+| **Wed 12/2** (17) | — | **Code-along** → [Topic modeling deep · `num_topics` · limits](notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb) (same notebook, Part 2–3) | **HW4 assigned** · **[Capstone](CAPSTONE_2026.md) assigned** |
+| **Fri 12/4** (18) | Integration (close → distant → close) | **Lab** → [Integration: close → distant → close](notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb) (frequency + sentiment + topics, then checking one topic by hand), then your own data in the [HW4 notebook](notebooks/homework/WRIT20833_HW4_2026.ipynb) + short [stylometry preview](materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb) (not a capstone option this term) | **[Capstone](CAPSTONE_2026.md) proposal due** |
 
 ### Week 7 (Dec 7–11) — Going public & capstone development
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
 | **Mon 12/7** (19) | Going Public | **Work session** → Validation ([Checking the Machine](materials/Checking_the_Machine.md)) · "being wrong as learning" · capstone framing | **HW4 due** · D4 opens |
-| **Wed 12/9** (20) | — | **Work session** → Capstone work session 1 (cultural dataset **or** stylometry) | D4 post |
+| **Wed 12/9** (20) | — | **Work session** → Capstone work session 1 | D4 post |
 | **Fri 12/11** (21) | — | **Work session** → Capstone work session 2 | D4 replies |
 
 ### Week 8 (Dec 14–18) — Capstone

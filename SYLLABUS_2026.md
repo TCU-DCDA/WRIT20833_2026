@@ -146,7 +146,7 @@ through **TCU Online**: submit homework notebooks and reflections in the **Assig
 | **Weekly Experiments** | within each HW | 2–3 small original explorations of your own — *the heart of the ungrading*. | 1–5 | HUM |
 | **Self-reflections** | 3 | Where you're starting · the halfway check · the final self-evaluation. | 6 | CSV |
 | **Threaded discussions (TCU Online)** | 4 | One every other week (Weeks 1, 3, 5, 7), on a culture question — a post + replies to peers. | 4–5 | CSV |
-| **Capstone (final evaluative exercise)** | 1 | A notebook analysis of your own cultural dataset (or a stylometry corpus) + a short data-driven-opinion essay, presented in the last two classes (full assignment sheet on the course site). Replaces a final exam. | 2–6 | CSV · HUM |
+| **Capstone (final evaluative exercise)** | 1 | A notebook analysis of your own cultural dataset + a short data-driven-opinion essay for a reader you name, presented in the last two classes (full assignment sheet on the course site). Replaces a final exam. | 2–6 | CSV · HUM |
 
 *(Outcome mapping per AddRan: every learning outcome is exercised by an assignment above. The **CSV** core
 outcome is met by the discussions, reflections, and capstone; the **HUM** core outcome by the homework
@@ -391,7 +391,7 @@ and reading.*
 |---|---|---|---|
 | **Mon 11/2** (7) | — | Finish lists & loops · Functions & dictionaries | D2 opens |
 | **Wed 11/4** (8) | Data as evidence *(brief framing)* | Term frequency + HW1 debrief | **HW1 due** · **HW2 assigned** · D2 post |
-| **Fri 11/6** (9) | AI Agency | Reading & improving AI code + stylometry seed | D2 replies |
+| **Fri 11/6** (9) | AI Agency | Reading & improving AI code | D2 replies |
 
 ### Week 4 (Nov 9–13) — Found data, ethics & pandas
 | Date | Lecture | Coding | Due |
@@ -413,8 +413,8 @@ and reading.*
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
 | **Mon 11/30** (16) | NLP & Topic Modeling | Topic modeling intro (Gensim LDA) | **HW3 due** |
-| **Wed 12/2** (17) | — | Topic modeling deep · `num_topics` · limits | **HW4 assigned** |
-| **Fri 12/4** (18) | Integration (close → distant → close) | Freq + sentiment + topics + stylometry demo | **Capstone proposal due** |
+| **Wed 12/2** (17) | — | Topic modeling deep · `num_topics` · limits | **HW4 assigned** · **Capstone assigned** |
+| **Fri 12/4** (18) | Integration (close → distant → close) | Freq + sentiment + topics + stylometry preview | **Capstone proposal due** |
 
 ### Week 7 (Dec 7–11) — Going public & capstone development
 | Date | Lecture | Coding | Due |

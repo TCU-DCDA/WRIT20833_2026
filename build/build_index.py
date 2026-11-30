@@ -170,13 +170,13 @@ def render():
     # #capstone anchors survive on the two groups.
     homework = grid([card("Homework", t, d, w, COLAB + p, opens=gate_attrs(p)) for (t, d, w, p) in HOMEWORK])
     capstone = grid([
-            card("Capstone", "Data-Driven Opinion", "Notebook analysis + short essay, presented Wed 12/16 or Fri 12/18.",
-                 "Week 8", GH_BLOB + "CAPSTONE_2026.md"),
+            card("Capstone", "Data-Driven Opinion", "Notebook analysis + short essay for a reader you name, presented Wed 12/16 or Fri 12/18.",
+                 "proposal due Fri 12/4", "guides/capstone.html"),
             card("Worksheet", "Checking the Machine", "A one-page routine for testing a result by hand: HW3, HW4, and the capstone.",
                  "Day 19 · Week 7", GH_BLOB + "materials/Checking_the_Machine.md"),
             card("Exercise", "Reading for the Seams", "Stylometry close-reading: hearing a human (or AI) voice.",
-                 "Track B · first step", GH_BLOB + "materials/stylometry/Reading_for_the_Seams.md"),
-            card("Notebook", "Stylometry (computational)", "The computational half of the stylometry exercise.",
+                 "optional reading", GH_BLOB + "materials/stylometry/Reading_for_the_Seams.md"),
+            card("Notebook", "Stylometry preview", "Measuring a writer's style: the Day 18 preview. Not a capstone option this term.",
                  "Day 18 · Week 6", COLAB + "materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb",
                  opens=gate_attrs("materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb")),
         ])
@@ -192,8 +192,8 @@ def render():
         + grid([card("Reflections", "Self-Reflections", "Three short reflections that build your case for your final grade.",
                      "R1 due Fri 10/23", "guides/reflections.html")]) + '</div>'
         '<div class="wkgroup" id="capstone"><h3>Capstone &amp; stylometry</h3>'
-        '<p class="lede">The final evaluative exercise integrates all three methods on data you choose; '
-        'the stylometry track is an alternative path.</p>'
+        '<p class="lede">The final evaluative exercise integrates all three methods on data you choose. '
+        'Stylometry gets a preview on Day 18.</p>'
         + capstone + '</div>')
 
     lectures = section(

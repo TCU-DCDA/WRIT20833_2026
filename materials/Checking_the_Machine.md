@@ -79,9 +79,3 @@ change your claim, narrow it or decline it.
 
 One sentence for your write-up: *what did this method flatten, who chose it, and how far can you
 trust it here?* This is your "one honest limit." The work above is the evidence for it.
-
----
-
-*Track B (stylometry):* the same steps work. Your "judgment" is your attribution map (the handout's Part B); the
-"tool" is the measures. Compare passages of similar length and genre, or say clearly that you
-couldn't.
