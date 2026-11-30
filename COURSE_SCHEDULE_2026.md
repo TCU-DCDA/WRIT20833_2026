@@ -60,7 +60,7 @@ final exam.*
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
 | **Mon 11/30** (16) | NLP & Topic Modeling | **Code-along** → [Topic modeling intro (Gensim LDA)](notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb) | **HW3 due** |
-| **Wed 12/2** (17) | — | **Code-along** → [Topic modeling deep · `num_topics` · limits](notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb) (same notebook, Part 2–3) | **HW4 assigned** · **[Capstone](CAPSTONE_2026.md) assigned** |
+| **Wed 12/2** (17) | — | **Code-along** → [Topic modeling deep · `num_topics` · limits](notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb) (same notebook, Parts 2–4) | **HW4 assigned** · **[Capstone](CAPSTONE_2026.md) assigned** |
 | **Fri 12/4** (18) | Integration (close → distant → close) | **Lab** → [Integration: close → distant → close](notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb) (frequency + sentiment + topics, then checking one topic by hand), then your own data in the [HW4 notebook](notebooks/homework/WRIT20833_HW4_2026.ipynb) + short [stylometry preview](materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb) (not a capstone option this term) | **[Capstone](CAPSTONE_2026.md) proposal due** |
 
 ### Week 7 (Dec 7–11) — Going public & capstone development
