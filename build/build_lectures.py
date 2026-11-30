@@ -252,6 +252,12 @@ DECK_CSS = r"""
 .slide .dots i{width:11px;height:11px;border-radius:999px;background:var(--clay);}
 .slide .dots i:first-child{width:40px;background:var(--green);}
 .slide .dots i:last-child{background:var(--green-mid);}
+/* title slides: the h1/.sub rules above outrank the generic .fitted ones, so auto-fit never shrank
+   them and a title split overflowed short screens (ML7 slide 1: 10-22px at 1280x720-1280x620) */
+.slide.title.fitted h1{font-size:calc(clamp(30px,5.4vw,56px)*var(--fit,1));}
+.slide.title.fitted .sub{font-size:calc(clamp(18px,2.7vw,27px)*var(--fit,1));margin-bottom:calc(20px*var(--fit,1));}
+.slide.title.fitted .kicker{margin-bottom:calc(26px*var(--fit,1));}
+.slide.title.fitted .dots{margin-bottom:calc(22px*var(--fit,1));}
 .slide p{font-size:clamp(16px,2.05vw,24px);line-height:1.5;margin:0 0 16px;color:var(--ink);}
 .slide p.lead{font-family:var(--serif);color:#3c4133;}
 .slide ul{font-size:clamp(16px,2vw,23px);line-height:1.45;margin:0 0 16px;padding-left:1.1em;}
