@@ -150,9 +150,9 @@ comments = [
     &quot;Freedom of religion means freedom from it too.&quot;,
     &quot;My kids should learn this at home, not at school.&quot;,
 ]</pre>
-<p data-pagefind-weight="0.5">Compare these to the toy corpus. There, each topic was a different subject you could name in a word — sports, music, food. Here, every &quot;topic&quot; is just more of the same argument: LDA still hands back three tidy word-lists, but they&#x27;re slices of one debate about one law, not three distinct themes. The model grouped words by raw co-occurrence — that&#x27;s all it ever does — and with eleven short documents on a single issue there simply aren&#x27;t separate subjects to find. Two things are working against it at once: the feed is tiny, and it&#x27;s one argument. Which one matters more? You can&#x27;t tell from this demo alone. HW4 runs the same pipeline on your own data, and that is where you get to make claims about real comments. (Rerun it, or run it on a different machine, and the groupings shift — LDA is stochastic and version-sensitive, which is why randomstate only pins it here.) This isn&#x27;t a bug. Topic modeling shines on a large, thematically diverse collection; knowing when a method has little to say is as important as knowing how to run it. In HW4 you&#x27;ll use the same data you used in HW3, whatever shape it has. If its topics come out muddy, saying so, with the words that show it, is a real finding. Part 4 shows what a larger, real conversation does.</p>
+<p data-pagefind-weight="0.5">Compare these to the toy corpus. There, each topic was a different subject you could name in a word — sports, music, food. Here, every &quot;topic&quot; is just more of the same argument: LDA still hands back three tidy word-lists, but they&#x27;re slices of one debate about one law, not three distinct themes. The model grouped words by raw co-occurrence — that&#x27;s all it ever does. One subject is not the problem by itself. Most collections you&#x27;ll build share one subject: every comment is about the same law, the same film, the same event. What you look for there are the threads inside it, the smaller conversations that run through the larger one. Eleven short comments are too few to show any: most of their words appear only once, so there is little co-occurrence to group. Is it the size, or that it&#x27;s one argument? You can&#x27;t tell from this demo alone. HW4 runs the same pipeline on your own data, and that is where you get to make claims about real comments. (Rerun it, or run it on a different machine, and the groupings shift — LDA is stochastic and version-sensitive, which is why randomstate only pins it here.) This isn&#x27;t a bug. Knowing when a method has little to say is as important as knowing how to run it. In HW4 you&#x27;ll use the same data you used in HW3, whatever shape it has. If its topics come out muddy, saying so, with the words that show it, is a real finding. Part 4 shows what a larger, real conversation does.</p>
 <h2 id="part-4-from-topics-to-a-table-real-comments">Part 4 — From Topics to a Table: Real Comments</h2>
-<p data-pagefind-weight="0.5">Now the real thing: 845 comments people posted under a KXAN video of a Texas House exchange over the Ten Commandments bill (you read the extremes of this set in Read First, Then Reveal). We keep only the top-level comments, not the replies. This time the topics go into a pandas table, beside each comment&#x27;s sentiment score, so we can ask: what are people talking about, how does each part of the conversation feel, and does the label we give a topic actually fit the comments filed under it? You&#x27;ll use this. Part 4 uses HW4&#x27;s names, df and textcolumn, and the same steps as HW4 Part B: a topic column, comments per topic, average sentiment per topic, then reading one topic&#x27;s comments. In HW4 you run them on your own file.</p>
+<p data-pagefind-weight="0.5">Now the real thing: 845 comments people posted under a KXAN video of a Texas House exchange over the Ten Commandments bill (you read the extremes of this set in Read First, Then Reveal). We keep only the top-level comments, not the replies. All 845 are about one bill, so we aren&#x27;t looking for separate subjects, the way Part 1 found sports, music, and food. We&#x27;re looking for the threads inside one conversation: the smaller arguments people carry on within it. This time the topics go into a pandas table, beside each comment&#x27;s sentiment score, so we can ask: what are people talking about, how does each part of the conversation feel, and does the label we give a topic actually fit the comments filed under it? You&#x27;ll use this. Part 4 uses HW4&#x27;s names, df and textcolumn, and the same steps as HW4 Part B: a topic column, comments per topic, average sentiment per topic, then reading one topic&#x27;s comments. In HW4 you run them on your own file.</p>
 <pre data-pagefind-weight="0.5">!pip install -q vaderSentiment==3.3.2</pre>
 <pre data-pagefind-weight="0.5"># PLUMBING: load the KXAN comments, keep the top-level ones, and score their sentiment (as in HW3)
 import pandas as pd
@@ -178,13 +178,14 @@ kxan_dictionary = corpora.Dictionary(df[&quot;tokens&quot;])
 kxan_corpus = []
 for comment_words in df[&quot;tokens&quot;]:
     kxan_corpus.append(kxan_dictionary.doc2bow(comment_words))
-print(&quot;Unique words:&quot;, len(kxan_dictionary))
+print(&quot;Comments:&quot;, len(df))
+print(&quot;Different words in the dictionary (each counted once):&quot;, len(kxan_dictionary))
 
 print(&quot;Comments with no words left (empty bags):&quot;)
 for comment, bag_of_words in zip(df[text_column], kxan_corpus):
     if not bag_of_words:
         print(&quot;  &quot;, repr(comment))</pre>
-<p data-pagefind-weight="0.5">Notice what the empty one is. A comment can say something real (surprise, a laugh, a shrug) and still leave the model nothing to work with.</p>
+<p data-pagefind-weight="0.5">Two things to read in that output. The dictionary size is the number of different words across all 845 comments, each counted once, not the total number of words. A word used in a hundred comments is still one entry. It is the vocabulary the model can draw on when it builds its topics. The empty bag. One comment is only an emoji. splitintowords splits on anything that isn&#x27;t a letter, a number, or an underscore, so an emoji leaves nothing behind, and an empty comment would print as &#x27;&#x27;. (repr() prints each comment inside quote marks, so you can see exactly what it holds.) A comment can say something real (surprise, a laugh, a shrug) and still leave the model nothing to work with.</p>
 <h4 id="step-2-train-and-read-the-topics">Step 2: train and read the topics</h4>
 <p data-pagefind-weight="0.5">Four topics, the same settings as before. Training on 845 comments takes a little longer than on 15.</p>
 <pre data-pagefind-weight="0.5">kxan_lda = LdaModel(corpus=kxan_corpus, id2word=kxan_dictionary, num_topics=4, random_state=42, passes=10)
@@ -195,6 +196,43 @@ show_top_words(kxan_lda, 4)</pre>
 # Topic 2 =&gt;
 # Topic 3 =&gt;</pre>
 <p data-pagefind-weight="0.5">Some lists may share most of their words; that&#x27;s the single-debate overlap from Part 3. Look for a word that shows up near the top of more than one list. On our run, sabbath did (with sunday and saturday nearby): some commenters argue over which day the Sabbath is, a thread no one planned for when the video was posted. Read only these lists and you might decide this conversation is largely about the Sabbath. Your run may number the topics differently or rank the words differently. Hold any label loosely: Step 5 tests it.</p>
+<h4 id="a-second-look-set-aside-the-words-everyone-uses">A second look: set aside the words everyone uses</h4>
+<p data-pagefind-weight="0.5">Every comment here is about the same bill, so a few words run through the whole conversation. A word that appears in a large share of the comments turns up near the top of every list, and it can&#x27;t tell the topics apart. It is the shared subject: the background, not the finding. Which words are those? The cell below counts how many comments use each word at least once, then shows the ten most widespread as a share of all the comments. It&#x27;s plumbing, explained here: 1. wordcommentcounts = {} starts an empty dictionary: each word, and how many comments use it. 2. set(commentwords) keeps each word once per comment, so a comment that says sabbath five times counts once. 3. wordcommentcounts.get(word, 0) looks up the count so far (0 for a word not seen yet), and the line adds 1. 4. pd.Series(...) turns the dictionary into a pandas column, so we can sort it and divide every count by the number of comments.</p>
+<pre data-pagefind-weight="0.5"># PLUMBING: explained in the text above
+word_comment_counts = {}                                                       # 1
+for comment_words in df[&quot;tokens&quot;]:
+    for word in set(comment_words):                                            # 2
+        word_comment_counts[word] = word_comment_counts.get(word, 0) + 1       # 3
+word_shares = pd.Series(word_comment_counts).sort_values(ascending=False) / len(df)   # 4
+print(&quot;Share of comments that use each word:&quot;)
+print(word_shares.head(10).round(2))</pre>
+<p data-pagefind-weight="0.5">god and commandments name the subject itself. The next cell sets them aside. SHAREDWORDS is the list you edit; removeshared is the same keep-or-drop filter as preprocessfortopics, now dropping the words on that list.</p>
+<pre data-pagefind-weight="0.5"># EDIT THIS ONE: the words to set aside
+SHARED_WORDS = [&quot;god&quot;, &quot;commandments&quot;]
+
+def remove_shared(comment_words):
+    kept_words = []
+    for word in comment_words:
+        if word not in SHARED_WORDS:
+            kept_words.append(word)
+    return kept_words
+
+df[&quot;tokens_trimmed&quot;] = df[&quot;tokens&quot;].apply(remove_shared)
+print(&quot;Words before:&quot;, df[&quot;tokens&quot;].apply(len).sum(), &quot;  after:&quot;, df[&quot;tokens_trimmed&quot;].apply(len).sum())</pre>
+<p data-pagefind-weight="0.5">Now Steps 1 and 2 again on the trimmed words. The new model gets its own name, trimmedlda, so kxanlda stays as it was for Step 3.</p>
+<pre data-pagefind-weight="0.5"># type along — Steps 1 and 2 again, on df[&quot;tokens_trimmed&quot;], with new names:
+#   1. trimmed_dictionary = corpora.Dictionary(df[&quot;tokens_trimmed&quot;])
+#   2. trimmed_corpus = []
+#      for comment_words in df[&quot;tokens_trimmed&quot;]:   append trimmed_dictionary.doc2bow(comment_words) to trimmed_corpus
+#   3. trimmed_lda = LdaModel(corpus=trimmed_corpus, id2word=trimmed_dictionary, num_topics=4, random_state=42, passes=10)
+#   4. show_top_words(trimmed_lda, 4)
+# predict first: with god and commandments gone, which list do you expect to get sharper?
+# my guess:</pre>
+<p data-pagefind-weight="0.5">Compare the two runs. On our run, one list became mostly the Sabbath argument (day, sabbath, sunday, saturday), and with god and commandments off every list, the others had room for words like church, religion, state, and texas. Your run may number or rank them differently.</p>
+<pre data-pagefind-weight="0.5"># your turn — add &quot;sabbath&quot; to SHARED_WORDS, then rerun the last two code cells.
+# Does the Sabbath thread disappear, or do its neighbors (day, sunday, saturday) still travel together?
+# my answer:</pre>
+<p data-pagefind-weight="0.5">A thread is more than one word. Setting a word aside takes it off the lists, but the words that traveled with it can still hold the thread together. Set aside words because they name the shared subject, not to make a topic you don&#x27;t like go away, and report what you removed and why. Removing words changes what the model can see; it doesn&#x27;t reveal the &quot;true&quot; threads. (HW4&#x27;s Weekly Experiments suggest adding custom stopwords: this is that move.) Steps 3 to 6 go back to kxanlda, the model from Step 2.</p>
 <h4 id="step-3-give-every-comment-its-dominant-topic">Step 3: give every comment its dominant topic</h4>
 <p data-pagefind-weight="0.5">This is HW4&#x27;s B1, written out. dominanttopic returns -1 for an empty bag. Without that line, gensim would still hand back a topic mix for an empty bag (an almost even split), and max() would quietly file the comment under a real topic.</p>
 <pre data-pagefind-weight="0.5">def dominant_topic(bag_of_words):
