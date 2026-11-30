@@ -350,6 +350,13 @@ figure a{border-bottom:none;}   /* a linked image needs no underline */
 .word-group{display:block;white-space:normal;margin:2px 0;}
 .slide .topic-count td{padding:8px 12px;}
 .slide .topic-count .word-group{margin:0;}  /* the 6-topic row stacks 6 groups; their margins pushed the note into the nav at 1280x720 */
+/* the figure is this slide's tallest column, so auto-fit (--fit) must shrink it too, not just the text
+   column: on short laptop screens (1366x650, 1280x620) the fixed-px table overflowed by 60-80px */
+.slide.fitted .topic-count h3{font-size:calc(clamp(24px,2.3vw,31px)*var(--fit,1));margin-bottom:calc(24px*var(--fit,1));}
+.slide.fitted .topic-count thead th{font-size:calc(clamp(18px,1.55vw,22px)*var(--fit,1));padding:calc(16px*var(--fit,1)) 12px;}
+.slide.fitted .topic-count tbody th{font-size:calc(34px*var(--fit,1));}
+.slide.fitted .topic-count td{font-size:calc(19px*var(--fit,1));padding:calc(8px*var(--fit,1)) 12px;}
+.slide.fitted .topic-count .evidence-note{font-size:max(12px,calc(17px*var(--fit,1)));margin-top:calc(14px*var(--fit,1));}
 .slide .model-output tbody th{width:72px;text-align:center;font:600 30px/1 var(--serif);}
 .slide .model-output td{font-size:clamp(17px,1.45vw,21px);}
 .slide .debate-comments h3{margin-bottom:14px;}
