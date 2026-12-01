@@ -120,23 +120,15 @@ show_top_words(lda, 3)</pre>
 <pre data-pagefind-weight="0.5"># type along — one loop that trains a 2-topic model, then a 4-topic model:
 #   1. for topic_count in [2, 4]:
 #   2.     print(&quot;===&quot;, topic_count, &quot;topics ===&quot;)          &lt;- indented, inside the loop
-#   3.     model = LdaModel(...)   copy Part 1&#x27;s line, but with num_topics=topic_count
+#   3.     model = LdaModel(...)   copy Part 1&#x27;s line, then replace the 3 in num_topics=3
+#          with the word topic_count, not another number. The loop fills in 2, then 4.
 #   4.     show_top_words(model, topic_count)
 # predict first: with only 2 topics, which two of the three corners will end up sharing one?
 # my guess:</pre>
 <p data-pagefind-weight="0.5">Neither is &quot;wrong.&quot; Choosing the number of topics is a research decision you justify by how interpretable the result is — not a truth the algorithm reveals.</p>
 <h2 id="part-3-the-limits-one-debate-not-three-subjects">Part 3 — The Limits: One Debate, Not Three Subjects</h2>
 <p data-pagefind-weight="0.5">That toy corpus was easy on purpose — three obviously different subjects. Now point the same machine at something shaped like our course debate: eleven short comments we wrote to sound like the Texas Ten Commandments discussion (they are constructed examples, not the real scraped corpus; you saw several of them in the pandas and VADER code-alongs). They&#x27;re all arguing about one issue, in overlapping vocabulary. Watch the topics get muddy.</p>
-<pre data-pagefind-weight="0.5"># type along — run the Part 1 pipeline on `comments`, the same long way as Part 1.
-# Type your code BELOW the list (the list has to exist before your code can use it):
-#   1. comment_tokens = []
-#      for comment in comments:   append preprocess_for_topics(comment) to comment_tokens
-#   2. comment_dictionary = corpora.Dictionary(comment_tokens)
-#   3. comment_corpus = []
-#      for comment_words in comment_tokens:   append comment_dictionary.doc2bow(comment_words) to comment_corpus
-#   4. comment_lda = LdaModel(corpus=comment_corpus, id2word=comment_dictionary, num_topics=3, random_state=42, passes=10)
-#      (careful: Part 1&#x27;s line says corpus=corpus, id2word=dictionary; copied as is, it trains on the toy corpus)
-#   5. show_top_words(comment_lda, 3)
+<pre data-pagefind-weight="0.5"># run this first: the eleven comments for Part 3
 comments = [
     &quot;The Ten Commandments belong in every classroom, period.&quot;,
     &quot;This is a clear violation of church and state. Keep it out.&quot;,
@@ -150,6 +142,19 @@ comments = [
     &quot;Freedom of religion means freedom from it too.&quot;,
     &quot;My kids should learn this at home, not at school.&quot;,
 ]</pre>
+<pre data-pagefind-weight="0.5"># type along, step 1 of 5 — turn each comment into a list of words:
+#   comment_tokens = []
+#   for comment in comments:   append preprocess_for_topics(comment) to comment_tokens</pre>
+<pre data-pagefind-weight="0.5"># type along, step 2 of 5 — build the dictionary:
+#   comment_dictionary = corpora.Dictionary(comment_tokens)</pre>
+<pre data-pagefind-weight="0.5"># type along, step 3 of 5 — turn each list of words into a bag of words:
+#   comment_corpus = []
+#   for comment_words in comment_tokens:   append comment_dictionary.doc2bow(comment_words) to comment_corpus</pre>
+<pre data-pagefind-weight="0.5"># type along, step 4 of 5 — train the model:
+#   comment_lda = LdaModel(corpus=comment_corpus, id2word=comment_dictionary, num_topics=3, random_state=42, passes=10)
+#   (careful: Part 1&#x27;s line says corpus=corpus, id2word=dictionary; copied as is, it trains on the toy corpus)</pre>
+<pre data-pagefind-weight="0.5"># type along, step 5 of 5 — read the topics:
+#   show_top_words(comment_lda, 3)</pre>
 <p data-pagefind-weight="0.5">Compare these to the toy corpus. There, each topic was a different subject you could name in a word — sports, music, food. Here, every &quot;topic&quot; is just more of the same argument: LDA still hands back three tidy word-lists, but they&#x27;re slices of one debate about one law, not three distinct themes. The model grouped words by raw co-occurrence — that&#x27;s all it ever does. One subject is not the problem by itself. Most collections you&#x27;ll build share one subject: every comment is about the same law, the same film, the same event. What you look for there are the threads inside it, the smaller conversations that run through the larger one. Eleven short comments are too few to show any: most of their words appear only once, so there is little co-occurrence to group. Is it the size, or that it&#x27;s one argument? You can&#x27;t tell from this demo alone. HW4 runs the same pipeline on your own data, and that is where you get to make claims about real comments. (Rerun it, or run it on a different machine, and the groupings shift — LDA is stochastic and version-sensitive, which is why randomstate only pins it here.) This isn&#x27;t a bug. Knowing when a method has little to say is as important as knowing how to run it. In HW4 you&#x27;ll use the same data you used in HW3, whatever shape it has. If its topics come out muddy, saying so, with the words that show it, is a real finding. Part 4 shows what a larger, real conversation does.</p>
 <h2 id="part-4-from-topics-to-a-table-real-comments">Part 4 — From Topics to a Table: Real Comments</h2>
 <p data-pagefind-weight="0.5">Now the real thing: 845 comments people posted under a KXAN video of a Texas House exchange over the Ten Commandments bill (you read the extremes of this set in Read First, Then Reveal). We keep only the top-level comments, not the replies. All 845 are about one bill, so we aren&#x27;t looking for separate subjects, the way Part 1 found sports, music, and food. We&#x27;re looking for the threads inside one conversation: the smaller arguments people carry on within it. This time the topics go into a pandas table, beside each comment&#x27;s sentiment score, so we can ask: what are people talking about, how does each part of the conversation feel, and does the label we give a topic actually fit the comments filed under it? You&#x27;ll use this. Part 4 uses HW4&#x27;s names, df and textcolumn, and the same steps as HW4 Part B: a topic column, comments per topic, average sentiment per topic, then reading one topic&#x27;s comments. In HW4 you run them on your own file.</p>
@@ -219,17 +224,21 @@ def remove_shared(comment_words):
 
 df[&quot;tokens_trimmed&quot;] = df[&quot;tokens&quot;].apply(remove_shared)
 print(&quot;Words before:&quot;, df[&quot;tokens&quot;].apply(len).sum(), &quot;  after:&quot;, df[&quot;tokens_trimmed&quot;].apply(len).sum())</pre>
-<p data-pagefind-weight="0.5">Now Steps 1 and 2 again on the trimmed words. The new model gets its own name, trimmedlda, so kxanlda stays as it was for Step 3.</p>
-<pre data-pagefind-weight="0.5"># type along — Steps 1 and 2 again, on df[&quot;tokens_trimmed&quot;], with new names:
-#   1. trimmed_dictionary = corpora.Dictionary(df[&quot;tokens_trimmed&quot;])
-#   2. trimmed_corpus = []
-#      for comment_words in df[&quot;tokens_trimmed&quot;]:   append trimmed_dictionary.doc2bow(comment_words) to trimmed_corpus
-#   3. trimmed_lda = LdaModel(corpus=trimmed_corpus, id2word=trimmed_dictionary, num_topics=4, random_state=42, passes=10)
-#   4. show_top_words(trimmed_lda, 4)
+<p data-pagefind-weight="0.5">Now the Step 1 and Step 2 moves again, on the trimmed words. The new model gets its own name, trimmedlda, so kxanlda stays as it was for Step 3.</p>
+<pre data-pagefind-weight="0.5"># type along, step 1 of 4 — build the dictionary from the trimmed words:
+#   trimmed_dictionary = corpora.Dictionary(df[&quot;tokens_trimmed&quot;])</pre>
+<pre data-pagefind-weight="0.5"># type along, step 2 of 4 — turn each comment&#x27;s trimmed words into a bag of words:
+#   trimmed_corpus = []
+#   for comment_words in df[&quot;tokens_trimmed&quot;]:   append trimmed_dictionary.doc2bow(comment_words) to trimmed_corpus</pre>
+<pre data-pagefind-weight="0.5"># type along, step 3 of 4 — train the model:
+#   trimmed_lda = LdaModel(corpus=trimmed_corpus, id2word=trimmed_dictionary, num_topics=4, random_state=42, passes=10)</pre>
+<pre data-pagefind-weight="0.5"># type along, step 4 of 4 — read the topics:
+#   show_top_words(trimmed_lda, 4)
 # predict first: with god and commandments gone, which list do you expect to get sharper?
 # my guess:</pre>
 <p data-pagefind-weight="0.5">Compare the two runs. On our run, one list became mostly the Sabbath argument (day, sabbath, sunday, saturday), and with god and commandments off every list, the others had room for words like church, religion, state, and texas. Your run may number or rank them differently.</p>
-<pre data-pagefind-weight="0.5"># your turn — add &quot;sabbath&quot; to SHARED_WORDS, then rerun the last two code cells.
+<pre data-pagefind-weight="0.5"># your turn — add &quot;sabbath&quot; to SHARED_WORDS, then rerun the EDIT THIS ONE cell and the four
+# type-along cells under it.
 # Does the Sabbath thread disappear, or do its neighbors (day, sunday, saturday) still travel together?
 # my answer:</pre>
 <p data-pagefind-weight="0.5">A thread is more than one word. Setting a word aside takes it off the lists, but the words that traveled with it can still hold the thread together. Set aside words because they name the shared subject, not to make a topic you don&#x27;t like go away, and report what you removed and why. Removing words changes what the model can see; it doesn&#x27;t reveal the &quot;true&quot; threads. (HW4&#x27;s Weekly Experiments suggest adding custom stopwords: this is that move.) Steps 3 to 6 go back to kxanlda, the model from Step 2.</p>
