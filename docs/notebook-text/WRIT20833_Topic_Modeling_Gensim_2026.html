@@ -175,6 +175,8 @@ text_column = &quot;comment_clean&quot;
 
 df[&quot;sentiment&quot;] = df[text_column].apply(get_sentiment)
 print(len(df), &quot;top-level comments, sentiment-scored.&quot;)</pre>
+<pre data-pagefind-weight="0.5"># look at the table: each comment and its sentiment score
+df[[text_column, &quot;sentiment&quot;]].head(3)</pre>
 <h4 id="step-1-words-dictionary-corpus">Step 1: words, dictionary, corpus</h4>
 <p data-pagefind-weight="0.5">The same three moves as Part 1, with one change: the word lists go into a column of the table, df[&quot;tokens&quot;], made with .apply() (from HW3). The new model gets new names (kxandictionary, kxancorpus, kxanlda), so nothing from Parts 1–3 is overwritten. The last lines look for empty bags: comments with no words left after the stopwords go. zip() walks two lists side by side, so each comment is paired with its own bag.</p>
 <pre data-pagefind-weight="0.5">df[&quot;tokens&quot;] = df[text_column].apply(preprocess_for_topics)
@@ -191,6 +193,8 @@ for comment, bag_of_words in zip(df[text_column], kxan_corpus):
     if not bag_of_words:
         print(&quot;  &quot;, repr(comment))</pre>
 <p data-pagefind-weight="0.5">Two things to read in that output. The dictionary size is the number of different words across all 845 comments, each counted once, not the total number of words. A word used in a hundred comments is still one entry. It is the vocabulary the model can draw on when it builds its topics. The empty bag. One comment is only an emoji. splitintowords splits on anything that isn&#x27;t a letter, a number, or an underscore, so an emoji leaves nothing behind, and an empty comment would print as &#x27;&#x27;. (repr() prints each comment inside quote marks, so you can see exactly what it holds.) A comment can say something real (surprise, a laugh, a shrug) and still leave the model nothing to work with.</p>
+<pre data-pagefind-weight="0.5"># look at the table: each comment beside the word list the model gets
+df[[text_column, &quot;tokens&quot;]].head(3)</pre>
 <h4 id="step-2-train-and-read-the-topics">Step 2: train and read the topics</h4>
 <p data-pagefind-weight="0.5">Four topics, the same settings as before. Training on 845 comments takes a little longer than on 15.</p>
 <pre data-pagefind-weight="0.5">kxan_lda = LdaModel(corpus=kxan_corpus, id2word=kxan_dictionary, num_topics=4, random_state=42, passes=10)
@@ -224,6 +228,9 @@ def remove_shared(comment_words):
 
 df[&quot;tokens_trimmed&quot;] = df[&quot;tokens&quot;].apply(remove_shared)
 print(&quot;Words before:&quot;, df[&quot;tokens&quot;].apply(len).sum(), &quot;  after:&quot;, df[&quot;tokens_trimmed&quot;].apply(len).sum())</pre>
+<pre data-pagefind-weight="0.5"># look at the table: the word lists before and after the trim, only for comments the trim changed
+changed = df[&quot;tokens&quot;].apply(len) != df[&quot;tokens_trimmed&quot;].apply(len)
+df[changed][[&quot;tokens&quot;, &quot;tokens_trimmed&quot;]].head(3)</pre>
 <p data-pagefind-weight="0.5">Now the Step 1 and Step 2 moves again, on the trimmed words. The new model gets its own name, trimmedlda, so kxanlda stays as it was for Step 3.</p>
 <pre data-pagefind-weight="0.5"># type along, step 1 of 4 — build the dictionary from the trimmed words:
 #   trimmed_dictionary = corpora.Dictionary(df[&quot;tokens_trimmed&quot;])</pre>
