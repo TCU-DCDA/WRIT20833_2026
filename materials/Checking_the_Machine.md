@@ -1,11 +1,12 @@
-# Checking the Machine — a one-page validation routine
+# Checking the Machine
+## A one-page validation routine
 
-VADER, LDA, and the stylometry measures all hand you a confident-looking number whether or not
+VADER and LDA both hand you a confident-looking number whether or not
 it means anything. This page is the routine for finding out. It is the same routine every time:
 in **HW3** (sentiment), **HW4** (topics), and your **capstone**. It turns "check your result by
 hand" into steps you can repeat, and it ends in a decision about your claim.
 
-It takes about 20 minutes. It is not an extra assignment. Use it wherever a homework or the
+It is not an extra assignment. Use it wherever a homework or the
 capstone already asks you to check, read the extremes, or name a limit, and paste your table there.
 
 ---
@@ -22,11 +23,11 @@ that's your first finding.
 
 ## 2. Pick a sample: not just the exciting cases
 
-| Pick | How many | Why |
-|---|---|---|
-| The **extremes** (highest and lowest score, or the strongest documents in a topic) | 3 + 3 | Where the tool is most confident |
-| **Ordinary** cases, chosen at random | 3 | Where most of your data actually lives |
-| **Odd** cases: a score of exactly 0, a very short text, a `-1` topic, anything surprising | 2 | Where the tool is most likely to be wrong |
+About 11 cases, from three places:
+
+- **The extremes: 3 + 3.** The highest and lowest scores, or the strongest documents in a topic. This is where the tool is most confident.
+- **Ordinary cases: 3, chosen at random.** This is where most of your data actually lives.
+- **Odd cases: 2.** A score of exactly 0, a very short text, a `-1` topic, anything surprising. This is where the tool is most likely to be wrong.
 
 ```python
 # plumbing: one way to pull the sample (sentiment version; swap in your own column names)
@@ -39,11 +40,14 @@ for row_number, row in sample.iterrows():
 ## 3. Judge first, then look
 
 Read each text and write **your** label *before* you look at the tool's. (Printing only the text,
-as above, keeps you honest.) Then fill in the table:
+as above, keeps you honest.) Then fill in a table like this one. Copy it into a text cell and add a
+line for each case:
 
+```
 | Row | Your judgment | The tool's | Agree? | If not, why? |
-|---|---|---|---|---|
-| | | | | |
+|-----|---------------|------------|--------|--------------|
+|     |               |            |        |              |
+```
 
 The last column is the valuable one. Common answers: sarcasm, negation ("not bad"), a word the
 lexicon doesn't know, two opinions in one text, a fragment cut off from its context, a topic that

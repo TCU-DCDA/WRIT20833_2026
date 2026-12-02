@@ -23,11 +23,12 @@ GUIDES = [
     ("youtube-api-key", "materials/guides/youtube_api_key.md", "Course guide · Day 10", "Resources"),
     ("reflections", "materials/guides/reflections.md", "Self-reflections", "Assignments"),
     ("capstone", "CAPSTONE_2026.md", "Final evaluative exercise", "Assignments"),
+    ("checking-the-machine", "materials/Checking_the_Machine.md", "Worksheet · Day 19", "Assignments"),
 ]
 
-# Pages whose source is also read on GitHub (CAPSTONE_2026.md), where a ``{#id}`` would show as text:
+# Pages whose source is also read on GitHub (CAPSTONE_2026.md; Checking the Machine via HW3/HW4), where a ``{#id}`` would show as text:
 # every heading without one gets GitHub's own anchor instead, so #submit-checklist works on both.
-AUTO_ANCHORS = {"capstone"}
+AUTO_ANCHORS = {"capstone", "checking-the-machine"}
 
 _ANCHOR = re.compile(r"^(#{2,3} .*?)\s*\{#([\w-]+)\}\s*$")
 

@@ -173,7 +173,7 @@ def render():
             card("Capstone", "Data-Driven Opinion", "Notebook analysis + short essay for a reader you name, presented Wed 12/16 or Fri 12/18.",
                  "proposal due Fri 12/4", "guides/capstone.html"),
             card("Worksheet", "Checking the Machine", "A one-page routine for testing a result by hand: HW3, HW4, and the capstone.",
-                 "Day 19 · Week 7", GH_BLOB + "materials/Checking_the_Machine.md"),
+                 "Day 19 · Week 7", "guides/checking-the-machine.html"),
             card("Exercise", "Reading for the Seams", "Stylometry close-reading: hearing a human (or AI) voice.",
                  "optional reading", GH_BLOB + "materials/stylometry/Reading_for_the_Seams.md"),
             card("Notebook", "Stylometry preview", "Measuring a writer's style: the Day 18 preview. Not a capstone option this term.",

@@ -29,6 +29,8 @@ def _abs(href):
         return href
     if href.endswith(".ipynb"):
         return COLAB + href
+    if href == "materials/Checking_the_Machine.md":  # built into a site page by build_guides.py
+        return "guides/checking-the-machine.html"
     if href.startswith(("notebooks/", "materials/", "planning/", "reference/", "docs/")):
         return GH_BLOB + href
     if href == "CAPSTONE_2026.md":  # built into a site page by build_guides.py
