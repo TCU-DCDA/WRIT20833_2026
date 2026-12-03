@@ -29,7 +29,7 @@ OUT_DIR = "docs/notebook-text"
 NOTEBOOKS = (
     [(t, f"Code-along · {w}", p) for _, _, items in CODEALONGS_BY_WEEK for (t, _, w, p) in items]
     + [(t, f"Homework · {w}", p) for (t, _, w, p) in HOMEWORK]
-    + [("Stylometry (computational)", "Notebook · Day 18",
+    + [("Stylometry preview", "Notebook · Day 18",
         "materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb")]
 )
 
