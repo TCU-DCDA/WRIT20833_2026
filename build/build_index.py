@@ -174,7 +174,7 @@ def render():
                  "proposal due Fri 12/4", "guides/capstone.html"),
             card("Worksheet", "Checking the Machine", "A one-page routine for testing a result by hand: HW3, HW4, and the capstone.",
                  "Day 19 · Week 7", "guides/checking-the-machine.html"),
-            card("Exercise", "Reading for the Seams", "Stylometry close-reading: hearing a human (or AI) voice.",
+            card("Exercise", "Reading for the Seams", "Optional companion to the stylometry preview: reading an edited AI email by hand.",
                  "optional reading", GH_BLOB + "materials/stylometry/Reading_for_the_Seams.md"),
             card("Notebook", "Stylometry preview", "Measuring a writer's style: the Day 18 preview. Not a capstone option this term.",
                  "Day 18 · Week 6", COLAB + "materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb",

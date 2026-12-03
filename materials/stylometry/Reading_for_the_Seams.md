@@ -1,89 +1,70 @@
-# Reading for the Seams — Stylometry of Human, AI, and Hybrid Writing
+# Reading for the Seams: Hearing Human, AI, and Edited-AI Writing
 
-> Built from the `ai_voice_claude_analysis.pdf` artifact. Extends the Day 9 *AI Agency* lab from
-> analyzing AI *code* to analyzing AI *prose*.
->
-> **Fall 2026:** stylometry is a preview on Fri 12/4 (Day 18), not a capstone option this term. The
-> capstone-track notes below describe a future offering; this handout is optional reading.
-
-**Course:** WRIT 20833 · **Theme tie-in:** Mini-Lecture 4 (AI Agency) · **Method tie-in:** close
-vs. distant reading (Day 14, the VADER unit)
+> **Optional.** A companion to the [stylometry preview notebook](https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb)
+> from Fri 12/4 (Day 18). Nothing here is submitted, and stylometry isn't a capstone option this term.
 
 ---
 
-## Big idea
+## The idea
 
-AI-assisted writing has recognizable habits — not obvious errors, but **smoothness**: a
-predictable *macrostructure* (praise → softened critique → a tidy menu of options →
-permission-giving close) and *micro-tells* (burden-reducing language, balanced low-friction
-syntax). Human writing shows up as **friction**: compression, idiom, domain-specific
-vocabulary, locally-grounded detail.
+AI-assisted writing rarely gives itself away with mistakes. It gives itself away with **smoothness**: a
+predictable overall shape (praise, then a softened critique, then a tidy menu of options, then a
+permission-giving close) and small habits inside the sentences (language that makes things feel easy,
+balanced low-friction phrasing). Human writing tends to show up as **friction**: compression, idiom,
+specialist vocabulary, details that only someone in that place would know.
 
-This exercise teaches students to read for those seams two ways — by hand (**close reading**)
-and by measurement (**distant reading**) — and to hold conclusions loosely. **AI-detection is
-unreliable and biased** (notably against non-native English writers); the goal is *insight
-about voice, averaging, and standardization*, not catching cheaters. It is also the working
-answer to ML4's warning that **eloquence is not evidence**: once fluency is free, the reader's
-only defense is learning to read past it — which is precisely this skill.
+Reading for the seams means reading a text for where the smoothness stops and the friction starts. You
+can do it two ways: by hand (**close reading**), and by measurement (**distant reading**, which is what
+the notebook does). It's ML4's *eloquence is not evidence* again, moved from AI code to AI prose: once
+fluent writing is free, the reader's defense is learning to read past it.
 
-The companion file **`ai_voice_claude_analysis.pdf`** is the worked exemplar: an AI model
-close-reading a human-edited AI email, separating "likely AI scaffolding" from "likely human
-texture," building an attribution map, and ending with a "practical heuristic" that explicitly
-says *avoid overclaiming*.
+**Hold every conclusion loosely.** AI detectors are unreliable and are known to flag non-native English
+writers unfairly. The point is to hear voice and averaging, not to catch anyone.
 
 ---
 
-## Two-part, split placement
+## Try it by hand (about 15 minutes, no code)
 
-### Part B — Close reading (Track B's first step, on your own, before the notebook). No code.
-Students read a short hybrid passage and, using the PDF as a model, build their own
-**attribution map**:
+If you haven't run the notebook yet, run it first: its text A is the passage below, and reading this
+section first gives away the reveal.
 
-| Passage segment | Likely source (AI / human / mixed) | Reason |
-|---|---|---|
+The passage is an email that started as an AI draft and was then edited by a person:
 
-They identify **scaffolding** vs. **texture**, then write a short paragraph applying the PDF's
-practical heuristic. This produces a **prediction**: *which parts are AI, and what gave it away?*
-(Requires no programming. It takes ML4's *eloquence is not evidence* from code to prose.)
+> Your line about AI writing being standardized and averaged is one of the stronger moments in the
+> piece, but my editor flagged that readers may want a concrete picture of what that actually looks like
+> on the page. Could you share a quick example or two? Anything that comes to mind: a turn of phrase AI
+> keeps reaching for, a structural tic, a passage you have encountered in student work that gave it
+> away.
 
-### Part A + C — Distant reading + synthesis (demo on Day 18; Track B capstone work, Weeks 7–8). The notebook.
-See `WRIT20833_Stylometry_Reading_Seams_2026.ipynb`. Using the term-frequency tools students
-already know, they **measure** style signatures across human / AI / hybrid texts:
-- **Function-word share** — the elegant inversion of the term-frequency unit: there, stopwords were *noise to
-  remove*; here, function words are the *signal*.
-- **Type–token ratio** (lexical diversity)
-- **Average sentence length** (and how varied it is)
-- **Hedging / softening phrase counts** ("perhaps", "a quick example or two", "whatever feels")
-
-Then **Part C — synthesis**: do the numbers confirm or upend your Part B close read? This is the
-course's "being wrong as learning" engine and its close → distant → close validation loop.
+1. **Make an attribution map.** Go phrase by phrase and mark each one: likely AI, likely human, or
+   mixed. Give a one-line reason for each. A few rows in a notebook or on paper is plenty.
+   - Segment: "one of the stronger moments in the piece" · Likely: ? · Reason: ?
+2. **Sort scaffolding from texture.** Which parts hold the email up (the order of moves, the politeness)?
+   Which parts sound like one particular person?
+3. **Compare.** Read [`ai_voice_claude_analysis.pdf`](https://github.com/TCU-DCDA/WRIT20833_2026/blob/main/materials/stylometry/ai_voice_claude_analysis.pdf),
+   an AI model doing this same close reading of this same email. Where does your map agree with it? Note
+   that the PDF ends by warning against overclaiming. Did it follow its own advice?
 
 ---
 
-## Capstone track
-Students may choose the **stylometry capstone** instead of the cultural-dataset track:
-assemble their own small human / AI / hybrid corpus, run Part A on it, and write the
-data-driven-opinion essay around what the signatures + close reading reveal about voice.
+## How the hand reading and the notebook fit together
 
-## Learning objectives
-- Define stylometry; distinguish close vs. distant reading of style.
-- Reuse term-frequency / function-word methods to quantify a stylistic signature.
-- Read critically for AI scaffolding vs. human texture; build an attribution map.
-- Practice epistemic humility — articulate why AI-detection claims must stay hypotheses, never verdicts.
-- Connect computational measures to the course's critical themes (agency, classification, voice).
+The notebook measures four things: function-word share (the *Term Frequency* stopwords, now counted
+instead of thrown away), type-token ratio, average sentence length, and hedging phrases. Your hand reading
+is the "close" end of the same loop you used in the Integration lab: read closely, measure at a distance,
+then go back to the text and ask whether the number earned its claim.
 
-## Materials needed
-- `ai_voice_claude_analysis.pdf` (exemplar — included).
-- A short hybrid passage for Part B (the PDF's email works; or supply your own).
-- For Part A: instructor-provided human/AI/hybrid samples, **or** student-generated ones
-  (write one, prompt an LLM for one, edit an AI draft for the third).
+Two questions worth carrying out of both:
 
-## Assessment
-Notebook (Part A code + brief interpretation) + written attribution map and reflection
-(Parts B/C) — fits the capstone "notebook + essay" format.
+- **Where did the numbers and your ear disagree?** That disagreement is the interesting part, not a
+  mistake to hide.
+- **Who chose the features?** The notebook's hedge list was partly copied out of the texts it measures.
+  Any list like that writes someone's beliefs about "what AI sounds like" into the tool.
 
-## Settled in the capstone sheet
-- **Corpus:** either the instructor-provided samples or your own (write one, prompt an LLM for one,
-  edit an AI draft for the third). See [Track B](../../CAPSTONE_2026.md).
-- **Essay:** same notebook + essay format and length as Track A.
-- **Ethics:** AI-detection bias is foregrounded throughout; the point is voice, not catching anyone.
+---
+
+## If you want to go further
+
+- Run the notebook's Playground on your own writing: a paragraph you wrote, and a chatbot's rewrite of it.
+- Try a piece of formal human writing (a policy statement, a textbook paragraph). If it reads as
+  "AI-like," what were the features really detecting?
