@@ -414,7 +414,7 @@ and reading.*
 |---|---|---|---|
 | **Mon 11/30** (16) | NLP & Topic Modeling | Topic modeling intro (Gensim LDA) | **HW3 due** |
 | **Wed 12/2** (17) | — | Topic modeling deep · `num_topics` · limits | **HW4 assigned** · **Capstone assigned** |
-| **Fri 12/4** (18) | — | Integration lab (close → distant → close) | **Capstone proposal due** |
+| **Fri 12/4** (18) | — | Integration lab (close → distant → close) · creative detour: Data Portrait, Rules and Chance | **Capstone proposal due** |
 
 ### Week 7 (Dec 7–11) — Going public & capstone development
 | Date | Lecture | Coding | Due |
