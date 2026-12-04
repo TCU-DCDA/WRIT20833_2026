@@ -1,7 +1,7 @@
 """Build search-only text pages for the student notebooks -> docs/notebook-text/<notebook>.html.
 
 Pagefind indexes HTML, and the notebooks are .ipynb files that open in Colab, so each student notebook
-(every code-along and homework on the home page, plus the stylometry notebook) gets a plain page holding
+(every code-along and homework on the home page) gets a plain page holding
 its markdown and code. Only the search page links to these pages: a notebook result opens its text page at
 the matching section (headings get ids), with the ``colab`` meta stamped here as a second "Open in Colab"
 link, since Colab can't jump to a heading. The ``kind`` meta ("Code-along · Day 7") labels the result.
@@ -29,8 +29,6 @@ OUT_DIR = "docs/notebook-text"
 NOTEBOOKS = (
     [(t, f"Code-along · {w}", p) for _, _, items in CODEALONGS_BY_WEEK for (t, _, w, p) in items]
     + [(t, f"Homework · {w}", p) for (t, _, w, p) in HOMEWORK]
-    + [("Stylometry preview", "Notebook · Day 18",
-        "materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb")]
 )
 
 _HEADING = re.compile(r"^(#{1,4})\s+(.*)$")

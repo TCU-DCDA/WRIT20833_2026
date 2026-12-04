@@ -176,11 +176,6 @@ def render():
                  "proposal due Fri 12/4", "guides/capstone.html"),
             card("Worksheet", "Checking the Machine", "A one-page routine for testing a result by hand: HW3, HW4, and the capstone.",
                  "Day 19 · Week 7", "guides/checking-the-machine.html"),
-            card("Exercise", "Reading for the Seams", "Optional companion to the stylometry preview: reading an edited AI email by hand.",
-                 "optional reading", GH_BLOB + "materials/stylometry/Reading_for_the_Seams.md"),
-            card("Notebook", "Stylometry preview", "Measuring a writer's style: the Day 18 preview. Not a capstone option this term.",
-                 "Day 18 · Week 6", COLAB + "materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb",
-                 opens=gate_attrs("materials/stylometry/WRIT20833_Stylometry_Reading_Seams_2026.ipynb")),
         ])
     assignments = section(
         "assignments", "03", "Assignments",
@@ -193,9 +188,8 @@ def render():
         '<div class="wkgroup" id="reflections"><h3>Self-reflections</h3>'
         + grid([card("Reflections", "Self-Reflections", "Three short reflections that build your case for your final grade.",
                      "R1 due Fri 10/23", "guides/reflections.html")]) + '</div>'
-        '<div class="wkgroup" id="capstone"><h3>Capstone &amp; stylometry</h3>'
-        '<p class="lede">The final evaluative exercise integrates all three methods on data you choose. '
-        'Stylometry gets a preview on Day 18.</p>'
+        '<div class="wkgroup" id="capstone"><h3>Capstone</h3>'
+        '<p class="lede">The final evaluative exercise integrates all three methods on data you choose.</p>'
         + capstone + '</div>')
 
     lectures = section(
