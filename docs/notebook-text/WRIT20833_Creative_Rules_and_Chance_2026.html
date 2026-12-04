@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules and Chance (Creative) — notebook text — WRIT 20833</title>
+<link rel="stylesheet" href="../styles.css"><style>
+.reading [id]{scroll-margin-top:84px;}
+.reading pre{overflow-x:auto;}
+.reading h2:target,.reading h3:target,.reading h4:target{background:var(--clay-bg);color:var(--clay-ink);
+  padding:2px 6px;margin-left:-6px;border-radius:3px;}
+.nb-note{font-size:14px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;
+  margin:6px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+</style><meta name="robots" content="noindex"></head>
+<body><header class="site-header" data-pagefind-ignore="all"><div class="bar"><a href="../index.html" class="brand"><span class="k">WRIT 20833 · Fall 2026</span><span class="name">When Coding Meets Culture</span></a><button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="../schedule.html" class="nav-pill">Schedule</a><a href="../index.html#lectures" class="nav-pill">Lectures</a><a href="../index.html#codealongs" class="nav-pill">Code-alongs</a><a href="../index.html#assignments" class="nav-pill">Assignments</a><a href="../index.html#resources" class="nav-pill">Resources</a></nav><div class="site-search"><form class="site-search-form" role="search" action="../search.html" method="get"><label class="visually-hidden" for="site-search-q">Search the course site</label><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" name="q" id="site-search-q" placeholder="Search" autocomplete="off"></form><a class="site-search-link" href="../search.html" aria-label="Search the course site"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div></div></header><div class="wrap"><div class="reading"><span hidden data-pagefind-meta="kind:Code-along · Day 18"></span><span hidden data-pagefind-meta="colab:https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/codeAlongs/WRIT20833_Creative_Rules_and_Chance_2026.ipynb"></span><span hidden data-pagefind-meta="opens:2026-12-04"></span><p class="nb-note" data-pagefind-ignore="all">Code-along · Day 18 · the notebook's text, to read and review. To run the code, <a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/codeAlongs/WRIT20833_Creative_Rules_and_Chance_2026.ipynb">open it in Colab ↗</a></p><h1>Rules and Chance (Creative)</h1>
+<h2 id="creative-exercise-rules-and-chance-a-generative-sketch">Creative Exercise — Rules and Chance: A Generative Sketch</h2>
+<p data-pagefind-weight="0.5">WRIT 20833 — Intro to Coding in the Humanities Student Name: Replace with your name ---</p>
+<h3 id="a-surprise-on-purpose">A surprise, on purpose</h3>
+<p data-pagefind-weight="0.5">This notebook is not on the schedule, and it is not more text analysis. We have covered every skill this course set out to cover, and there is time left. So here is a detour: the same Python you already know, used to make something where before you used it to measure something. It is a first taste of creative coding, where the output is a picture and the question is what you want it to look like.</p>
+<h3 id="how-to-work-through-it">How to work through it</h3>
+<p data-pagefind-weight="0.5">This notebook is built to be done on your own. Everything you need is on this page. - Go top to bottom and run every cell in order. Later cells depend on earlier ones. - Each exercise is followed by a You should see note, so you can check your own result, and a Stuck? list of the usual problems and their fixes. - There is no wrong picture. If your code runs and you can say why your drawing looks the way it does, you did it right. If something breaks, read the last line of the error first: - NameError: name &#x27;...&#x27; is not defined — a cell above has not been run. (Colab forgets everything when your session ends.) Run the cells above again, in order, starting from the top. - IndentationError — a line is not lined up. Lines inside a for, if or def sit four spaces further in than the line that opens them. - SyntaxError — usually a missing colon at the end of an if, elif, else, for or def line, or a missing quote or parenthesis. - Colab trouble (opening, saving, uploading)? See Working in Colab.</p>
+<h3 id="what-you-re-doing">What you&#x27;re doing</h3>
+<p data-pagefind-weight="0.5">All term your code has started from data: a text, a file of comments. Today there is no data at all. You write a short rule, hand part of the decision to chance, and let the computer draw the result. This is called generative art. The artist does not draw the picture. The artist writes the instructions, runs them, looks, and changes the instructions. You will make two drawings this way: a line that wanders, and a grid of tiles. The main new tool is Python&#x27;s built-in random. The rest you have used before: lists and loops (Week 2), conditionals (Week 1), and functions (Week 3). Two things may also be new: drawing a line from a list of x coordinates and a list of y coordinates, and putting one loop inside another. Each is explained where you first use it.</p>
+<h3 id="quick-refresher-the-moves-you-already-know">Quick refresher (the moves you already know)</h3>
+<p data-pagefind-weight="0.5">Four moves, all ones you have made before. Read the cell, predict what it prints, then run it. If all four make sense, you are ready. If one doesn&#x27;t, change something in it and run it again until it does.</p>
+<pre data-pagefind-weight="0.5"># REFRESHER — read, predict, run.
+
+# 1. if / elif / else: only ONE branch runs, the first one whose test is True.
+signal = &quot;yellow&quot;
+if signal == &quot;green&quot;:
+    print(&quot;go&quot;)
+elif signal == &quot;yellow&quot;:
+    print(&quot;slow down&quot;)
+else:
+    print(&quot;stop&quot;)
+
+# 2. A for loop with range(), filling a list with .append(). range(4) counts 0, 1, 2, 3.
+squares = []
+for number in range(4):
+    squares.append(number * number)
+print(squares)
+
+# 3. Changing a variable by using its old value. Read &quot;=&quot; as &quot;becomes.&quot;
+steps = 10
+steps = steps + 1
+print(steps)
+
+# 4. A function with arguments. The last one has a default, used when you leave it out.
+def greet(name, punctuation=&quot;!&quot;):
+    print(&quot;Hello, &quot; + name + punctuation)
+
+greet(&quot;Ada&quot;)
+greet(&quot;Ada&quot;, &quot;?&quot;)</pre>
+<p data-pagefind-weight="0.5">You should see: slow down, then [0, 1, 4, 9], then 11, then Hello, Ada! and Hello, Ada?.</p>
+<h3 id="setup-one-cell-no-upload">Setup (one cell, no upload)</h3>
+<pre data-pagefind-weight="0.5"># PLUMBING: SETUP — run this cell first.
+import random
+from collections import Counter
+import matplotlib.pyplot as plt
+print(&quot;Ready. No data needed today.&quot;)</pre>
+<h3 id="part-a-meet-chance-3-exercises">Part A — Meet chance (3 exercises)</h3>
+<p data-pagefind-weight="0.5">A1 — Ask for a random number. (Predict, then run. Then run it again.) random.random() gives back a decimal number somewhere between 0 and 1.</p>
+<pre data-pagefind-weight="0.5"># A1 — predict first: if you run this cell twice, will you see the same three numbers?
+# My prediction:
+
+print(random.random())
+print(random.random())
+print(random.random())</pre>
+<p data-pagefind-weight="0.5">You should see: three decimal numbers between 0 and 1, and three different ones every time you run the cell. Your numbers will almost certainly differ from your neighbor&#x27;s.</p>
+<p data-pagefind-weight="0.5">A2 — Let chance pick from a list. (Flip a coin 20 times.) random.choice(alist) picks one item from a list, like drawing a name from a hat. Counter(flips), which you used in Dictionaries &amp; Functions and Term Frequency, counts how many times each word appears.</p>
+<pre data-pagefind-weight="0.5"># A2
+flips = []
+# TODO: write a for loop that runs 20 times. Each time, append
+#       random.choice([&quot;heads&quot;, &quot;tails&quot;]) to flips.
+#       (Your loop goes HERE, above the print lines.)
+
+print(flips)
+print(Counter(flips))
+
+# #comments:
+# Did you get exactly 10 and 10? Run it a few more times. What is the most lopsided result you see?</pre>
+<p data-pagefind-weight="0.5">You should see: a list of 20 words, each &#x27;heads&#x27; or &#x27;tails&#x27;, then a Counter whose two numbers add up to 20. The split changes each time you run it. Stuck? - [] and Counter(). The list is empty because the loop isn&#x27;t written yet. You need two lines: a for ... in range(20): line, and under it, indented, the flips.append(...) line. - A list with only one word. You wrote the append line without a for line above it. - IndentationError: expected an indented block. The append line has to sit four spaces in from the for line. - Need a pattern to copy? Look at move 2 in the refresher cell. Same shape.</p>
+<p data-pagefind-weight="0.5">A3 — Pin chance down with a seed. (Read and run, twice.) In HW4 you wrote randomstate=42 so your topics would come out the same every time. That number is called a seed. A computer&#x27;s &quot;random&quot; numbers come from a recipe, and the seed is where the recipe starts. Same seed and same code, same numbers, every time.</p>
+<pre data-pagefind-weight="0.5"># A3 — run this cell twice. Do the numbers change?
+random.seed(42)
+print(random.random())
+print(random.random())
+print(random.choice([&quot;heads&quot;, &quot;tails&quot;]))
+
+# #comments:
+# Change 42 to another number and run twice more. What changed, and what stayed the same?</pre>
+<p data-pagefind-weight="0.5">You should see: with the seed at 42, a number starting 0.639, a number starting 0.025, and tails. The same three lines every single run, and the same three your classmates get.</p>
+<p data-pagefind-weight="0.5">A3 reflection (double-click to edit; write your answer below the line) If the same seed always gives the same &quot;random&quot; numbers, in what sense are they random? An analyst wants a seed so a result can be checked (HW4). Why might an artist want one? --- Your answer:</p>
+<h3 id="part-b-a-line-that-wanders-2-exercises">Part B — A line that wanders (2 exercises)</h3>
+<p data-pagefind-weight="0.5">Picture a pen at the middle of a page. At every step it moves one unit up, down, left, or right, and chance picks which. That is the whole rule. It is called a random walk.</p>
+<p data-pagefind-weight="0.5">B1 — Write the rule. The pen&#x27;s place is two numbers: x counts steps to the right (left is negative), and y counts steps up (down is negative). The loop keeps two lists, xs and ys: every place the pen has been. After the loop, plt.plot(xs, ys) takes the first list as x coordinates and the second as the matching y coordinates, and connects the points in order, one long line. The lines after that are drawing setup you will see in every cell here: plt.figure starts a blank square page, plt.axis(&quot;equal&quot;) keeps one step up as long as one step across, plt.axis(&quot;off&quot;) hides the axes so it reads as a drawing, and plt.show() shows it.</p>
+<pre data-pagefind-weight="0.5"># B1
+random.seed(7)        # your seed: change it later
+STEPS = 2000
+
+x = 0                 # the pen starts at the center
+y = 0
+xs = [x]              # everywhere the pen has been, left-right
+ys = [y]              # everywhere the pen has been, up-down
+
+for step in range(STEPS):
+    direction = random.choice([&quot;up&quot;, &quot;down&quot;, &quot;left&quot;, &quot;right&quot;])
+    # TODO: move the pen. Write an if / elif chain with four branches:
+    #       if direction is &quot;up&quot;, add 1 to y        (y = y + 1)
+    #       elif &quot;down&quot;, subtract 1 from y
+    #       elif &quot;left&quot;, subtract 1 from x
+    #       elif &quot;right&quot;, add 1 to x
+    #       (Your four branches go HERE, indented inside the loop, above the two append lines.)
+    xs.append(x)
+    ys.append(y)
+
+plt.figure(figsize=(7, 7))
+plt.plot(xs, ys, color=&quot;black&quot;, linewidth=0.8)
+plt.axis(&quot;equal&quot;)
+plt.axis(&quot;off&quot;)
+plt.show()
+print(&quot;The pen ended at&quot;, (x, y), &quot;after&quot;, STEPS, &quot;steps.&quot;)
+
+# #comments:
+# Before you ran it: after 2000 steps, how far from the center did you expect the pen to end up?</pre>
+<p data-pagefind-weight="0.5">You should see: a tangled black scribble made of small square steps, doubling back over itself. With the seed at 7 and STEPS at 2000, the last line reads The pen ended at (6, 14) after 2000 steps. If yours says exactly that (seed 7, 2000 steps, the rest of the cell unchanged), your four branches are almost certainly right. Stuck? - A blank picture and (0, 0). The pen never moved, so the four branches aren&#x27;t written yet. - A straight line, only up-and-down or only side-to-side. You handled two directions and not the other two. You need all four. - The pen ended somewhere other than (6, 14). Check each branch against the instructions: up adds 1 to y, down subtracts 1 from y, left subtracts 1 from x, right adds 1 to x. Also check for == (two equals signs) in each test, as in if direction == &quot;up&quot;:. - IndentationError. if and each elif line up with the direction = ... line. The line under each one sits four spaces further in. - Need a pattern to copy? Moves 1 and 3 in the refresher cell, put together.</p>
+<p data-pagefind-weight="0.5">B2 — Same rule, different drawings. (Go back up and change B1.) Run B1 with three different seeds. Then pick one seed and try STEPS at 200 and at 20000. You have not changed the rule at all.</p>
+<p data-pagefind-weight="0.5">B2 reflection (double-click to edit; write your answer below the line) Which seed gave the drawing you like best, and why that one? You did not draw it and you could not have predicted it, but you did pick it. Is choosing a kind of making? --- Your answer:</p>
+<h3 id="part-c-a-grid-of-choices-3-exercises">Part C — A grid of choices (3 exercises)</h3>
+<p data-pagefind-weight="0.5">A second classic. This part is inspired by a famous one-line program for the Commodore 64 home computer, known as 10 PRINT. It did one thing forever: pick one of two diagonal characters at random and print it. The screen filled with a maze that nobody designed. The code below is not that program. It borrows the idea, a coin flip in every square, and draws it in Python.</p>
+<p data-pagefind-weight="0.5">C1 — Draw one tile. (Finish the function.) A tile is one square of the grid. It holds one diagonal line, and the line either rises from bottom-left to top-right, or falls from top-left to bottom-right. plt.plot([left, right], [bottom, top]) joins the point (left, bottom) to the point (right, top): the first list holds the x coordinates, the second holds the matching y coordinates. To make a falling line, keep the x list as it is and reverse only the y list. (linewidth is drawtile&#x27;s own setting. It hands that number to matplotlib, which spells its setting linewidth.)</p>
+<pre data-pagefind-weight="0.5"># C1
+def draw_tile(column, row, kind, color=&quot;black&quot;, line_width=2):
+    left = column
+    right = column + 1
+    bottom = row
+    top = row + 1
+    if kind == &quot;rising&quot;:
+        # from bottom-left to top-right
+        plt.plot([left, right], [bottom, top], color=color, linewidth=line_width)
+    else:
+        # TODO: draw the &quot;falling&quot; line, from top-left to bottom-right.
+        #       Copy the plt.plot line above and swap bottom and top.
+        pass
+
+# Test: one of each, side by side. You should see a &quot;V&quot; shape: \/
+plt.figure(figsize=(3, 1.5))
+draw_tile(0, 0, &quot;falling&quot;)
+draw_tile(1, 0, &quot;rising&quot;)
+plt.axis(&quot;equal&quot;)
+plt.axis(&quot;off&quot;)
+plt.show()</pre>
+<p data-pagefind-weight="0.5">You should see: a &quot;V&quot; shape: one line falling from the top left, one rising to the top right, meeting at the bottom. Stuck? - Only one slanted line, on the right. The falling line isn&#x27;t drawn yet. The word pass is a placeholder that does nothing. Replace it with your plt.plot line. - Two lines leaning the same way, like //. You copied the line without swapping. In the second list, [bottom, top] becomes [top, bottom].</p>
+<p data-pagefind-weight="0.5">C2 — Fill the grid. (A loop inside a loop.) This may be new: a for loop with another for loop inside it. To visit every square of a grid you need both. Read it as: for each row, go across every column. Run the warm-up first.</p>
+<pre data-pagefind-weight="0.5"># C2 warm-up — predict first: how many lines will this print?
+# My prediction:
+
+for row in range(2):
+    for column in range(3):
+        print(&quot;row&quot;, row, &quot;column&quot;, column)</pre>
+<p data-pagefind-weight="0.5">You should see: six lines. For row 0 the inside loop runs all the way through (columns 0, 1, 2). Then the outside loop moves to row 1, and the inside loop runs all the way through again. Two rows times three columns is six. In the real grid, 20 rows times 20 columns is 400 tiles. Notice the indentation: the print line is eight spaces in, because it lives inside both loops.</p>
+<pre data-pagefind-weight="0.5"># C2
+random.seed(7)
+ROWS = 20
+COLUMNS = 20
+
+plt.figure(figsize=(7, 7))
+for row in range(ROWS):
+    for column in range(COLUMNS):
+        # TODO: two lines, indented this far:
+        #       kind = random.choice([&quot;rising&quot;, &quot;falling&quot;])
+        #       draw_tile(column, row, kind)
+        pass
+
+plt.axis(&quot;equal&quot;)
+plt.axis(&quot;off&quot;)
+plt.show()
+
+# #comments:
+# Every tile was a coin flip. Do you see paths, rooms, shapes? Did anyone put them there?</pre>
+<p data-pagefind-weight="0.5">You should see: a square maze of short diagonal lines, 20 tiles wide and 20 tall, with crooked paths and little rooms that seem to wander through it. Stuck? - A blank picture. The two lines aren&#x27;t written yet. Replace pass with them. - Only one column of tiles, or far fewer than 400. Indentation. Both of your lines must sit eight spaces in, lined up with each other, inside the for column loop. - NameError: name &#x27;drawtile&#x27; is not defined. Run the C1 cell first. - Every tile leans the same way. Check the spelling inside the list: &quot;rising&quot; and &quot;falling&quot;, with the quotes.</p>
+<p data-pagefind-weight="0.5">C3 — Bend the rule. (Load the coin.) random.choice is a fair coin. To make an unfair one, ask for a random number between 0 and 1 and compare it to a number you choose. random.random() &lt; 0.8 is True about 80% of the time.</p>
+<pre data-pagefind-weight="0.5"># C3 — predict first: what will the grid look like at 0.5? At 0.9? At 1.0?
+# My predictions:
+
+random.seed(7)
+CHANCE_OF_RISING = 0.8      # a number YOU choose, from 0 to 1
+
+plt.figure(figsize=(7, 7))
+for row in range(ROWS):
+    for column in range(COLUMNS):
+        kind = &quot;falling&quot;
+        # TODO: write an if that changes kind to &quot;rising&quot; when
+        #       random.random() is less than CHANCE_OF_RISING.
+        draw_tile(column, row, kind)
+
+plt.axis(&quot;equal&quot;)
+plt.axis(&quot;off&quot;)
+plt.show()</pre>
+<p data-pagefind-weight="0.5">You should see: at 0.8, mostly rising lines that join into long diagonal stripes, broken here and there by a falling tile. The maze is gone and something more like rain or wood grain is left. Stuck? - Every line falls, with no breaks at all. The if isn&#x27;t written yet. Under the kind = &quot;falling&quot; line, add an if that tests random.random() &lt; CHANCEOFRISING, and inside it set kind = &quot;rising&quot;. - It looks like C2 again. CHANCEOFRISING is at 0.5, a fair coin: the same even mix of rising and falling, in a different arrangement. Change it.</p>
+<p data-pagefind-weight="0.5">C3 reflection (double-click to edit; write your answer below the line) At 1.0 there is no chance left and the grid is pure pattern. At 0.5 it is the maze. Where between them did the picture get most interesting to you? What does that say about how much order and how much surprise you like? --- Your answer:</p>
+<h3 id="part-d-make-it-yours-2-exercises">Part D — Make it yours (2 exercises)</h3>
+<p data-pagefind-weight="0.5">D1 — The studio cell. (Change the settings at the top. Run it. Change them again.) This cell uses your drawtile and adds one more decision left to chance: each tile&#x27;s color is picked from a list you write. Everything in capital letters is a choice. Try at least three versions before you settle, and write down the seed of the one you keep. Your seed is part of your piece: with it and your other settings, anyone can make your drawing again. One thing to know: the tile directions and the colors draw on the same stream of chance, so changing COLORS rearranges the tiles too, even with the same seed.</p>
+<pre data-pagefind-weight="0.5"># D1 — EDIT THIS ONE
+TITLE = &quot;Untitled&quot;                        # name your piece
+SEED = 7                                  # change me
+ROWS = 24
+COLUMNS = 24
+CHANCE_OF_RISING = 0.5                    # 0 to 1
+COLORS = [&quot;black&quot;]                        # try [&quot;navy&quot;, &quot;tomato&quot;, &quot;goldenrod&quot;]
+LINE_WIDTH = 2
+BACKGROUND = &quot;white&quot;                      # try &quot;linen&quot; or &quot;black&quot; (then change COLORS)
+
+random.seed(SEED)
+plt.figure(figsize=(8, 8), facecolor=BACKGROUND)
+for row in range(ROWS):
+    for column in range(COLUMNS):
+        kind = &quot;falling&quot;
+        if random.random() &lt; CHANCE_OF_RISING:
+            kind = &quot;rising&quot;
+        color = random.choice(COLORS)
+        draw_tile(column, row, kind, color, LINE_WIDTH)
+
+plt.axis(&quot;equal&quot;)
+plt.axis(&quot;off&quot;)
+plt.savefig(&quot;my_generative_sketch.png&quot;, dpi=200, bbox_inches=&quot;tight&quot;, facecolor=BACKGROUND)
+plt.show()
+print(f&#x27;&quot;{TITLE}&quot;, seed {SEED}, saved as my_generative_sketch.png (Files icon in the left sidebar, then download it).&#x27;)
+
+# #comments:
+# Version 1 settings and what I saw:
+# Version 2 settings and what I saw:
+# Version 3 settings and what I saw:</pre>
+<p data-pagefind-weight="0.5">You should see: your grid, and a message naming your title, your seed, and the saved file mygenerativesketch.png. To keep the image, click the Files icon (a folder) in the left sidebar, find the file, and download it. Each run saves over that same file, so download a version you like before you run the cell again. TITLE appears in the message, not on the image. Stuck? - NameError. A cell above hasn&#x27;t been run in this session, or a name is misspelled. Run every cell above this one, in order, then run this one again. If it persists, check the spelling of the name the error gives. - A blank picture. drawtile in C1 isn&#x27;t finished, or your COLORS match your BACKGROUND. - An error about COLORS. It has to be a list: square brackets, each color in quotes, commas between them, like [&quot;navy&quot;, &quot;tomato&quot;]. One color still needs the brackets: [&quot;black&quot;].</p>
+<p data-pagefind-weight="0.5">D2 — Artist&#x27;s statement (write 6–8 sentences below). First, the idea behind this exercise: &gt; Interpretation is part of most human activity. An analyst reads data through their charge, their &gt; expertise, and their methods. A good reading is one you can defend with evidence, and other &gt; thoughtful people may read the same data differently and defend theirs too. That&#x27;s not so unlike &gt; reading a poem or looking at a painting. Thoughtful people notice different patterns, and those &gt; patterns lead them to different interpretations, each one answerable to what&#x27;s actually there. There is no data in this notebook, but there is still a reading: yours, of a picture nobody planned. Write its statement in four moves: 1. Title it, and record its seed. 2. State the rule in one plain sentence, the way you would explain it to someone who has never coded. 3. Read your own picture. Find a pattern in it: a path, a room, a shape that looks like something. Describe it. Then test your reading against what is actually there. Does anything in your rule account for it (a CHANCEOFRISING of 0.8 really does make stripes), or did chance make it and you supplied the meaning? How could you tell the difference? 4. Who made this? You wrote the rule and chose the seed. Chance made every individual decision. The computer drew every line. How would you divide the credit, and whose name goes on it?</p>
+<p data-pagefind-weight="0.5">Reflection. Double-click this cell and replace this line with your artist&#x27;s statement.</p>
+<h3 id="experiments-optional">Experiments (optional)</h3>
+<p data-pagefind-weight="0.5">If you have time left, try one small experiment of your own. Ideas: - A third kind of tile. Add elif kind == &quot;flat&quot;: to drawtile, above the else:, and draw a line straight across the middle of the square: [row + 0.5, row + 0.5] as the y list. Then add &quot;flat&quot; to a random.choice list, as in C2. - Rules that depend on place. Inside the loop, use row / ROWS as the chance of rising, so it grows from 0 on the bottom row toward 1 on the top. Predict first: what will the bottom, the middle and the top of the grid look like? - Several walkers. Wrap your B1 walk in a for loop over a list of colors, so three or four walks start at the center and wander off in different colors. - A walk that leans. Give the direction list an extra &quot;right&quot; (five items, two of them &quot;right&quot;) and see where the pen goes. It&#x27;s fine if an experiment doesn&#x27;t work at first. Documenting what went wrong and what you learned is worth just as much as working code.</p>
+<pre data-pagefind-weight="0.5"># Experiment (optional)
+# (#comments in your code as you go)</pre>
+<p data-pagefind-weight="0.5">Experiment reflection (optional, if you tried an experiment; double-click to edit and write below the line) What were you trying? What happened? What did you learn? --- Your answer:</p></div></div><footer class="site-footer"><div class="bar"><span>WRIT 20833 · notebook text</span><span class="spacer"></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/TCU-DCDA/WRIT20833_2026">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/">Colab ↗</a></div></footer><script>(function(){var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");if(!t||!n)return;t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");});n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");t.setAttribute("aria-expanded","false");});});})();</script><script>(function(){if(/[?&]all(=|&|$)/.test(location.search))return;var d=new Date(),p=function(n){return(n<10?"0":"")+n},t=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());document.querySelectorAll("a[data-opens],div.card[data-opens]").forEach(function(a){var o=a.getAttribute("data-opens"),l=a.getAttribute("data-opens-label")||o;if(o<=t)return;if(a.tagName==="DIV"){a.querySelectorAll("a.alt").forEach(function(x){x.remove();});a.querySelectorAll("a").forEach(function(x){var y=document.createElement("span");y.innerHTML=x.innerHTML;x.replaceWith(y);});a.classList.remove("linked");a.classList.add("locked");a.title="Opens "+l;var v=a.querySelector(".when");if(v)v.insertAdjacentHTML("beforeend",' <span class="opens">· opens '+l+"</span>");return;}var c=a.classList.contains("card"),s=document.createElement(c?"div":"span");s.className=a.className+(c?" locked":" nb-locked");s.innerHTML=a.innerHTML;s.title="Opens "+l;var w=c?s.querySelector(".when"):null,tag='<span class="opens">'+(c?"· opens ":"(opens ")+l+(c?"":")")+"</span>";if(w){w.insertAdjacentHTML("beforeend"," "+tag);}else{s.insertAdjacentHTML("beforeend"," "+tag);}a.replaceWith(s);});})();</script></body></html>

@@ -48,6 +48,7 @@ CODEALONGS_BY_WEEK = [
         ("Topic Modeling (Gensim)", "Discovering themes across a corpus.", "Days 16–17", "notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb"),
         ("Integration: Close → Distant → Close", "Frequency, sentiment and topics together, then checking one topic by hand.", "Day 18", "notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb"),
         ("Data Portrait (Creative)", "A detour: turn your own comments into a drawing.", "Day 18", "notebooks/codeAlongs/WRIT20833_Creative_Data_Portrait_2026.ipynb"),
+        ("Rules and Chance (Creative)", "A detour: a wandering line and a maze of tiles, drawn by chance.", "Day 18", "notebooks/codeAlongs/WRIT20833_Creative_Rules_and_Chance_2026.ipynb"),
     ]),
 ]
 
