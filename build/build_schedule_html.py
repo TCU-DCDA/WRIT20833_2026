@@ -31,6 +31,8 @@ def _abs(href):
         return COLAB + href
     if href == "materials/Checking_the_Machine.md":  # built into a site page by build_guides.py
         return "guides/checking-the-machine.html"
+    if href == "materials/creative/make-something.deck.html":  # mirrored onto the site by build_creative.py
+        return "creative/make-something.deck.html"
     if href.startswith(("notebooks/", "materials/", "planning/", "reference/", "docs/")):
         return GH_BLOB + href
     if href == "CAPSTONE_2026.md":  # built into a site page by build_guides.py

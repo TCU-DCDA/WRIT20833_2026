@@ -47,6 +47,7 @@ CODEALONGS_BY_WEEK = [
         ("Read First, Then Reveal", "Label real comments yourself, then see VADER's scores: HW3 B3, rehearsed.", "Day 14", "notebooks/codeAlongs/WRIT20833_Read_First_Then_Reveal_2026.ipynb"),
         ("Topic Modeling (Gensim)", "Discovering themes across a corpus.", "Days 16–17", "notebooks/codeAlongs/WRIT20833_Topic_Modeling_Gensim_2026.ipynb"),
         ("Integration: Close → Distant → Close", "Frequency, sentiment and topics together, then checking one topic by hand.", "Day 18", "notebooks/codeAlongs/WRIT20833_Integration_2026.ipynb"),
+        ("Data Portrait (Creative)", "A detour: turn your own comments into a drawing.", "Day 18", "notebooks/codeAlongs/WRIT20833_Creative_Data_Portrait_2026.ipynb"),
     ]),
 ]
 
@@ -203,7 +204,10 @@ def render():
         grid([card("Mini-lecture", t, d, w, p and p.replace(".html", ".deck.html"), soon=(p is None),
                    img=(RAW + im if im else None), thumb=True, alt=p and ("Full text", p),
                    opens=day_gate_attrs(w) if p else "")
-              for (t, d, w, p, im) in LECTURES]))
+              for (t, d, w, p, im) in LECTURES]
+             + [card("Slides", "Make Something", "Two creative coding exercises: the Day 18 detour.", "Day 18",
+                     "creative/make-something.deck.html", img=RAW + "materials/creative/images/rules_and_chance_sample.png",
+                     thumb=True, opens=day_gate_attrs("Day 18"))]))
 
     res_items = "".join(
         f'<li><span class="k">{html.escape(k)}</span>'

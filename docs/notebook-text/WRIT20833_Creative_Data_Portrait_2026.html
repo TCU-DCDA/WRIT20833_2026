@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Portrait (Creative) — notebook text — WRIT 20833</title>
+<link rel="stylesheet" href="../styles.css"><style>
+.reading [id]{scroll-margin-top:84px;}
+.reading pre{overflow-x:auto;}
+.reading h2:target,.reading h3:target,.reading h4:target{background:var(--clay-bg);color:var(--clay-ink);
+  padding:2px 6px;margin-left:-6px;border-radius:3px;}
+.nb-note{font-size:14px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;
+  margin:6px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+</style><meta name="robots" content="noindex"></head>
+<body><header class="site-header" data-pagefind-ignore="all"><div class="bar"><a href="../index.html" class="brand"><span class="k">WRIT 20833 · Fall 2026</span><span class="name">When Coding Meets Culture</span></a><button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="../schedule.html" class="nav-pill">Schedule</a><a href="../index.html#lectures" class="nav-pill">Lectures</a><a href="../index.html#codealongs" class="nav-pill">Code-alongs</a><a href="../index.html#assignments" class="nav-pill">Assignments</a><a href="../index.html#resources" class="nav-pill">Resources</a></nav><div class="site-search"><form class="site-search-form" role="search" action="../search.html" method="get"><label class="visually-hidden" for="site-search-q">Search the course site</label><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" name="q" id="site-search-q" placeholder="Search" autocomplete="off"></form><a class="site-search-link" href="../search.html" aria-label="Search the course site"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div></div></header><div class="wrap"><div class="reading"><span hidden data-pagefind-meta="kind:Code-along · Day 18"></span><span hidden data-pagefind-meta="colab:https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/codeAlongs/WRIT20833_Creative_Data_Portrait_2026.ipynb"></span><span hidden data-pagefind-meta="opens:2026-12-04"></span><p class="nb-note" data-pagefind-ignore="all">Code-along · Day 18 · the notebook's text, to read and review. To run the code, <a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/codeAlongs/WRIT20833_Creative_Data_Portrait_2026.ipynb">open it in Colab ↗</a></p><h1>Data Portrait (Creative)</h1>
+<h2 id="creative-exercise-data-portrait-draw-your-conversation">Creative Exercise — Data Portrait: Draw Your Conversation</h2>
+<p data-pagefind-weight="0.5">WRIT 20833 — Intro to Coding in the Humanities Student Name: Replace with your name ---</p>
+<h3 id="a-surprise-on-purpose">A surprise, on purpose</h3>
+<p data-pagefind-weight="0.5">This notebook is not on the schedule, and it is not more text analysis. We have covered every skill this course set out to cover, and there is time left. So here is a detour: the same Python you already know, used to make something where before you used it to measure something. It is a first taste of creative coding, where the output is a picture and the question is what you want it to look like.</p>
+<h3 id="how-to-work-through-it">How to work through it</h3>
+<p data-pagefind-weight="0.5">This notebook is built to be done on your own. Everything you need is on this page. - Go top to bottom and run every cell in order. Later cells depend on earlier ones. - Each exercise is followed by a You should see note, so you can check your own result, and a Stuck? list of the usual problems and their fixes. - There is no wrong picture. If your code runs and you can say why your drawing looks the way it does, you did it right. If something breaks, read the last line of the error first: - NameError: name &#x27;...&#x27; is not defined — a cell above has not been run. (Colab forgets everything when your session ends.) Run the cells above again, in order, starting from the top. - IndentationError — a line is not lined up. Lines inside a for, if or def sit four spaces further in than the line that opens them. - SyntaxError — usually a missing colon at the end of an if, elif, else, for or def line, or a missing quote or parenthesis. - Colab trouble (opening, saving, uploading)? See Working in Colab.</p>
+<h3 id="what-you-re-doing">What you&#x27;re doing</h3>
+<p data-pagefind-weight="0.5">All term you have used code to analyze a conversation: count its words, score its feeling, sort it into topics. Today you use the same skills to draw it. A chart answers a question. A drawing makes a choice. In this notebook every comment in your dataset becomes one line in a picture, and you decide what the line means: which color stands for which feeling, how long a line may get, what order the comments go in. The result is a data portrait, a picture that could only have come from your conversation. There is no new analysis here. You need three things you already have: conditionals (Week 1), loops (Week 2), and the sentiment score from HW3.</p>
+<h3 id="quick-refresher-everything-this-notebook-uses">Quick refresher (everything this notebook uses)</h3>
+<p data-pagefind-weight="0.5">Four moves, all ones you have made before. Read the cell, predict what it prints, then run it. If all four make sense, you are ready. If one doesn&#x27;t, change a number in it and run it again until it does.</p>
+<pre data-pagefind-weight="0.5"># REFRESHER — read, predict, run.
+import pandas as pd
+
+# 1. A function with if / elif / else. It gives back (returns) exactly one answer.
+def describe(temperature):
+    if temperature &gt;= 85:
+        return &quot;hot&quot;
+    elif temperature &lt;= 50:
+        return &quot;cold&quot;
+    else:
+        return &quot;mild&quot;
+
+print(describe(95), describe(40), describe(70))
+
+# 2. A for loop with range(). range(3) counts 0, 1, 2. The indented line runs once per count.
+for trip_number in range(3):
+    print(&quot;this is trip number&quot;, trip_number)
+
+# 3. .apply() runs a function on every row of a column and collects the answers (HW3).
+weather = pd.DataFrame({&quot;temperature&quot;: [95, 40, 70]})
+weather[&quot;feels&quot;] = weather[&quot;temperature&quot;].apply(describe)
+print(weather)
+
+# 4. .iloc[position] picks out one row by its position. Row 0 is the first row.
+print(weather[&quot;feels&quot;].iloc[0])</pre>
+<p data-pagefind-weight="0.5">You should see: hot cold mild, then three &quot;trip number&quot; lines (0, 1, 2), then a small table with a temperature column and a feels column, then hot.</p>
+<h3 id="load-your-data-two-plumbing-cells">Load your data (two plumbing cells)</h3>
+<p data-pagefind-weight="0.5">The same two cells as HW4, minus topic modeling. 1. Run the first cell. A Choose Files button appears under it. Click it and pick your clean CSV, the same file you used in HW3 and HW4. 2. Run the second cell. Check the DATA SOURCE: line it prints. It should name your file. After both run you have df, one comment per row, with a sentiment column (from HW3) and a new wordcount column. You should see: DATA SOURCE: followed by your file name, a count of rows, and a small table with three columns: your text, sentiment, and wordcount. Stuck? - No Choose Files button. Some browsers block it. Upload with the Files icon (a folder) in the left sidebar. Then, in the first cell, type your file&#x27;s name between the quotes in MYFILE = &quot;&quot;, like MYFILE = &quot;youtubecommentsabc123.csv&quot;, and run both cells again. - You don&#x27;t have your CSV with you. Run both cells without choosing a file (cancel the upload). The notebook loads the course&#x27;s backup comments and warns you that it is not your data. Everything below still works, and you can come back and redo it with your own file. - &quot;Can&#x27;t tell which column holds your text.&quot; The message lists your columns. In the second cell, type the right one between the quotes in MYTEXTCOLUMN = &quot;&quot; and run it again. - You came back later and it stopped working. Colab forgets uploaded files when a session ends. Run both cells again.</p>
+<pre data-pagefind-weight="0.5"># PLUMBING: click &quot;Choose Files&quot; and pick your clean CSV (the same one you used in HW3 and HW4)
+MY_FILE = &quot;&quot;   # No button? Upload with the Files icon instead, then type the file name between these quotes.
+
+if MY_FILE == &quot;&quot;:
+    try:
+        from google.colab import files
+        uploaded = files.upload()      # waits for you to choose a file; returns {file name: contents}
+    except ImportError:                # not in Colab: no upload button
+        uploaded = {}
+    if len(uploaded) &gt; 0:
+        MY_FILE = list(uploaded.keys())[0]
+        if len(uploaded) &gt; 1:
+            print(f&quot;Warning: You chose {len(uploaded)} files; this notebook uses only the first one.&quot;)
+        print(&quot;Uploaded:&quot;, MY_FILE)
+    else:
+        print(&quot;No file was chosen. Run this cell again and pick your clean CSV.&quot;)</pre>
+<pre data-pagefind-weight="0.5"># PLUMBING: SETUP — run this cell next. (You&#x27;re not expected to read every line — that&#x27;s fine.)
+import os, math, urllib.request
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# One borrowed tool: VADER (sentiment, from HW3).
+!pip install -q vaderSentiment
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+analyzer = SentimentIntensityAnalyzer()
+
+def load_course_comments():
+    &quot;&quot;&quot;Load the course YouTube-comments corpus into a DataFrame, one line of comment text per row.&quot;&quot;&quot;
+    filename = &quot;ten_commandments/tc_youtube_comments.txt&quot;
+    text = None
+    for path in (filename, os.path.join(&quot;notebooks&quot;, &quot;data&quot;, filename),
+                 os.path.join(&quot;data&quot;, filename), os.path.join(&quot;..&quot;, &quot;data&quot;, filename)):
+        if os.path.exists(path):
+            text = open(path, encoding=&quot;utf-8&quot;).read(); break
+    if text is None:
+        url = &quot;https://raw.githubusercontent.com/TCU-DCDA/WRIT20833_2026/main/notebooks/data/&quot; + filename
+        text = urllib.request.urlopen(url).read().decode(&quot;utf-8&quot;)
+    rows = [line.strip() for line in text.split(&quot;\n&quot;) if line.strip()]
+    return pd.DataFrame({&quot;comment&quot;: rows})
+
+
+# ----- Load YOUR data -----------------------------------------------------------
+MY_TEXT_COLUMN = &quot;&quot;   # leave blank to find it automatically (&quot;comment_clean&quot; or &quot;text_clean&quot;)
+
+if MY_FILE:
+    MY_FILE = MY_FILE.strip()
+    # keep_default_na=False keeps a comment that says &quot;NA&quot; as text instead of an empty cell
+    df = pd.read_csv(MY_FILE, keep_default_na=False)
+    text_column = MY_TEXT_COLUMN
+    if text_column == &quot;&quot;:
+        for candidate in [&quot;comment_clean&quot;, &quot;text_clean&quot;]:
+            if candidate in df.columns:
+                text_column = candidate
+                break
+    if text_column not in df.columns:
+        raise ValueError(f&quot;Can&#x27;t tell which column holds your text. Your columns are {list(df.columns)}. &quot;
+                         &quot;Type the right one between the quotes in MY_TEXT_COLUMN above and run this cell again.&quot;)
+    df[text_column] = df[text_column].astype(str)
+    blank = df[text_column].str.strip() == &quot;&quot;
+    df = df[~blank].reset_index(drop=True)
+    print(&quot;DATA SOURCE:&quot;, MY_FILE, f&quot;({blank.sum()} blank rows dropped)&quot;)
+    if len(df) == 0:
+        raise ValueError(f&quot;Your file loaded, but its &#x27;{text_column}&#x27; column has no text in it, so there is &quot;
+                         &quot;nothing to draw. Check that you picked your clean CSV (the same one as HW3 and HW4).&quot;)
+else:
+    df = load_course_comments()
+    text_column = &quot;comment&quot;
+    print(&quot;DATA SOURCE: course corpus (Ten Commandments comments)&quot;)
+    print()
+    print(&quot;*&quot; * 70)
+    print(&quot;WARNING: THIS IS NOT YOUR DATA.&quot;)
+    print(&quot;No file was uploaded, so you are looking at the course&#x27;s backup comments.&quot;)
+    print(&quot;A portrait should be of YOUR conversation. Run the upload cell above,&quot;)
+    print(&quot;pick your clean CSV, then run this cell again.&quot;)
+    print(&quot;*&quot; * 70)
+    print()
+
+# Sentiment carried over from HW3 (you already know this step):
+def get_sentiment(text):
+    return analyzer.polarity_scores(text)[&quot;compound&quot;]
+df[&quot;sentiment&quot;] = df[text_column].apply(get_sentiment)
+
+# One new column: how many words are in each comment.
+def count_words(text):
+    return len(str(text).split())
+df[&quot;word_count&quot;] = df[text_column].apply(count_words)
+
+print(f&quot;{len(df)} rows, each with a sentiment score and a word count. Text column: &#x27;{text_column}&#x27;.&quot;)
+df[[text_column, &quot;sentiment&quot;, &quot;word_count&quot;]].head()</pre>
+<h3 id="part-a-from-a-number-to-a-color-3-exercises">Part A — From a number to a color (3 exercises)</h3>
+<p data-pagefind-weight="0.5">A1 — Start with a chart. (Read and run. This is the kind of picture you already know.) Each dot is one comment. Left to right is its position in your file; up and down is its sentiment score.</p>
+<pre data-pagefind-weight="0.5"># A1 — predict first: will the dots sit mostly above 0, below 0, or along it?
+# My prediction:
+
+plt.figure(figsize=(9, 3))
+plt.scatter(df.index, df[&quot;sentiment&quot;], s=8, color=&quot;gray&quot;)
+plt.axhline(0, color=&quot;black&quot;, linewidth=0.5)
+plt.xlabel(&quot;position in the file&quot;)
+plt.ylabel(&quot;sentiment&quot;)
+plt.title(&quot;Every comment, as a dot&quot;)
+plt.show()</pre>
+<p data-pagefind-weight="0.5">You should see: a wide strip of gray dots between -1 and 1, with a thin line at 0. One dot per comment.</p>
+<p data-pagefind-weight="0.5">A2 — Write the rule that turns a score into a color. (Your first artistic choice.) VADER calls a score positive at 0.05 or above and negative at -0.05 or below. Everything between is neutral. Write a function that takes a score and returns a color name. Matplotlib knows many color names: &quot;gold&quot;, &quot;tomato&quot;, &quot;royalblue&quot;, &quot;seagreen&quot;, &quot;orchid&quot;, &quot;lightgray&quot;, &quot;black&quot;, and many more.</p>
+<pre data-pagefind-weight="0.5"># A2
+def pick_color(score):
+    # TODO: replace the line below with an if / elif / else:
+    #       if score is 0.05 or more, return one color name
+    #       elif score is -0.05 or less, return a different color name
+    #       else return a third color name (neutral)
+    return &quot;gray&quot;
+
+# Test it on three scores. You should see three dots, each in a different color.
+positive_color = pick_color(0.8)
+negative_color = pick_color(-0.6)
+neutral_color = pick_color(0.0)
+print(positive_color, negative_color, neutral_color)
+
+plt.figure(figsize=(4, 1.5))
+plt.scatter([1, 2, 3], [0, 0, 0], s=400, color=[positive_color, negative_color, neutral_color])
+plt.xticks([1, 2, 3], [&quot;positive (0.8)&quot;, &quot;negative (-0.6)&quot;, &quot;neutral (0.0)&quot;])
+plt.xlim(0.5, 3.5)
+plt.yticks([])
+plt.show()
+
+# #comments:
+# Why did you pick these three colors? What would a reader assume each one means before you told them?</pre>
+<p data-pagefind-weight="0.5">You should see: your three color names on one line, for example gold tomato lightgray, and below them three large dots in those colors, labeled positive, negative and neutral. This is your palette. Stuck? - Three gray dots (gray gray gray). The line return &quot;gray&quot; is still there. Delete it and put your if / elif / else in its place, then run the cell again. - None shows up, then an error ending must be a color or sequence of color specs. One branch has no return. Each of the three branches needs its own return &quot;some color&quot;. - That same error, but no None. A color name is misspelled or isn&#x27;t one matplotlib knows. Look at the three names printed above the error, and check each against the list above. - IndentationError. if, elif and else sit four spaces in from def. Each return sits four spaces further in than that. - Need a pattern to copy? Look at describe in the refresher cell. Yours has the same shape, with scores and colors in place of temperatures and words.</p>
+<p data-pagefind-weight="0.5">A3 — Give every comment its color. (.apply() from HW3 runs your function on every row.)</p>
+<pre data-pagefind-weight="0.5"># A3
+df[&quot;color&quot;] = df[&quot;sentiment&quot;].apply(pick_color)
+print(df[&quot;color&quot;].value_counts())
+
+plt.figure(figsize=(9, 3))
+plt.scatter(df.index, df[&quot;sentiment&quot;], s=8, color=df[&quot;color&quot;])
+plt.axhline(0, color=&quot;black&quot;, linewidth=0.5)
+plt.title(&quot;Every comment, colored by your rule&quot;)
+plt.show()
+
+# #comments:
+# Which color do you have the most of? Does that match what you found in HW3?</pre>
+<p data-pagefind-weight="0.5">You should see: a count for each of your three colors, then the same strip of dots as A1, now in your colors: positive color above the line, negative color below it, neutral color along it. Stuck? - Every dot is gray. A2 isn&#x27;t finished. Go back, fix pickcolor, run A2, then run A3 again. - An error ending must be a color or sequence of color specs. A color name in A2 is misspelled or isn&#x27;t one matplotlib knows, or one branch has no return. A2&#x27;s dots should have stopped with the same error. Fix A2, run A2, then run A3 again.</p>
+<p data-pagefind-weight="0.5">A3 reflection (double-click to edit; write your answer below the line) Red for negative and green for positive is a habit, not a law. Blue can read as calm or as sad; red as anger or as love. You just chose what feeling looks like in your picture. What does your color rule claim about your conversation? Is there a comment in your data that your rule would color wrongly? --- Your answer:</p>
+<h3 id="part-b-from-a-chart-to-a-drawing-3-exercises">Part B — From a chart to a drawing (3 exercises)</h3>
+<p data-pagefind-weight="0.5">Now leave the chart behind. No axes, no labels. Every comment becomes one line drawn outward from the center, like a spoke on a wheel: - the line&#x27;s direction comes from the comment&#x27;s position in your file (the first comment points right, and the rest go around counterclockwise); - the line&#x27;s length comes from how many words the comment has; - the line&#x27;s color comes from your rule in A2.</p>
+<p data-pagefind-weight="0.5">B1 — Meet the helper. (Predict, then run.) pointoncircle(angle, distance) answers one question: if you start at the center, face a direction, and walk a distance, where do you end up? It gives back an x and a y. The math inside is borrowed, the same way VADER is. You only need to know what goes in and what comes out.</p>
+<pre data-pagefind-weight="0.5"># B1 — PLUMBING: a helper for drawing in a circle
+def point_on_circle(angle_degrees, distance):
+    angle = math.radians(angle_degrees)
+    x = round(distance * math.cos(angle), 2)
+    y = round(distance * math.sin(angle), 2)
+    return x, y
+
+# Predict first: 0 degrees points right, 90 points up, 180 points left.
+# Where does each of these land? Write your three guesses, then run.
+# My predictions:
+print(point_on_circle(0, 10))
+print(point_on_circle(90, 10))
+print(point_on_circle(180, 5))</pre>
+<p data-pagefind-weight="0.5">You should see: (10.0, 0.0), then (0.0, 10.0), then (-5.0, 0.0). Ten steps right, ten steps up, five steps left. Nothing to fix here: if your guesses were off, that&#x27;s what the cell was for.</p>
+<p data-pagefind-weight="0.5">B2 — Draw one line per comment. (A loop you already know, with a pen in it.) plt.plot([x1, x2], [y1, y2]) draws a line from the point (x1, y1) to the point (x2, y2). To draw from the center (0, 0) to (x, y), that is plt.plot([0, x], [0, y]).</p>
+<pre data-pagefind-weight="0.5"># B2
+plt.figure(figsize=(8, 8))
+number_of_comments = len(df)
+
+for position in range(number_of_comments):
+    angle = 360 * position / number_of_comments      # spread the comments evenly around the circle
+    length = df[&quot;word_count&quot;].iloc[position]         # longer comment, longer line
+    color = df[&quot;color&quot;].iloc[position]               # your rule from A2
+    x, y = point_on_circle(angle, length)     # where this comment&#x27;s line ends
+    # TODO: draw this comment&#x27;s line from the center (0, 0) to (x, y):
+    #       plt.plot([0, x], [0, y], color=color, linewidth=1, alpha=0.6)
+    #       (Your line goes HERE, indented inside the loop.)
+
+# PLUMBING: a check, so an empty drawing doesn&#x27;t look like a broken one
+if len(plt.gca().lines) == 0:
+    print(&quot;Nothing was drawn. Add the plt.plot line inside the loop (see the TODO), then run this cell again.&quot;)
+
+plt.axis(&quot;equal&quot;)   # keep the circle round
+plt.axis(&quot;off&quot;)     # no axes: this is a drawing now
+plt.show()
+
+# #comments:
+# alpha is how see-through a line is (0 = invisible, 1 = solid). Try 0.2 and 1. What changes?</pre>
+<p data-pagefind-weight="0.5">You should see: a burst of colored lines all starting from one point, like a firework or a dandelion. It will probably look lopsided, with a few lines far longer than the rest. That is correct, and B3 deals with it. Stuck? - Nothing was drawn. above a blank white square. The plt.plot line is missing, or it still has a # in front of it. Type it on its own line inside the loop, without the #. - Only one line is drawn. Your plt.plot line is lined up with the word for, so it runs once, after the loop. Indent it four spaces so it lines up with x, y = ... above it. - KeyError: &#x27;color&#x27;. Run A3 first. That is the cell that makes the color column.</p>
+<p data-pagefind-weight="0.5">B3 — One loud comment. (A design problem, and a choice about fairness.) Look at your drawing. In most datasets a few very long comments shoot far past everything else, and the picture shrinks to fit them. The many short comments turn into a small knot in the middle. Write a function that caps the length: no line may be longer than MAXLENGTH.</p>
+<pre data-pagefind-weight="0.5"># B3
+MAX_LENGTH = 60   # a number YOU choose
+
+def stroke_length(word_count):
+    # TODO: if word_count is more than MAX_LENGTH, return MAX_LENGTH.
+    #       Otherwise return word_count. (Replace the line below.)
+    return word_count
+
+print(stroke_length(12), stroke_length(500))   # with MAX_LENGTH = 60 you should see: 12 60
+
+longest = df[&quot;word_count&quot;].max()
+capped = (df[&quot;word_count&quot;] &gt; MAX_LENGTH).sum()
+print(f&quot;Your longest comment has {longest} words. A cap of {MAX_LENGTH} shortens {capped} comments.&quot;)</pre>
+<p data-pagefind-weight="0.5">You should see: 12 60 on the first line (if you left MAXLENGTH at 60), then a sentence telling you how long your longest comment is and how many comments your cap shortens. Stuck? - 12 500. The function still returns wordcount unchanged. Add an if above that line that returns MAXLENGTH when wordcount is more than MAXLENGTH. - None shows up. One of the two cases has no return. - The cap shortens 0 comments. Not an error. Your comments are all short. Try a smaller MAXLENGTH, like 20, and see what it does in C1.</p>
+<p data-pagefind-weight="0.5">B3 reflection (double-click to edit; write your answer below the line) The cap makes a better-looking picture. It also makes your longest comments look the same as each other, which is not true. Is that a fair trade for this drawing? You made a similar call in Pandas 02 when you decided what counted as &quot;clean.&quot; What is alike about the two decisions? --- Your answer:</p>
+<h3 id="part-c-make-it-yours-2-exercises">Part C — Make it yours (2 exercises)</h3>
+<p data-pagefind-weight="0.5">C1 — The studio cell. (Change the settings at the top. Run it. Change them again.) This cell draws the full portrait using your pickcolor and your strokelength, then saves it as an image. Everything in capital letters is a choice. Try at least three versions before you settle. SORTBY matters most. Left blank, comments go around the circle in file order. Sorted by &quot;sentiment&quot;, the colors gather into bands. Sorted by &quot;wordcount&quot;, the lines grow into a spiral. The data is identical each time; only the order changes.</p>
+<pre data-pagefind-weight="0.5"># C1 — EDIT THIS ONE
+TITLE = &quot;Untitled&quot;            # name your piece
+BACKGROUND = &quot;white&quot;          # try &quot;black&quot;, &quot;midnightblue&quot;, &quot;linen&quot;
+LINE_WIDTH = 1                # try 0.5 or 2
+ALPHA = 0.6                   # 0 = invisible, 1 = solid
+SORT_BY = &quot;&quot;                  # &quot;&quot; (file order), &quot;sentiment&quot;, or &quot;word_count&quot;
+
+if SORT_BY == &quot;&quot;:
+    portrait_data = df
+else:
+    portrait_data = df.sort_values(SORT_BY).reset_index(drop=True)
+
+plt.figure(figsize=(8, 8), facecolor=BACKGROUND)
+number_of_comments = len(portrait_data)
+
+for position in range(number_of_comments):
+    angle = 360 * position / number_of_comments
+    length = stroke_length(portrait_data[&quot;word_count&quot;].iloc[position])
+    color = pick_color(portrait_data[&quot;sentiment&quot;].iloc[position])
+    x, y = point_on_circle(angle, length)
+    plt.plot([0, x], [0, y], color=color, linewidth=LINE_WIDTH, alpha=ALPHA)
+
+plt.axis(&quot;equal&quot;)
+plt.axis(&quot;off&quot;)
+plt.savefig(&quot;my_data_portrait.png&quot;, dpi=200, bbox_inches=&quot;tight&quot;, facecolor=BACKGROUND)
+plt.show()
+print(f&#x27;&quot;{TITLE}&quot; saved as my_data_portrait.png (Files icon in the left sidebar, then download it).&#x27;)
+
+# #comments:
+# Version 1 settings and what I saw:
+# Version 2 settings and what I saw:
+# Version 3 settings and what I saw:</pre>
+<p data-pagefind-weight="0.5">You should see: your full portrait, with no line longer than your cap, and a message that it was saved as mydataportrait.png. To keep the image, click the Files icon (a folder) in the left sidebar, find the file, and download it. Stuck? - NameError. A cell above hasn&#x27;t been run in this session. Run every cell above this one, in order, then run this one again. - Every line is gray. pickcolor in A2 isn&#x27;t finished. - The picture is one dark blob. You have a lot of comments. Lower ALPHA (try 0.2) or LINEWIDTH (try 0.5). - You can&#x27;t see the lines. Your colors are too close to your BACKGROUND. Change one of them.</p>
+<p data-pagefind-weight="0.5">C2 — Artist&#x27;s statement (write 6–8 sentences below). First, the idea behind this exercise: &gt; Interpretation is part of most human activity. An analyst reads data through their charge, their &gt; expertise, and their methods. A good reading is one you can defend with evidence, and other &gt; thoughtful people may read the same data differently and defend theirs too. That&#x27;s not so unlike &gt; reading a poem or looking at a painting. Thoughtful people notice different patterns, and those &gt; patterns lead them to different interpretations, each one answerable to what&#x27;s actually there. Your portrait is a reading of your data. Write its statement in five moves: 1. Title it, and say what a viewer is looking at. 2. Name each choice you made (the three colors, the cap, the order, the background) and what it does to the picture. 3. Defend it with evidence. Point to something that is actually in your data (the color counts from A3, a comment you read, a number from HW3) that makes your rule a reasonable reading of this conversation. 4. Imagine another reading. A thoughtful classmate given these same comments would draw them differently. Name one choice they might make and what their picture would show that yours does not. 5. Say what yours hides or exaggerates, the same move as HW4&#x27;s B4. Could someone use this portrait as evidence for a claim? Should they?</p>
+<p data-pagefind-weight="0.5">Reflection. Double-click this cell and replace this line with your artist&#x27;s statement.</p>
+<h3 id="experiments-your-own-work">Experiments (your own work!)</h3>
+<p data-pagefind-weight="0.5">One small experiment of your own. Ideas: - A dot at the tip. Inside the loop, add plt.scatter(x, y, color=color, s=10) under the plt.plot line. - More than three colors. Add an elif to pickcolor for very positive (0.6 or more) and very negative scores. - Another column. If your CSV has likecount, let it drive LINEWIDTH, so comments that people liked draw thicker. If you did HW4, color by topic in place of sentiment. - Start away from the center. Draw each line from pointoncircle(angle, 20) to pointoncircle(angle, 20 + length) and see what opens up. It&#x27;s fine if an experiment doesn&#x27;t work at first. Documenting what went wrong and what you learned is worth just as much as working code.</p>
+<pre data-pagefind-weight="0.5"># Experiment (optional)
+# (#comments in your code as you go)</pre>
+<p data-pagefind-weight="0.5">Experiment reflection (double-click to edit; write your answer below the line) What were you trying? What happened? What did you learn? --- Your answer:</p></div></div><footer class="site-footer"><div class="bar"><span>WRIT 20833 · notebook text</span><span class="spacer"></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/TCU-DCDA/WRIT20833_2026">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/">Colab ↗</a></div></footer><script>(function(){var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");if(!t||!n)return;t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");});n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");t.setAttribute("aria-expanded","false");});});})();</script><script>(function(){if(/[?&]all(=|&|$)/.test(location.search))return;var d=new Date(),p=function(n){return(n<10?"0":"")+n},t=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());document.querySelectorAll("a[data-opens],div.card[data-opens]").forEach(function(a){var o=a.getAttribute("data-opens"),l=a.getAttribute("data-opens-label")||o;if(o<=t)return;if(a.tagName==="DIV"){a.querySelectorAll("a.alt").forEach(function(x){x.remove();});a.querySelectorAll("a").forEach(function(x){var y=document.createElement("span");y.innerHTML=x.innerHTML;x.replaceWith(y);});a.classList.remove("linked");a.classList.add("locked");a.title="Opens "+l;var v=a.querySelector(".when");if(v)v.insertAdjacentHTML("beforeend",' <span class="opens">· opens '+l+"</span>");return;}var c=a.classList.contains("card"),s=document.createElement(c?"div":"span");s.className=a.className+(c?" locked":" nb-locked");s.innerHTML=a.innerHTML;s.title="Opens "+l;var w=c?s.querySelector(".when"):null,tag='<span class="opens">'+(c?"· opens ":"(opens ")+l+(c?"":")")+"</span>";if(w){w.insertAdjacentHTML("beforeend"," "+tag);}else{s.insertAdjacentHTML("beforeend"," "+tag);}a.replaceWith(s);});})();</script></body></html>
