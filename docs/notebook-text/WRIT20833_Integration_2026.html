@@ -85,7 +85,7 @@ for topic_number in range(4):
         top_words.append(word)
     print(f&quot;  Topic {topic_number}: {&#x27;, &#x27;.join(top_words)}&quot;)</pre>
 <h2 id="step-1-close-first">Step 1: Close, First</h2>
-<p data-pagefind-weight="0.5">Before any numbers: read three comments picked at random, and write down what you think this conversation is about and how it feels. That first impression is a prediction. The numbers will test it, and you&#x27;ll come back to it at the end.</p>
+<p data-pagefind-weight="0.5">Before any numbers: read three comments picked at random, and write down what you think this conversation is about and how it feels. That first impression is a prediction. The numbers will test it, and you&#x27;ll come back to it at the end. The loop is the one from HW3 B3: .iterrows() hands you the table one row at a time, as a pair: the row&#x27;s number and the row itself.</p>
 <pre data-pagefind-weight="0.5">for row_number, row in df.sample(3, random_state=18).iterrows():
     print(f&quot;[{row_number}]&quot;)
     print(textwrap.fill(row[text_column], width=90, initial_indent=&quot;    &quot;, subsequent_indent=&quot;    &quot;))
