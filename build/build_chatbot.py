@@ -34,6 +34,7 @@ ASSIGNMENTS = [
     ("hw3", "Homework 3 — Sentiment Analysis"),
     ("hw4", "Homework 4 — Topic Modeling & Integration"),
     ("capstone", "Capstone — Data-Driven Opinion"),
+    ("sleuthing", "In-class lab — Code Sleuthing"),
 ]
 
 CHAT_CSS = """

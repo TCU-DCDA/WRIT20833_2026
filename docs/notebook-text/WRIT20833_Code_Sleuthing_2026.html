@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Sleuthing (Lab) — notebook text — WRIT 20833</title>
+<link rel="stylesheet" href="../styles.css"><style>
+.reading [id]{scroll-margin-top:84px;}
+.reading pre{overflow-x:auto;}
+.reading h2:target,.reading h3:target,.reading h4:target{background:var(--clay-bg);color:var(--clay-ink);
+  padding:2px 6px;margin-left:-6px;border-radius:3px;}
+.nb-note{font-size:14px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;
+  margin:6px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+</style><meta name="robots" content="noindex"></head>
+<body><header class="site-header" data-pagefind-ignore="all"><div class="bar"><a href="../index.html" class="brand"><span class="k">WRIT 20833 · Fall 2026</span><span class="name">When Coding Meets Culture</span></a><button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="../schedule.html" class="nav-pill">Schedule</a><a href="../index.html#lectures" class="nav-pill">Lectures</a><a href="../index.html#codealongs" class="nav-pill">Code-alongs</a><a href="../index.html#assignments" class="nav-pill">Assignments</a><a href="../index.html#resources" class="nav-pill">Resources</a></nav><div class="site-search"><form class="site-search-form" role="search" action="../search.html" method="get"><label class="visually-hidden" for="site-search-q">Search the course site</label><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" name="q" id="site-search-q" placeholder="Search" autocomplete="off"></form><a class="site-search-link" href="../search.html" aria-label="Search the course site"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div></div></header><div class="wrap"><div class="reading"><span hidden data-pagefind-meta="kind:Code-along · Day 19"></span><span hidden data-pagefind-meta="colab:https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/in-class/WRIT20833_Code_Sleuthing_2026.ipynb"></span><span hidden data-pagefind-meta="opens:2026-12-07"></span><p class="nb-note" data-pagefind-ignore="all">Code-along · Day 19 · the notebook's text, to read and review. To run the code, <a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/github/TCU-DCDA/WRIT20833_2026/blob/main/notebooks/in-class/WRIT20833_Code_Sleuthing_2026.ipynb">open it in Colab ↗</a></p><h1>Code Sleuthing (Lab)</h1>
+<p data-pagefind-weight="0.5">When Coding Meets Culture: Developing Data-Driven Opinions Make an editable copy of this worksheet by going to File &gt; Save a copy in Drive</p>
+<p data-pagefind-weight="0.5">How today works. This is a lab. We do the practice exercise together, then you work through six challenges at your own pace. Work in your own notebook, and talk to the people around you as much as you like. Every piece of code here is already written, and every piece runs without an error. Your job is to find out what is wrong with it anyway.</p>
+<h3 id="three-things-can-happen-when-you-run-code">Three things can happen when you run code</h3>
+<p data-pagefind-weight="0.5">1. It breaks. Python stops and shows an error message. You get no result, but you do get a pointer to the problem. Most of your debugging this semester has been this kind. 2. It runs, and it does what was asked. You get a result you can use. 3. It runs, and the result is wrong. No error, no warning, and a confident-looking answer. On your screen, the second and third kind look exactly the same. Python can tell you when code is broken. It cannot tell you when an answer is wrong. Only a reader can do that, and only a reader who has some other way of knowing what the answer should be. Today is all the third kind.</p>
+<h3 id="why-we-re-doing-this">Why we&#x27;re doing this</h3>
+<p data-pagefind-weight="0.5">- The capstone. Your final project rests on numbers that code hands you. Some of that code came from a code-along, some from a classmate, some from an AI. All of it will run. - The claim you&#x27;ve heard. &quot;There&#x27;s no need to learn to code, because AI can write it.&quot; Each snippet below is the kind of short, tidy code an AI hands back. Keep asking: what would I have needed to know to notice? - The data. 20 comments about AI and landing a first job out of college. They were written for this exercise, not collected from real people. There are only 20 so that you can check any answer by hand.</p>
+<h3 id="getting-help">Getting help</h3>
+<p data-pagefind-weight="0.5">Colab&#x27;s built-in AI features are turned off in this notebook, because the reading is the work today. If you get stuck, ask a neighbor, ask Dr. Rode, or use the Code Guide.</p>
+<h3 id="the-sleuth-s-four-moves">The sleuth&#x27;s four moves</h3>
+<p data-pagefind-weight="0.5">1. Say what the code claims. Put its output into one plain sentence. 2. Get the answer a second way. Count by hand, or try the code on something tiny where you already know the answer. 3. Find the line. Read the code one line at a time. Useful tools: print() inside a loop, type(), len(). 4. Change one thing and test it. The fix worked when the code&#x27;s answer matches yours.</p>
+<h2 id="setup">Setup</h2>
+<pre data-pagefind-weight="0.5"># SETUP: run this cell first. It&#x27;s plumbing: today&#x27;s data and the same tools you&#x27;ve used all semester.
+!pip install -q vaderSentiment==3.3.2
+import re
+import pandas as pd
+from collections import Counter
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+
+analyzer = SentimentIntensityAnalyzer()
+pd.set_option(&quot;display.max_colwidth&quot;, None)   # show whole comments in tables
+
+def split_into_words(any_chunk_of_text):
+    lowercase_text = any_chunk_of_text.lower()
+    # split on any run of non-letter/number characters (spaces, punctuation, newlines)
+    return re.split(r&quot;\W+&quot;, lowercase_text)
+
+def get_sentiment(text):
+    return analyzer.polarity_scores(text)[&quot;compound&quot;]
+
+# 20 comments WRITTEN FOR THIS EXERCISE (not collected from real people)
+comments = [
+    &quot;Every entry-level job wants three years of experience, and now AI does the entry-level work. So where do we start?&quot;,
+    &quot;An AI screened my resume and rejected me in four minutes. Four minutes.&quot;,
+    &quot;Ghost jobs everywhere. Nobody ever replies.&quot;,
+    &quot;Resume tip: copy the exact keywords from the posting or the filter drops you.&quot;,
+    &quot;I used AI to write my cover letter. So did everyone else. Now they all sound the same.&quot;,
+    &quot;Had my first interview with a chatbot. It asked me to describe a time I showed leadership, and then it froze.&quot;,
+    &quot;RESUME GAPS ARE NOT A CRIME.&quot;,
+    &quot;The only thing that worked was my roommate&#x27;s mom forwarding my resume to her manager.&quot;,
+    &quot;Got the offer through a professor&#x27;s referral. Never even saw the application portal.&quot;,
+    &quot;They want AI skills but nobody will say what that means. Prompting? Coding? Both?&quot;,
+    &quot;I applied to 43 positions in June. Two replied.&quot;,
+    &quot;The posting said entry level. The interview said five years of experience preferred.&quot;,
+    &quot;Three interviews, a take-home project, and then silence. I found out later that the role was never funded.&quot;,
+    &quot;My degree taught me to think, write, and argue. The application form only had a box for years of experience.&quot;,
+    &quot;A recruiter told me the AI ranks every resume before a human sees any of them.&quot;,
+    &quot;Learning to work with AI is the one thing that helped me. I automated the boring half of my internship, and they liked it so much they kept me on.&quot;,
+    &quot;The video interview was scored by software. It lasted 20 minutes and I never spoke to a person.&quot;,
+    &quot;Same company reposts the same listing every month.&quot;,
+    &quot;I did two unpaid internships, ran a student magazine, and tutored for three years, and the feedback I got was that they were looking for someone with more experience in a professional setting.&quot;,
+    &quot;After eight months of being told I need more experience, I finally have an interview next week with an actual human being. Wish me luck.&quot;,
+]
+
+# how many likes each comment got, in the same order
+likes = [
+    &quot;87&quot;, &quot;214&quot;, &quot;45&quot;, &quot;9&quot;, &quot;132&quot;, &quot;58&quot;, &quot;31&quot;, &quot;76&quot;, &quot;12&quot;, &quot;64&quot;,
+    &quot;5&quot;, &quot;103&quot;, &quot;41&quot;, &quot;27&quot;, &quot;150&quot;, &quot;38&quot;, &quot;19&quot;, &quot;22&quot;, &quot;71&quot;, &quot;66&quot;,
+]
+
+# a theme a human reader gave each comment, in the same order
+themes = [
+    &quot;experience required&quot;, &quot;AI screening&quot;, &quot;ghost jobs&quot;, &quot;AI screening&quot;,
+    &quot;AI skills&quot;, &quot;AI screening&quot;, &quot;experience required&quot;, &quot;networking&quot;,
+    &quot;networking&quot;, &quot;AI skills&quot;, &quot;ghost jobs&quot;, &quot;experience required&quot;,
+    &quot;ghost jobs&quot;, &quot;experience required&quot;, &quot;AI screening&quot;, &quot;AI skills&quot;,
+    &quot;AI screening&quot;, &quot;ghost jobs&quot;, &quot;experience required&quot;, &quot;experience required&quot;,
+]
+
+# the 20 comments as a table
+comments_df = pd.DataFrame({&quot;comment&quot;: comments, &quot;theme&quot;: themes})
+
+# the same comments as a scraper delivered them: 23 rows, because it caught some comments more than once
+scraped_order = [0, 1, 2, 3, 4, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1, 15, 14, 16, 17, 18, 19]
+raw_df = comments_df.iloc[scraped_order].reset_index(drop=True)
+
+print(&quot;Ready:&quot;, len(comments), &quot;comments,&quot;, len(raw_df), &quot;scraped rows.&quot;)</pre>
+<pre data-pagefind-weight="0.5"># the 20 comments, numbered, so you can check things by hand
+for number, comment in enumerate(comments, start=1):
+    print(number, &quot;|&quot;, likes[number - 1], &quot;likes |&quot;, themes[number - 1])
+    print(&quot;    &quot; + comment)
+    print()</pre>
+<p data-pagefind-weight="0.5">Keep that list handy. You will come back to it in every challenge.</p>
+<h2 id="practice-do-this-one-together-loops">Practice: do this one together (loops)</h2>
+<p data-pagefind-weight="0.5">Someone asked an AI: &quot;Count how many of these comments mention an interview.&quot; This came back.</p>
+<pre data-pagefind-weight="0.5">for comment in comments:
+    count = 0
+    if &quot;interview&quot; in comment.lower():
+        count = count + 1
+
+print(&quot;Comments that mention an interview:&quot;, count)</pre>
+<p data-pagefind-weight="0.5">We&#x27;ll make the four moves together: 1. The claim. What does this output say about the 20 comments? 2. A second way. Scroll up and count the comments that contain &quot;interview&quot;. (Interviews and interviewed count too.) 3. The line. Add print(count) as the last line inside the loop and run it again. What do you see? 4. Change one thing. Fix it in the cell below, and run it until the number matches your hand count.</p>
+<pre data-pagefind-weight="0.5"># Practice: we&#x27;ll fix it together here
+for comment in comments:
+    count = 0
+    if &quot;interview&quot; in comment.lower():
+        count = count + 1
+
+print(&quot;Comments that mention an interview:&quot;, count)</pre>
+<h2 id="challenge-1-the-most-liked-comment-variables-and-data-types">Challenge 1: The most-liked comment (variables and data types)</h2>
+<p data-pagefind-weight="0.5">Someone asked an AI: &quot;Tell me the highest number of likes any comment got.&quot; This came back.</p>
+<pre data-pagefind-weight="0.5">most_likes = max(likes)
+print(&quot;The most-liked comment has&quot;, most_likes, &quot;likes.&quot;)</pre>
+<p data-pagefind-weight="0.5">One new piece: max() hands back the largest item in a list. Your job: find it, explain it, and fix it. A tool to try: type(likes[0]). Answer in the answer cell, then fix the code in the cell after it. Target: the code&#x27;s answer matches the largest like count you can find by eye.</p>
+<pre data-pagefind-weight="0.5"># Challenge 1 answers:
+# 1. What does the code claim?
+#
+# 2. What is the true answer, and how did you check it?
+#
+# 3. Which line causes the gap, and why did Python run it without complaint?
+#</pre>
+<pre data-pagefind-weight="0.5"># Challenge 1: your fix. Change what you need, then run this cell.
+most_likes = max(likes)
+print(&quot;The most-liked comment has&quot;, most_likes, &quot;likes.&quot;)</pre>
+<h2 id="challenge-2-who-mentions-a-resume-strings">Challenge 2: Who mentions a resume? (strings)</h2>
+<p data-pagefind-weight="0.5">Someone asked an AI: &quot;Count the comments that mention a resume, however it is capitalized.&quot; This came back.</p>
+<pre data-pagefind-weight="0.5">count = 0
+for comment in comments:
+    comment.lower()
+    if &quot;resume&quot; in comment:
+        count = count + 1
+
+print(&quot;Comments that mention a resume:&quot;, count)</pre>
+<p data-pagefind-weight="0.5">Your job: find it, explain it, and fix it. A tool to try: add print(comment) right after the .lower() line and look at what prints. Answer in the answer cell, then fix the code in the cell after it. Target: the code&#x27;s answer matches your hand count of comments containing resume, Resume, or RESUME.</p>
+<pre data-pagefind-weight="0.5"># Challenge 2 answers:
+# 1. What does the code claim?
+#
+# 2. What is the true answer, and how did you check it?
+#
+# 3. Which line causes the gap, and why did Python run it without complaint?
+#</pre>
+<pre data-pagefind-weight="0.5"># Challenge 2: your fix. Change what you need, then run this cell.
+count = 0
+for comment in comments:
+    comment.lower()
+    if &quot;resume&quot; in comment:
+        count = count + 1
+
+print(&quot;Comments that mention a resume:&quot;, count)</pre>
+<h2 id="challenge-3-short-medium-long-lists-loops-conditionals">Challenge 3: Short, medium, long (lists, loops, conditionals)</h2>
+<p data-pagefind-weight="0.5">Someone asked an AI: &quot;Sort the comments into short (under 10 words), medium (10 to 24), and long (25 or more), and count each group.&quot; This came back. For this challenge, a word is anything between spaces: comment.split() breaks a comment at the spaces, and len() counts the pieces. So &quot;entry-level job&quot; is two words. Count by hand the same way.</p>
+<pre data-pagefind-weight="0.5">short = 0
+medium = 0
+long = 0
+
+for comment in comments:
+    number_of_words = len(comment.split())
+    if number_of_words &gt;= 10:
+        medium = medium + 1
+    elif number_of_words &gt;= 25:
+        long = long + 1
+    else:
+        short = short + 1
+
+print(&quot;short  (under 10 words):  &quot;, short)
+print(&quot;medium (10 to 24 words):  &quot;, medium)
+print(&quot;long   (25 or more words):&quot;, long)</pre>
+<p data-pagefind-weight="0.5">Your job: find it, explain it, and fix it. A place to start: find the longest comment in the list. How many words is it, roughly? Which group did the code put it in? Answer in the answer cell, then fix the code in the cell after it. Target: the three counts match yours, and they add up to 20.</p>
+<pre data-pagefind-weight="0.5"># Challenge 3 answers:
+# 1. What does the code claim?
+#
+# 2. What is the true answer, and how did you check it?
+#
+# 3. Which line causes the gap, and why did Python run it without complaint?
+#</pre>
+<pre data-pagefind-weight="0.5"># Challenge 3: your fix. Change what you need, then run this cell.
+short = 0
+medium = 0
+long = 0
+
+for comment in comments:
+    number_of_words = len(comment.split())
+    if number_of_words &gt;= 10:
+        medium = medium + 1
+    elif number_of_words &gt;= 25:
+        long = long + 1
+    else:
+        short = short + 1
+
+print(&quot;short  (under 10 words):  &quot;, short)
+print(&quot;medium (10 to 24 words):  &quot;, medium)
+print(&quot;long   (25 or more words):&quot;, long)</pre>
+<h2 id="from-here-on-diagnose">From here on: diagnose</h2>
+<p data-pagefind-weight="0.5">For Challenges 4 to 6 you do not have to fix the code. Find the problem, explain it, and then write the reprompt: the message you would send back to the AI saying what is wrong and what result you expect. &quot;Fix it&quot; is not a reprompt. An AI told to fix code that ran without an error has nothing to go on. If you have time, try the fix anyway in a new cell.</p>
+<h2 id="challenge-4-counting-words-functions-and-term-frequency">Challenge 4: Counting words (functions and term frequency)</h2>
+<p data-pagefind-weight="0.5">Someone asked an AI: &quot;Write a function that counts how often each word appears across all the comments.&quot; This came back. It uses splitintowords from the Term Frequency code-along, and Counter.</p>
+<pre data-pagefind-weight="0.5">def count_words(comment_list):
+    all_words = []
+    for comment in comment_list:
+        all_words.extend(split_into_words(comment))
+        return Counter(all_words)
+
+word_counts = count_words(comments)
+print(&quot;ai:&quot;, word_counts[&quot;ai&quot;])
+print(&quot;experience:&quot;, word_counts[&quot;experience&quot;])
+print(&quot;different words:&quot;, len(word_counts))</pre>
+<p data-pagefind-weight="0.5">Check it by hand: how many times does the word AI appear in the 20 comments? How many times does experience appear? A tool to try: call the function on a list of two tiny made-up comments, where you already know the counts. Your job: diagnose it and write the reprompt. Answer in the answer cell.</p>
+<pre data-pagefind-weight="0.5"># Challenge 4 answers:
+# 1. What does the code claim?
+#
+# 2. What is the true answer, and how did you check it?
+#
+# 3. Which line causes the gap, and why did Python run it without complaint?
+#
+# 4. Your reprompt: what would you tell the AI is wrong, and what result do you expect?
+#</pre>
+<h2 id="challenge-5-the-most-common-theme-pandas-cleaning">Challenge 5: The most common theme (pandas cleaning)</h2>
+<p data-pagefind-weight="0.5">A scraper collected the comments into rawdf, and it caught some of them more than once. Someone asked an AI: &quot;Remove the duplicate rows, then tell me which theme comes up most.&quot; This came back.</p>
+<pre data-pagefind-weight="0.5">clean_df = raw_df.drop_duplicates().reset_index(drop=True)
+print(&quot;Rows before cleaning:&quot;, len(raw_df))
+print(&quot;Rows after cleaning: &quot;, len(clean_df))
+print()
+print(&quot;Themes, most common first:&quot;)
+print(raw_df[&quot;theme&quot;].value_counts())</pre>
+<p data-pagefind-weight="0.5">Check it by hand: in the numbered list of 20 comments, count how many carry each theme. Your job: diagnose it and write the reprompt. Answer in the answer cell.</p>
+<pre data-pagefind-weight="0.5"># Challenge 5 answers:
+# 1. What does the code claim?
+#
+# 2. What is the true answer, and how did you check it?
+#
+# 3. Which line causes the gap, and why did Python run it without complaint?
+#
+# 4. Your reprompt: what would you tell the AI is wrong, and what result do you expect?
+#</pre>
+<h2 id="challenge-6-how-do-these-graduates-feel-vader-sentiment">Challenge 6: How do these graduates feel? (VADER sentiment)</h2>
+<p data-pagefind-weight="0.5">Someone asked an AI: &quot;Score each comment with VADER and label it positive, negative, or neutral, using the standard cutoffs.&quot; This came back. VADER itself is working correctly here, and getsentiment is the same function you used in the VADER code-along.</p>
+<pre data-pagefind-weight="0.5">def label_sentiment(score):
+    if score &gt;= 0.05:
+        return &quot;positive&quot;
+    elif score &lt;= 0.05:
+        return &quot;negative&quot;
+    return &quot;neutral&quot;
+
+comments_df[&quot;sentiment&quot;] = comments_df[&quot;comment&quot;].apply(get_sentiment)
+comments_df[&quot;vader_tone&quot;] = comments_df[&quot;sentiment&quot;].apply(label_sentiment)
+print(comments_df[&quot;vader_tone&quot;].value_counts())</pre>
+<pre data-pagefind-weight="0.5"># the rows behind those totals
+comments_df[[&quot;comment&quot;, &quot;sentiment&quot;, &quot;vader_tone&quot;]]</pre>
+<p data-pagefind-weight="0.5">The standard cutoffs, from the VADER code-along and VADER&#x27;s scoring guide: 0.05 or above is positive, -0.05 or below is negative, and anything in between is neutral. Look at the table. Find a comment whose score is exactly 0.0. What label did it get? What label should it have? Your job: diagnose it and write the reprompt. Answer in the answer cell.</p>
+<pre data-pagefind-weight="0.5"># Challenge 6 answers:
+# 1. What does the code claim?
+#
+# 2. What is the true answer, and how did you check it?
+#
+# 3. Which line causes the gap, and why did Python run it without complaint?
+#
+# 4. Your reprompt: what would you tell the AI is wrong, and what result do you expect?
+#</pre>
+<h2 id="wrap-up">Wrap-up</h2>
+<p data-pagefind-weight="0.5">With the people around you, then on your own, write two or three sentences for each: 1. All seven snippets ran with no errors. For the one that fooled you longest, what finally gave it away? 2. Three of the wrong answers came with a clue in the output: a group with 0 in it, counts that added up to the wrong total, a label that never appeared. A 0 can also be a true answer, so a clue tells you where to look, not that the code is wrong. Which of your capstone numbers could you check the same way? 3. In Challenges 5 and 6 the bug changed the story the data told. What would have happened if that number had gone into your capstone essay? 4. Someone says: &quot;There&#x27;s no need to learn to code, because AI can write it for me.&quot; Using today&#x27;s challenges, what would that person have needed to know to notice that anything was wrong?</p>
+<pre data-pagefind-weight="0.5"># Wrap-up:
+# 1.
+# 2.
+# 3.
+# 4.</pre>
+<h2 id="playground">Playground</h2>
+<p data-pagefind-weight="0.5">- Plant your own. Take any working cell from a code-along, change one small thing so that it still runs but gives a wrong answer, and trade with a neighbor. - Stack two. Could two of today&#x27;s bugs hide each other? Try putting the Challenge 2 bug and the Practice bug in the same loop. - Audit your capstone. Pick one number from your own project and get it a second way.</p>
+<pre data-pagefind-weight="0.5"># use this space to experiment!</pre></div></div><footer class="site-footer"><div class="bar"><span>WRIT 20833 · notebook text</span><span class="spacer"></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/TCU-DCDA/WRIT20833_2026">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://colab.research.google.com/">Colab ↗</a></div></footer><script>(function(){var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");if(!t||!n)return;t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");});n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");t.setAttribute("aria-expanded","false");});});})();</script><script>(function(){if(/[?&]all(=|&|$)/.test(location.search))return;var d=new Date(),p=function(n){return(n<10?"0":"")+n},t=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());document.querySelectorAll("a[data-opens],div.card[data-opens]").forEach(function(a){var o=a.getAttribute("data-opens"),l=a.getAttribute("data-opens-label")||o;if(o<=t)return;if(a.tagName==="DIV"){a.querySelectorAll("a.alt").forEach(function(x){x.remove();});a.querySelectorAll("a").forEach(function(x){var y=document.createElement("span");y.innerHTML=x.innerHTML;x.replaceWith(y);});a.classList.remove("linked");a.classList.add("locked");a.title="Opens "+l;var v=a.querySelector(".when");if(v)v.insertAdjacentHTML("beforeend",' <span class="opens">· opens '+l+"</span>");return;}var c=a.classList.contains("card"),s=document.createElement(c?"div":"span");s.className=a.className+(c?" locked":" nb-locked");s.innerHTML=a.innerHTML;s.title="Opens "+l;var w=c?s.querySelector(".when"):null,tag='<span class="opens">'+(c?"· opens ":"(opens ")+l+(c?"":")")+"</span>";if(w){w.insertAdjacentHTML("beforeend"," "+tag);}else{s.insertAdjacentHTML("beforeend"," "+tag);}a.replaceWith(s);});})();</script></body></html>
