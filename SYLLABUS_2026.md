@@ -419,7 +419,7 @@ and reading.*
 ### Week 7 (Dec 7–11) — Going public & capstone development
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
-| **Mon 12/7** (19) | Going Public | Validation · "being wrong as learning" · capstone framing | **HW4 due** · D4 opens |
+| **Mon 12/7** (19) | Going Public | Code Sleuthing lab · Validation · "being wrong as learning" · capstone framing | **HW4 due** · D4 opens |
 | **Wed 12/9** (20) | — | Capstone work session 1 | D4 post |
 | **Fri 12/11** (21) | — | Capstone work session 2 | D4 replies |
 

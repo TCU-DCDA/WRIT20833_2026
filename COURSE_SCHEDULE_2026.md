@@ -66,7 +66,7 @@ final exam.*
 ### Week 7 (Dec 7–11) — Going public & capstone development
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
-| **Mon 12/7** (19) | Going Public | **Work session** → Validation ([Checking the Machine](materials/Checking_the_Machine.md)) · "being wrong as learning" · capstone framing | **HW4 due** · D4 opens |
+| **Mon 12/7** (19) | Going Public | **Lab** → [Code Sleuthing](notebooks/in-class/WRIT20833_Code_Sleuthing_2026.ipynb) (code that runs but gives the wrong answer) · **Work session** → Validation ([Checking the Machine](materials/Checking_the_Machine.md)) · "being wrong as learning" · capstone framing | **HW4 due** · D4 opens |
 | **Wed 12/9** (20) | — | **Work session** → Capstone work session 1 | D4 post |
 | **Fri 12/11** (21) | — | **Work session** → Capstone work session 2 | D4 replies |
 
