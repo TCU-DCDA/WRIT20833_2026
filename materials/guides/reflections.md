@@ -28,4 +28,14 @@ You may cite or attach a **Code Guide** chat export as evidence of your process.
 
 ## Reflection 3 — "Final self-evaluation" (due Fri 12/18) {#r3}
 
-*Posted when it opens.*
+This is your case for your final grade. Reread Reflections 1 and 2 before you start, and have your work open beside you: you'll point to it.
+
+Write about each of these:
+
+- **Your prediction, checked.** In Reflection 1 you named one thing computers *can* tell us about culture and one thing they *can't*. Now that you've also run topic models and argued from your own data in the capstone, which part held up and which didn't? Point to a specific result.
+- **Where you started, and where you ended.** Look back at what drew you in and what worried you in October. Name one thing you can do now that you couldn't do then, and one thing you'd still like to learn.
+- **Your body of work, as evidence.** Choose three or four pieces (a homework, a Weekly Experiment, a discussion post, your capstone) that best show your engagement and growth. For each, say specifically what it shows. For your capstone, say how well you heard the people in your data, and where your tools flattened them.
+- **Your case.** Based on that evidence, what final grade does your work support, and why? The syllabus explains how I weigh your case alongside the work itself.
+- **Code Guide.** In a sentence or two: did you use the Code Guide tutor this term? If you did, what did you use it for, and was it worth it? If you didn't, why not? Any answer is fine and has no effect on your grade. It helps me decide whether to keep the tutor for future classes.
+
+You may cite or attach a **Code Guide** chat export as evidence of your process. It's optional.
