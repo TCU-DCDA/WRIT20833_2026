@@ -14,7 +14,7 @@
 | **Class Meeting Days & Times** | **Monday / Wednesday / Friday, 10:00–11:50 AM (Central), October 19 – December 18, 2026** — **in person** (24 sessions; attendance is expected). No class the week of Thanksgiving (Nov 23–27). |
 | **Class Location** | RIC 042 |
 | **Prerequisites** | None — **no prior coding experience assumed** |
-| **Final Evaluative Exercise** | The **capstone** (data-driven-opinion notebook + short essay), due on the final day, **Fri December 18, 10:00–11:50 AM, in our classroom (RIC 042)**. Presentations run over the last two class meetings, Wed December 16 and Fri December 18. There is no separate final exam. |
+| **Final Evaluative Exercise** | The **capstone** (data-driven-opinion notebook + short essay), due on the final day, **Fri December 18, 10:00–11:50 AM, in our classroom (RIC 042)**. Presentations run Mon December 14 and Wed December 16. There is no separate final exam. |
 | **Other Important Dates** | **Thanksgiving break (no class):** Nov 23–27 (classes recess after Fri Nov 20, resume Mon Nov 30). **Final drop deadline:** Thu Nov 19. Any other deviations announced on TCU Online. |
 
 | | |
@@ -146,7 +146,7 @@ through **TCU Online**: submit homework notebooks and reflections in the **Assig
 | **Weekly Experiments** | within each HW | 2–3 small original explorations of your own — *the heart of the ungrading*. | 1–5 | HUM |
 | **Self-reflections** | 3 | Where you're starting · the halfway check · the final self-evaluation. | 6 | CSV |
 | **Threaded discussions (TCU Online)** | 4 | One every other week (Weeks 1, 3, 5, 7), on a culture question — a post + replies to peers. | 4–5 | CSV |
-| **Capstone (final evaluative exercise)** | 1 | A notebook analysis of your own cultural dataset + a short data-driven-opinion essay for a reader you name, presented in the last two classes (full assignment sheet on the course site). Replaces a final exam. | 2–6 | CSV · HUM |
+| **Capstone (final evaluative exercise)** | 1 | A notebook analysis of your own cultural dataset + a short data-driven-opinion essay for a reader you name, presented Mon 12/14 or Wed 12/16 (full assignment sheet on the course site). Replaces a final exam. | 2–6 | CSV · HUM |
 
 *(Outcome mapping per AddRan: every learning outcome is exercised by an assignment above. The **CSV** core
 outcome is met by the discussions, reflections, and capstone; the **HUM** core outcome by the homework
@@ -245,7 +245,7 @@ work as a whole rather than a points total.
 | **Weekly Experiments** (within each HW) | 2–3 per HW | Part of each homework's mark | Evidence of your curiosity and risk-taking |
 | **Threaded discussions (D1–D4)** | 4 | Exceeds / Meets / Not yet — initial post + two replies | Evidence of your thinking with others |
 | **Self-reflections (R1–R3)** | 3 | **R1:** Exceeds / Meets / Not yet. **R2 & R3:** a letter-grade response to your case; **R3** is the final self-evaluation | R2 is a midterm check-in on your case; R3 is your case for your final grade |
-| **Capstone** (final evaluative exercise) | 1 | Exceeds / Meets / Not yet; presented Wed 12/16 or Fri 12/18 | The fullest evidence of what you can do |
+| **Capstone** (final evaluative exercise) | 1 | Exceeds / Meets / Not yet; presented Mon 12/14 or Wed 12/16 | The fullest evidence of what you can do |
 
 *(The capstone is the course's Final Evaluative Exercise — there is no separate final exam.)*
 
@@ -426,9 +426,9 @@ and reading.*
 ### Week 8 (Dec 14–18) — Capstone
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
-| **Mon 12/14** (22) | — | Capstone work session 3 + peer review + presentation run-through | — |
-| **Wed 12/16** (23) | — | **Capstone presentations (day 1)** | — |
-| **Fri 12/18** (24) | — (wrap) | **Capstone presentations (day 2) + wrap** | **Capstone due** · **R3 (final self-evaluation) due** |
+| **Mon 12/14** (22) | — | **Capstone presentations (day 1)** | — |
+| **Wed 12/16** (23) | — | **Capstone presentations (day 2)** | — |
+| **Fri 12/18** (24) | — (wrap) | Course wrap | **Capstone due** · **R3 (final self-evaluation) due** |
 
 *Lecture "—" = days with no mini-lecture: recap, workshop, work-session, and presentation days.*
 

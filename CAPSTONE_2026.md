@@ -3,13 +3,13 @@
 
 The capstone stands in for a final exam. You take a cultural conversation you care about, run the tools you've learned on it, and **argue from what you find**, for a reader who needs to see it. It's where the whole course has been heading: *frequency → sentiment → topics*, then the harder human work of saying what the numbers mean and where they mislead.
 
-**Assigned Wed 12/2.** **Proposal due Fri 12/4** · **presentations Wed 12/16 and Fri 12/18** · **notebook + essay due Fri 12/18.** Reflection 3, your final self-evaluation, is also due Fri 12/18, and the capstone is the biggest piece of evidence you'll cite in it.
+**Assigned Wed 12/2.** **Proposal due Fri 12/4** · **presentations Mon 12/14 and Wed 12/16** · **notebook + essay due Fri 12/18.** Reflection 3, your final self-evaluation, is also due Fri 12/18, and the capstone is the biggest piece of evidence you'll cite in it.
 
 You hand in three things, all about the **same** dataset:
 
 - **A notebook**: your analysis, with `#comments` that show your thinking.
 - **A short essay** (about 800–1,200 words): your data-driven opinion, argued from the notebook and written for a reader you name.
-- **A short presentation** (about 6 minutes) in one of the last two classes: one finding and one thing your tools got wrong.
+- **A short presentation** (about 6 minutes) on Mon 12/14 or Wed 12/16: one finding and one thing your tools got wrong.
 
 This is HW4's B4 and C2 at full size. In HW4 you wrote "your capstone in miniature"; this is the real thing.
 
@@ -75,23 +75,11 @@ A strong essay:
 
 ---
 
-## The presentation (Wed 12/16 or Fri 12/18)
+## The presentation (Mon 12/14 or Wed 12/16)
 
 A short, low-stakes share: about 6 minutes plus a question or two. Cover your dataset and question, **one finding**, and **one thing your method got wrong.** No slides required; walk us through a cell or two of your notebook.
 
-Half the class presents Wednesday and half Friday: volunteers first, then a sign-up in class. Your notebook and essay are due Friday either way.
-
----
-
-## Peer review (Mon 12/14)
-
-You'll trade drafts with a partner, then run through your talks. Read your partner's essay and notebook with three questions:
-
-- **The claim.** Can you say their argument in one sentence? If not, show them where you lost it.
-- **The evidence.** Point to one number or comment that convinced you, and one claim that needs more support or a check by hand.
-- **The reader.** Who is the essay written for? Would that reader know what to do with it?
-
-Then each of you gives your 6-minute talk to the other, and your partner tells you the one finding they'll remember.
+Half the class presents Monday and half Wednesday: volunteers first, then a sign-up in class. Your notebook and essay are due Friday 12/18 either way.
 
 ---
 
@@ -102,9 +90,9 @@ Then each of you gives your 6-minute talk to the other, and your partner tells y
 - **Mon 12/7 (Day 19):** Going Public; checking results by hand. HW4 due (including C2, your look back at the proposal).
 - **Wed 12/9 (Day 20):** work session 1, with support.
 - **Fri 12/11 (Day 21):** work session 2.
-- **Mon 12/14 (Day 22):** work session 3, **peer review**, presentation run-through.
-- **Wed 12/16 (Day 23):** **presentations, day 1.**
-- **Fri 12/18 (Day 24):** **presentations, day 2** and course wrap. **Capstone due · Reflection 3 due.**
+- **Mon 12/14 (Day 22):** **presentations, day 1.**
+- **Wed 12/16 (Day 23):** **presentations, day 2.**
+- **Fri 12/18 (Day 24):** course wrap. **Capstone due · Reflection 3 due.**
 
 ---
 

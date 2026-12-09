@@ -174,7 +174,7 @@ def render():
     # #capstone anchors survive on the two groups.
     homework = grid([card("Homework", t, d, w, COLAB + p, opens=gate_attrs(p)) for (t, d, w, p) in HOMEWORK])
     capstone = grid([
-            card("Capstone", "Data-Driven Opinion", "Notebook analysis + short essay for a reader you name, presented Wed 12/16 or Fri 12/18.",
+            card("Capstone", "Data-Driven Opinion", "Notebook analysis + short essay for a reader you name, presented Mon 12/14 or Wed 12/16.",
                  "proposal due Fri 12/4", "guides/capstone.html"),
             card("Worksheet", "Checking the Machine", "A one-page routine for testing a result by hand: HW3, HW4, and the capstone.",
                  "Day 19 · Week 7", "guides/checking-the-machine.html"),

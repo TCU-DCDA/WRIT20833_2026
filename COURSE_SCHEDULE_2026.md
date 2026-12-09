@@ -16,7 +16,7 @@ homework/capstone time with support · **Presentations** = student showcase.
 
 *This is an 8-week course (second 8-week session, TCU "8W2"): 8 instructional weeks × 3 days × 2 hrs ≈ 24
 sessions / 48 contact hours. No class the week of Thanksgiving (Nov 23–27). The capstone (presented
-Wed Dec 16 and Fri Dec 18, due Fri Dec 18) is the course's Final Evaluative Exercise — there is no separate
+Mon Dec 14 and Wed Dec 16, due Fri Dec 18) is the course's Final Evaluative Exercise — there is no separate
 final exam.*
 
 ---
@@ -73,9 +73,9 @@ final exam.*
 ### Week 8 (Dec 14–18) — Capstone
 | Date | Lecture | Coding | Due |
 |---|---|---|---|
-| **Mon 12/14** (22) | — | **Work session** → Capstone work session 3 + peer review + presentation run-through | — |
-| **Wed 12/16** (23) | — | **Presentations** → Capstone presentations, day 1 | — |
-| **Fri 12/18** (24) | — (wrap) | **Presentations** → Capstone presentations, day 2 + wrap | **[Capstone](CAPSTONE_2026.md) due** · **R3 due (final self-evaluation)** |
+| **Mon 12/14** (22) | — | **Presentations** → Capstone presentations, day 1 | — |
+| **Wed 12/16** (23) | — | **Presentations** → Capstone presentations, day 2 | — |
+| **Fri 12/18** (24) | — (wrap) | Course wrap | **[Capstone](CAPSTONE_2026.md) due** · **R3 due (final self-evaluation)** |
 
 ---
 
