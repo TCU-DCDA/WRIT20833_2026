@@ -309,9 +309,8 @@ borrowing:
   writing itself must be yours**, and note it at the end of the piece, e.g. *AI feedback: asked Claude
   whether my argument was clear; I reorganized my second paragraph.* When in doubt, ask.
 
-**The Code Guide (optional AI tutor).** An after-hours tutor for the homework and the capstone lives at
-[tcu-dcda.github.io/WRIT20833_2026/chatbot.html](https://tcu-dcda.github.io/WRIT20833_2026/chatbot.html)
-(also linked from the course site); the class access code is posted in TCU Online. **Using it is entirely
+**The Code Guide (optional AI tutor).** An after-hours tutor for the homework and the capstone ran during
+the Fall 2026 term. **It is now offline between terms;** please send questions to Dr. Rode. **Using it is entirely
 your choice.** Nothing in this course requires it, and choosing not to use it costs you nothing. Class, the
 notebooks, your classmates, and office hours remain the way this course is meant to be worked. It explains
 concepts and code (including code an AI wrote for you), helps you read errors, and gives feedback on your

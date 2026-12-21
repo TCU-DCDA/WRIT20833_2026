@@ -1,6 +1,6 @@
 // Configuration. SOURCE file: build/build_chatbot.py copies this to docs/chatbot.js and fills in
-// https://writ20833-codeguide.0expatriate0.workers.dev/api/chat from its CHAT_API_URL setting. Edit here, never in docs/.
-const API_URL = 'https://writ20833-codeguide.0expatriate0.workers.dev/api/chat';
+//  from its CHAT_API_URL setting. Edit here, never in docs/.
+const API_URL = '';
 
 // Max messages sent to the API (sliding window — older messages are kept in
 // the chat display and localStorage but not sent to the AI, keeping costs
@@ -10,9 +10,8 @@ const API_URL = 'https://writ20833-codeguide.0expatriate0.workers.dev/api/chat';
 const MAX_HISTORY_TO_API = 40;
 
 // Welcome message content (single source of truth)
-const WELCOME_MESSAGE = `<p>Welcome! I'm your after-hours tutor for WRIT 20833. Pick the assignment you're working on from the dropdown above, and tell me where you're stuck.</p>
-<p>Have your Google Colab notebook open — everything in this course runs in Colab. Paste your code and the full error message anytime, and we'll work through it together. I won't write your answers for you, but I'll help you get them yourself.</p>
-<p><strong>You'll need the course access code the first time.</strong> Dr. Rode has it. Enter it once and this browser remembers it.</p>`;
+// Mothballed after Fall 2026: the term's welcome text is in git history (before the "take the Code Guide offline" commit).
+const WELCOME_MESSAGE = `<p><strong>The Code Guide is offline between terms.</strong> It was an after-hours tutor for WRIT 20833 during the Fall 2026 term. Please send questions to Dr. Rode.</p>`;
 
 // Conversation history (sent with each request so the AI has context)
 let conversationHistory = [];
@@ -230,7 +229,7 @@ chatForm.addEventListener('submit', async (e) => {
 
     // Built without a Worker URL (build/build_chatbot.py's CHAT_API_URL is empty): say so plainly.
     if (!API_URL) {
-        appendMessage('error', "The Code Guide isn't open yet. Check back soon, or ask Dr. Rode in class.");
+        appendMessage('error', "The Code Guide is offline between terms. Please send questions to Dr. Rode.");
         return;
     }
 

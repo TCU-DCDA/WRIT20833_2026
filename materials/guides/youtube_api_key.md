@@ -39,4 +39,4 @@ Each project gets 10,000 free "units" a day, and each request costs 1 unit. One 
 
 - **"No secret named YOUTUBE_API_KEY":** check the name's spelling and capitals in the Secrets panel.
 - **"Notebook isn't allowed to read it":** switch on **Notebook access** next to the secret.
-- **Still stuck?** Bring it to class on Day 12, or ask the [Code Guide](../chatbot.html).
+- **Still stuck?** Bring it to class on Day 12, or come to office hours.

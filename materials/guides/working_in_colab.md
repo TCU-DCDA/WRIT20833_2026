@@ -41,4 +41,4 @@ Every notebook in this course runs in **Google Colab**, a free tool that runs Py
 - **"I lost my work":** check Drive → Colab Notebooks for a "Copy of …" file.
 - **"My changes disappeared":** you were probably in the class original. Save a copy next time, and open it from Drive.
 - **"NameError: name … is not defined":** an earlier cell didn't run. Use Runtime → Run all, or run the cells above it.
-- **Still stuck?** Ask the [Code Guide](../chatbot.html), come to office hours, or ask in class.
+- **Still stuck?** Come to office hours, or ask in class.
